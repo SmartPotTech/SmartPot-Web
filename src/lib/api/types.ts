@@ -1,15 +1,45 @@
-export type CropType = "TOMATO" | "LETTUCE" | "STRAWBERRY" | "BASIL" | "SPINACH" | "PEPPER";
+export type CropType =
+    | "TOMATO"
+    | "LETTUCE"
+    | "STRAWBERRY"
+    | "BASIL"
+    | "SPINACH"
+    | "PEPPER";
 /** Real: un dispositivo con el firmware (ESP32 físico o Wokwi). Virtual: lo simula SmartPot. No cambia tras crearlo. */
 export type CropKind = "REAL" | "VIRTUAL";
 /** Forma del sistema hidropónico: maceta, tubos NFT, torre vertical o balsa flotante. */
 export type CropForm = "POT" | "NFT" | "TOWER" | "RAFT";
 export type PlacementSetting = "INDOOR" | "OUTDOOR";
 export type SunExposure = "FULL_SUN" | "PARTIAL_SUN" | "SHADE";
-export type ActuatorType = "WATER_PUMP" | "UV_LIGHT" | "FAN" | "HUMIDIFIER" | "NUTRIENT_DOSER" | "PH_DOSER";
+export type ActuatorType =
+    | "WATER_PUMP"
+    | "UV_LIGHT"
+    | "FAN"
+    | "HUMIDIFIER"
+    | "NUTRIENT_DOSER"
+    | "PH_DOSER";
 export type CommandAction = "ACTIVATE" | "DEACTIVATE";
-export type CommandStatus = "PENDING" | "SENT" | "EXECUTED" | "FAILED" | "EXPIRED";
-export type HealthLevel = "EXCELLENT" | "GOOD" | "FAIR" | "POOR" | "CRITICAL" | "UNKNOWN";
-export type MetricKey = "temperature" | "humidity" | "brightness" | "ph" | "tds" | "soilMoisture" | "atmosphere";
+export type CommandStatus =
+    | "PENDING"
+    | "SENT"
+    | "EXECUTED"
+    | "FAILED"
+    | "EXPIRED";
+export type HealthLevel =
+    | "EXCELLENT"
+    | "GOOD"
+    | "FAIR"
+    | "POOR"
+    | "CRITICAL"
+    | "UNKNOWN";
+export type MetricKey =
+    | "temperature"
+    | "humidity"
+    | "brightness"
+    | "ph"
+    | "tds"
+    | "soilMoisture"
+    | "atmosphere";
 
 export interface User {
     id: string;
@@ -102,7 +132,12 @@ export interface DeviceCredentials {
     websocketUrl?: string;
     username: string;
     key?: string;
-    topics: { telemetry: string; commands: string; commandAck: string; status: string };
+    topics: {
+        telemetry: string;
+        commands: string;
+        commandAck: string;
+        status: string;
+    };
     keyRotatedAt?: string;
 }
 
@@ -233,8 +268,18 @@ export interface Insight {
         message: string;
         recommendation: string | null;
     }[];
-    conclusions: { rule: string; title: string; message: string; certainty: number }[];
-    predictions: { name: string; label: string; probability: number; model: string }[];
+    conclusions: {
+        rule: string;
+        title: string;
+        message: string;
+        certainty: number;
+    }[];
+    predictions: {
+        name: string;
+        label: string;
+        probability: number;
+        model: string;
+    }[];
     actions: SuggestedAction[];
     forecasts?: Forecast[];
     learning?: Learning | null;
@@ -260,10 +305,18 @@ export interface Learning {
     trainedAt?: string | null;
     message: string;
     predictions?: {
-        name: "needs_water" | "overheat"; label: string; probability: number; model: string;
-        metric: string; score?: number | null
+        name: "needs_water" | "overheat";
+        label: string;
+        probability: number;
+        model: string;
+        metric: string;
+        score?: number | null;
     }[];
-    moisture?: { expectedIn1h: number; model: string; mae?: number | null } | null;
+    moisture?: {
+        expectedIn1h: number;
+        model: string;
+        mae?: number | null;
+    } | null;
     state?: { label: string; description: string; share: number } | null;
     anomaly?: { score: number; unusual: boolean } | null;
 }
@@ -295,12 +348,18 @@ export interface CropTypeLearning {
     newSinceTraining: number;
     training: boolean;
     trainedAt?: string | null;
-    quality?: { rows: number; completeness: number; validity: number; outliers: number; score: number } | null;
+    quality?: {
+        rows: number;
+        completeness: number;
+        validity: number;
+        outliers: number;
+        score: number;
+    } | null;
     models: ModelCard[];
     states?: {
         k: number;
         silhouette: number;
-        clusters: { label: string; description: string; share: number }[]
+        clusters: { label: string; description: string; share: number }[];
     } | null;
     anomaly?: { samples: number; contamination: number } | null;
 }
@@ -354,7 +413,11 @@ export interface CropChannel {
     delivery: Delivery;
     digestHours: number;
     dailySummaryAt?: string | null;
-    recipients: { id: string; displayName?: string | null; addedAt?: string | null }[];
+    recipients: {
+        id: string;
+        displayName?: string | null;
+        addedAt?: string | null;
+    }[];
 }
 
 export interface CropChannelUpdate {
@@ -374,8 +437,16 @@ export interface LinkCode {
 }
 
 export type VirtualMode = "AUTO" | "MANUAL" | "WEATHER";
-export type WeatherCondition = "CLEAR" | "MOSTLY_CLEAR" | "PARTLY_CLOUDY" | "CLOUDY" | "FOG" | "DRIZZLE" | "RAIN"
-    | "SNOW" | "STORM";
+export type WeatherCondition =
+    | "CLEAR"
+    | "MOSTLY_CLEAR"
+    | "PARTLY_CLOUDY"
+    | "CLOUDY"
+    | "FOG"
+    | "DRIZZLE"
+    | "RAIN"
+    | "SNOW"
+    | "STORM";
 
 export interface Weather {
     temperature: number;
@@ -415,7 +486,12 @@ export interface VirtualDevice {
     weather?: Weather | null;
     weatherError?: string | null;
     activeActuators: { actuator: ActuatorType; until: string | null }[];
-    lastCommand?: { id: string; status: string; message: string; at: string } | null;
+    lastCommand?: {
+        id: string;
+        status: string;
+        message: string;
+        at: string;
+    } | null;
     updatedAt?: string | null;
 }
 
@@ -444,7 +520,12 @@ export interface MetricSeries {
     metric: MetricKey;
     hours: number;
     bucketMinutes: number;
-    series: { cropId: string; name: string; type: CropType; points: { time: string; value: number }[] }[];
+    series: {
+        cropId: string;
+        name: string;
+        type: CropType;
+        points: { time: string; value: number }[];
+    }[];
 }
 
 export interface FleetAction extends SuggestedAction {
@@ -454,10 +535,20 @@ export interface FleetAction extends SuggestedAction {
 export interface Fleet {
     averageHealth?: number | null;
     crops: {
-        id: string; name: string; cropType: CropType; rank?: number | null; health?: InsightHealth | null;
-        issues: string[]
+        id: string;
+        name: string;
+        cropType: CropType;
+        rank?: number | null;
+        health?: InsightHealth | null;
+        issues: string[];
     }[];
-    sharedIssues: { parameter: MetricKey; status: "LOW" | "HIGH"; cropIds: string[]; share: number; message: string }[];
+    sharedIssues: {
+        parameter: MetricKey;
+        status: "LOW" | "HIGH";
+        cropIds: string[];
+        share: number;
+        message: string;
+    }[];
     groups: { label: string; cropIds: string[]; description: string }[];
     actions: FleetAction[];
     summary: string;
@@ -468,8 +559,11 @@ export interface BulkCommandResult {
     skipped: number;
     failed: number;
     results: {
-        cropId: string; cropName: string; status: "SENT" | "FAILED" | "SKIPPED"; commandId: string | null;
-        message: string | null
+        cropId: string;
+        cropName: string;
+        status: "SENT" | "FAILED" | "SKIPPED";
+        commandId: string | null;
+        message: string | null;
     }[];
 }
 

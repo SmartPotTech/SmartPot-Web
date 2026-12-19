@@ -1,12 +1,13 @@
-import {type JSX, Show, splitProps} from "solid-js";
-import {Spinner} from "./Spinner";
+import { type JSX, Show, splitProps } from "solid-js";
+import { Spinner } from "./Spinner";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "light";
 type Size = "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
     primary: "bg-leaf-700 text-white hover:bg-leaf-800 disabled:bg-leaf-700/50",
-    secondary: "border border-line bg-card text-ink hover:border-leaf-500 hover:text-accent-strong",
+    secondary:
+        "border border-line bg-card text-ink hover:border-leaf-500 hover:text-accent-strong",
     ghost: "text-accent-strong hover:bg-leaf-50",
     danger: "bg-danger-600 text-white hover:bg-danger-700 disabled:bg-danger-600/50",
     /** Sobre fondos verdes oscuros (encabezados de página). */
@@ -49,7 +50,7 @@ export function Button(props: ButtonProps) {
             {...rest}
         >
             <Show when={local.loading} fallback={local.icon}>
-                <Spinner size={16}/>
+                <Spinner size={16} />
             </Show>
             {local.children}
         </button>

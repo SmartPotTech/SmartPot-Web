@@ -1,6 +1,6 @@
-import {createRoot, createSignal} from "solid-js";
-import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
-import {useResource} from "./useResource";
+import { createRoot, createSignal } from "solid-js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useResource } from "./useResource";
 
 describe("useResource", () => {
     beforeEach(() => {
@@ -38,7 +38,11 @@ describe("useResource", () => {
     it("permite que el intervalo dependa del propio recurso", async () => {
         const dispose = createRoot((disposeRoot) => {
             const pending = (): boolean => resource.data === "pending";
-            const resource = useResource(() => Promise.resolve("pending"), [], () => (pending() ? 4_000 : 15_000));
+            const resource = useResource(
+                () => Promise.resolve("pending"),
+                [],
+                () => (pending() ? 4_000 : 15_000),
+            );
             return disposeRoot;
         });
         await vi.advanceTimersByTimeAsync(0);

@@ -2,7 +2,12 @@
  * Largest-Triangle-Three-Buckets: reduce una serie a `threshold` puntos conservando picos y tendencias, para que los
  * gráficos SVG no dibujen miles de nodos. Devuelve un subconjunto de los puntos originales (primero y último incluidos).
  */
-export function downsampleLTTB<T>(data: readonly T[], threshold: number, x: (p: T) => number, y: (p: T) => number): T[] {
+export function downsampleLTTB<T>(
+    data: readonly T[],
+    threshold: number,
+    x: (p: T) => number,
+    y: (p: T) => number,
+): T[] {
     if (threshold <= 0) return [];
     if (data.length <= threshold) {
         return [...data];
@@ -40,7 +45,10 @@ export function downsampleLTTB<T>(data: readonly T[], threshold: number, x: (p: 
         let maxArea = -1;
         let chosen = start;
         for (let j = start; j < end; j++) {
-            const area = Math.abs((ax - avgX) * (y(data[j]!) - ay) - (ax - x(data[j]!)) * (avgY - ay));
+            const area = Math.abs(
+                (ax - avgX) * (y(data[j]!) - ay) -
+                    (ax - x(data[j]!)) * (avgY - ay),
+            );
             if (area > maxArea) {
                 maxArea = area;
                 chosen = j;

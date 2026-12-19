@@ -1,10 +1,21 @@
-import {describe, expect, it} from "vitest";
-import {nearestIndex, niceScale, stepDecimals, timeTicks, xTickCount} from "./chart";
+import { describe, expect, it } from "vitest";
+import {
+    nearestIndex,
+    niceScale,
+    stepDecimals,
+    timeTicks,
+    xTickCount,
+} from "./chart";
 
 describe("niceScale", () => {
     it("redondea el eje a múltiplos de un paso legible", () => {
         // Rango real del panel: 14,9 a 29,3 °C daba marcas 14.9 / 18.5 / 22.1 / 25.7 / 29.3.
-        expect(niceScale(14.9, 29.3)).toEqual({min: 10, max: 30, step: 5, ticks: [10, 15, 20, 25, 30]});
+        expect(niceScale(14.9, 29.3)).toEqual({
+            min: 10,
+            max: 30,
+            step: 5,
+            ticks: [10, 15, 20, 25, 30],
+        });
         expect(niceScale(5.5, 6.5).ticks).toEqual([5.5, 5.75, 6, 6.25, 6.5]);
         expect(niceScale(560, 840).ticks).toEqual([500, 600, 700, 800, 900]);
     });
@@ -46,11 +57,11 @@ describe("gráficas", () => {
 describe("timeTicks", () => {
     it("reparte las marcas por igual en el tiempo y alinea los extremos", () => {
         expect(timeTicks(0, 100, 3)).toEqual([
-            {time: 0, anchor: "start"},
-            {time: 50, anchor: "middle"},
-            {time: 100, anchor: "end"},
+            { time: 0, anchor: "start" },
+            { time: 50, anchor: "middle" },
+            { time: 100, anchor: "end" },
         ]);
-        expect(timeTicks(5, 5, 3)).toEqual([{time: 5, anchor: "middle"}]);
+        expect(timeTicks(5, 5, 3)).toEqual([{ time: 5, anchor: "middle" }]);
         expect(timeTicks(0, 10, 0)).toEqual([]);
     });
 });

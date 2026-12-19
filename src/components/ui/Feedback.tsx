@@ -1,6 +1,6 @@
-import {AlertTriangle, CheckCircle2, Info, XCircle} from "lucide-solid";
-import {type JSX, Show} from "solid-js";
-import type {Tone} from "../../lib/catalog";
+import { AlertTriangle, CheckCircle2, Info, XCircle } from "lucide-solid";
+import { type JSX, Show } from "solid-js";
+import type { Tone } from "../../lib/catalog";
 
 const BADGE: Record<Tone, string> = {
     neutral: "bg-surface text-muted",
@@ -10,10 +10,15 @@ const BADGE: Record<Tone, string> = {
     danger: "bg-danger-100 text-danger-fg",
 };
 
-export function Badge(props: { tone?: Tone; class?: string; children: JSX.Element }) {
+export function Badge(props: {
+    tone?: Tone;
+    class?: string;
+    children: JSX.Element;
+}) {
     return (
         <span
-            class={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${BADGE[props.tone ?? "neutral"]} ${props.class ?? ""}`}>
+            class={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${BADGE[props.tone ?? "neutral"]} ${props.class ?? ""}`}
+        >
             {props.children}
         </span>
     );
@@ -29,10 +34,10 @@ const ALERT_BOX: Record<Exclude<Tone, "neutral">, string> = {
 function AlertIcon(props: { tone: Exclude<Tone, "neutral"> }) {
     return (
         <>
-            {props.tone === "info" && <Info size={18}/>}
-            {props.tone === "success" && <CheckCircle2 size={18}/>}
-            {props.tone === "warning" && <AlertTriangle size={18}/>}
-            {props.tone === "danger" && <XCircle size={18}/>}
+            {props.tone === "info" && <Info size={18} />}
+            {props.tone === "success" && <CheckCircle2 size={18} />}
+            {props.tone === "warning" && <AlertTriangle size={18} />}
+            {props.tone === "danger" && <XCircle size={18} />}
         </>
     );
 }
@@ -44,12 +49,22 @@ export function Alert(props: {
 }) {
     const tone = () => props.tone ?? "info";
     return (
-        <div role={tone() === "danger" ? "alert" : "status"}
-             class={`flex gap-3 rounded-xl border p-3 text-sm ${ALERT_BOX[tone()]}`}>
-            <span class="mt-0.5 shrink-0"><AlertIcon tone={tone()}/></span>
+        <div
+            role={tone() === "danger" ? "alert" : "status"}
+            class={`flex gap-3 rounded-xl border p-3 text-sm ${ALERT_BOX[tone()]}`}
+        >
+            <span class="mt-0.5 shrink-0">
+                <AlertIcon tone={tone()} />
+            </span>
             <div>
-                <Show when={props.title}><p class="font-semibold">{props.title}</p></Show>
-                <Show when={props.children}><div class={props.title ? "mt-0.5" : ""}>{props.children}</div></Show>
+                <Show when={props.title}>
+                    <p class="font-semibold">{props.title}</p>
+                </Show>
+                <Show when={props.children}>
+                    <div class={props.title ? "mt-0.5" : ""}>
+                        {props.children}
+                    </div>
+                </Show>
             </div>
         </div>
     );
@@ -67,8 +82,12 @@ export function EmptyState(props: {
                 {props.icon}
             </div>
             <h3 class="text-lg font-semibold">{props.title}</h3>
-            <Show when={props.children}><p class="mt-1 max-w-md text-sm text-muted">{props.children}</p></Show>
-            <Show when={props.action}><div class="mt-5">{props.action}</div></Show>
+            <Show when={props.children}>
+                <p class="mt-1 max-w-md text-sm text-muted">{props.children}</p>
+            </Show>
+            <Show when={props.action}>
+                <div class="mt-5">{props.action}</div>
+            </Show>
         </div>
     );
 }

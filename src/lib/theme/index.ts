@@ -1,4 +1,4 @@
-import {createSignal} from "solid-js";
+import { createSignal } from "solid-js";
 
 export type ThemePreference = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
@@ -6,12 +6,16 @@ export type ResolvedTheme = "light" | "dark";
 export const THEME_STORAGE_KEY = "smartpot_theme";
 
 /** Color de la barra del navegador (meta theme-color) en cada tema: leaf-900 en claro y fondo carbón en oscuro. */
-export const THEME_COLORS: Record<ResolvedTheme, string> = {light: "#0B3D2B", dark: "#0A0E0C"};
+export const THEME_COLORS: Record<ResolvedTheme, string> = {
+    light: "#0B3D2B",
+    dark: "#0A0E0C",
+};
 
 const PREFERENCES: ThemePreference[] = ["light", "dark", "system"];
 
 function systemQuery(): MediaQueryList | null {
-    return typeof window !== "undefined" && typeof window.matchMedia === "function"
+    return typeof window !== "undefined" &&
+        typeof window.matchMedia === "function"
         ? window.matchMedia("(prefers-color-scheme: dark)")
         : null;
 }
@@ -19,15 +23,20 @@ function systemQuery(): MediaQueryList | null {
 function readPreference(): ThemePreference {
     try {
         const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-        if (PREFERENCES.includes(stored as ThemePreference)) return stored as ThemePreference;
+        if (PREFERENCES.includes(stored as ThemePreference))
+            return stored as ThemePreference;
     } catch {
         // Almacenamiento no disponible: se sigue al sistema.
     }
     return "system";
 }
 
-const [preference, setPreferenceSignal] = createSignal<ThemePreference>(readPreference());
-const [systemDark, setSystemDark] = createSignal(systemQuery()?.matches ?? false);
+const [preference, setPreferenceSignal] = createSignal<ThemePreference>(
+    readPreference(),
+);
+const [systemDark, setSystemDark] = createSignal(
+    systemQuery()?.matches ?? false,
+);
 
 export function themePreference(): ThemePreference {
     return preference();
@@ -41,7 +50,9 @@ export function resolvedTheme(): ResolvedTheme {
 }
 
 function setMeta(name: string, content: string) {
-    let element = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+    let element = document.head.querySelector<HTMLMetaElement>(
+        `meta[name="${name}"]`,
+    );
     if (!element) {
         element = document.createElement("meta");
         element.name = name;
@@ -61,7 +72,10 @@ export function applyTheme() {
     setMeta("color-scheme", theme);
 }
 
-export function setThemePreference(next: ThemePreference, {persist = true}: { persist?: boolean } = {}) {
+export function setThemePreference(
+    next: ThemePreference,
+    { persist = true }: { persist?: boolean } = {},
+) {
     setPreferenceSignal(next);
     if (persist) {
         try {
@@ -96,5 +110,9 @@ export function initTheme() {
 }
 
 export function useTheme() {
-    return {preference: themePreference, resolved: resolvedTheme, setPreference: setThemePreference};
+    return {
+        preference: themePreference,
+        resolved: resolvedTheme,
+        setPreference: setThemePreference,
+    };
 }

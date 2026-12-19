@@ -1,6 +1,6 @@
-import {createContext, useContext} from "solid-js";
-import type {AuthResponse, User} from "../../lib/api/types";
-import type {TranslationKey} from "../../lib/i18n";
+import { createContext, useContext } from "solid-js";
+import type { AuthResponse, User } from "../../lib/api/types";
+import type { TranslationKey } from "../../lib/i18n";
 
 export interface AuthState {
     readonly user: User | null;
@@ -17,6 +17,7 @@ export const AuthContext = createContext<AuthState | null>(null);
 
 export function useAuth(): AuthState {
     const context = useContext(AuthContext);
-    if (!context) throw new Error("useAuth must be used within an AuthProvider");
+    if (!context)
+        throw new Error("useAuth must be used within an AuthProvider");
     return context;
 }

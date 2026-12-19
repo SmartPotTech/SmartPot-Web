@@ -1,4 +1,4 @@
-import {afterEach, describe, expect, it} from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import {
     clearSession,
     CSRF_COOKIE_NAME,
@@ -8,11 +8,23 @@ import {
     saveSession,
     setCsrfToken,
 } from "./session";
-import {passwordStrength, validateEmail, validateName, validatePassword} from "./validation";
+import {
+    passwordStrength,
+    validateEmail,
+    validateName,
+    validatePassword,
+} from "./validation";
 
 const AUTH = {
     expiresAt: new Date(Date.now() + 3600_000).toISOString(),
-    user: {id: "u1", name: "Ana", lastName: "Demo", email: "ana@example.com", role: "USER", createdAt: ""},
+    user: {
+        id: "u1",
+        name: "Ana",
+        lastName: "Demo",
+        email: "ana@example.com",
+        role: "USER",
+        createdAt: "",
+    },
 };
 
 afterEach(() => {
@@ -42,7 +54,10 @@ describe("sesión con cookie HttpOnly y CSRF", () => {
 
     it("descarta sesiones vencidas y limpia el estado y la cookie CSRF", () => {
         setCsrfToken("csrf-123");
-        saveSession({...AUTH, expiresAt: new Date(Date.now() - 1000).toISOString()});
+        saveSession({
+            ...AUTH,
+            expiresAt: new Date(Date.now() - 1000).toISOString(),
+        });
         expect(loadSession()).toBeNull();
         clearSession();
         expect(currentCsrfToken()).toBeNull();
@@ -60,11 +75,15 @@ describe("validaciones", () => {
         expect(validateEmail("ana@")).toBe("El correo no es válido");
         expect(validateEmail("ana@example.com")).toBeUndefined();
         expect(validateName("María José", "nombre", 40)).toBeUndefined();
-        expect(validateName("R2D2", "nombre", 40)).toMatch(/solo puede tener letras/);
+        expect(validateName("R2D2", "nombre", 40)).toMatch(
+            /solo puede tener letras/,
+        );
     });
 
     it("mide la fuerza de la contraseña", () => {
         expect(passwordStrength("abc").label).toBe("Muy débil");
-        expect(passwordStrength("Tomate2026!Seguro").score).toBeGreaterThanOrEqual(4);
+        expect(
+            passwordStrength("Tomate2026!Seguro").score,
+        ).toBeGreaterThanOrEqual(4);
     });
 });

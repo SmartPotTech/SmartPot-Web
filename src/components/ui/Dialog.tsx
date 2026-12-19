@@ -1,6 +1,6 @@
-import {X} from "lucide-solid";
-import {createEffect, createUniqueId, type JSX, Show} from "solid-js";
-import {t} from "../../lib/i18n";
+import { X } from "lucide-solid";
+import { createEffect, createUniqueId, type JSX, Show } from "solid-js";
+import { t } from "../../lib/i18n";
 
 interface DialogProps {
     open: boolean;
@@ -53,15 +53,25 @@ export function Dialog(props: DialogProps) {
             <Show when={props.open}>
                 <div class="flex max-h-[85vh] flex-col">
                     <header class="flex items-center justify-between border-b border-line px-5 py-4">
-                        <h2 id={titleId} class="text-lg font-semibold">{props.title}</h2>
-                        <button type="button" onClick={() => props.onClose()} aria-label={t("common.close")}
-                                class="rounded-lg p-1.5 text-muted hover:bg-surface hover:text-ink">
-                            <X size={18}/>
+                        <h2 id={titleId} class="text-lg font-semibold">
+                            {props.title}
+                        </h2>
+                        <button
+                            type="button"
+                            onClick={() => props.onClose()}
+                            aria-label={t("common.close")}
+                            class="rounded-lg p-1.5 text-muted hover:bg-surface hover:text-ink"
+                        >
+                            <X size={18} />
                         </button>
                     </header>
-                    <div class="overflow-y-auto px-5 py-4">{props.children}</div>
+                    <div class="overflow-y-auto px-5 py-4">
+                        {props.children}
+                    </div>
                     <Show when={props.footer}>
-                        <footer class="flex justify-end gap-2 border-t border-line px-5 py-3">{props.footer}</footer>
+                        <footer class="flex justify-end gap-2 border-t border-line px-5 py-3">
+                            {props.footer}
+                        </footer>
                     </Show>
                 </div>
             </Show>

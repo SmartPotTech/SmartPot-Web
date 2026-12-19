@@ -18,8 +18,10 @@ export const es = {
     "api.error429": "Hiciste demasiadas solicitudes. Espera un momento.",
     "api.error503": "El servicio no está disponible en este momento.",
     "api.errorUnexpected": "Ocurrió un error inesperado.",
-    "api.offline": "Estás sin conexión. Revisa tu internet e inténtalo de nuevo.",
-    "api.unreachable": "No pudimos conectar con SmartPot. Inténtalo de nuevo en unos segundos.",
+    "api.offline":
+        "Estás sin conexión. Revisa tu internet e inténtalo de nuevo.",
+    "api.unreachable":
+        "No pudimos conectar con SmartPot. Inténtalo de nuevo en unos segundos.",
     "nav.dashboard": "Panel",
     "nav.crops": "Cultivos",
     "nav.control": "Control",
@@ -44,14 +46,18 @@ export const es = {
     "public.footerTagline": "Monitoreo de cultivos hidropónicos",
     "public.github": "SmartPotTech en GitHub",
     "public.licence": "Licencia MIT · Hecho en Colombia",
-    "landing.description": "SmartPot lee los sensores de tu cultivo hidropónico, te explica qué necesita cada planta y puede actuar por ti. Gratis y de código abierto.",
+    "landing.description":
+        "SmartPot lee los sensores de tu cultivo hidropónico, te explica qué necesita cada planta y puede actuar por ti. Gratis y de código abierto.",
     "landing.heroTitle": "Monitoreo de cultivos hidropónicos",
-    "landing.heroBody": "SmartPot lee los sensores de tu cultivo, te dice qué necesita cada planta y por qué, y puede actuar por ti.",
+    "landing.heroBody":
+        "SmartPot lee los sensores de tu cultivo, te dice qué necesita cada planta y por qué, y puede actuar por ti.",
     "landing.ctaCreate": "Crear cuenta gratis",
     "landing.ctaDemo": "Probar el asistente interactivo",
-    "landing.heroNote": "Sin hardware: empieza con un cultivo virtual que SmartPot simula.",
+    "landing.heroNote":
+        "Sin hardware: empieza con un cultivo virtual que SmartPot simula.",
     "landing.demo.title": "Prueba el asistente",
-    "landing.demo.caption": "Ejemplo con los rangos reales de cada especie y las reglas del agente.",
+    "landing.demo.caption":
+        "Ejemplo con los rangos reales de cada especie y las reglas del agente.",
     "landing.demo.species": "Especie",
     "landing.demo.presets": "Escenarios rápidos",
     "landing.demo.preset.optimal": "Óptimo",
@@ -66,58 +72,84 @@ export const es = {
     "landing.demo.nothing": "Nada: las tres lecturas están en su rango.",
     "landing.demo.actionFanOn": "Enciende el ventilador 10 minutos.",
     "landing.demo.actionFanOff": "Apaga el ventilador.",
-    "landing.demo.actionPhDown": "Da una dosis de 3 s de pH Down, si el modelo de corrección de pH la confirma.",
-    "landing.demo.actionNutrients": "Da una dosis de 3 s de solución nutritiva.",
-    "landing.demo.lockoutRule": "Regla «Bloqueo de nutrientes» · confianza heurística {certainty}",
-    "landing.demo.lockoutBody": "Los nutrientes están presentes en la solución, pero un pH fuera de rango impide la absorción. Corrige el pH antes de agregar más nutrientes.",
-    "landing.demo.lowPh": "pH bajo: el asistente te avisa; el agente no tiene dosificador para subirlo.",
-    "landing.demo.footnote": "En la app también cuentan la humedad, la luz, el sustrato, el pronóstico y la hora: de 22:00 a 6:00 el agente no enciende la luz.",
+    "landing.demo.actionPhDown":
+        "Da una dosis de 3 s de pH Down, si el modelo de corrección de pH la confirma.",
+    "landing.demo.actionNutrients":
+        "Da una dosis de 3 s de solución nutritiva.",
+    "landing.demo.lockoutRule":
+        "Regla «Bloqueo de nutrientes» · confianza heurística {certainty}",
+    "landing.demo.lockoutBody":
+        "Los nutrientes están presentes en la solución, pero un pH fuera de rango impide la absorción. Corrige el pH antes de agregar más nutrientes.",
+    "landing.demo.lowPh":
+        "pH bajo: el asistente te avisa; el agente no tiene dosificador para subirlo.",
+    "landing.demo.footnote":
+        "En la app también cuentan la humedad, la luz, el sustrato, el pronóstico y la hora: de 22:00 a 6:00 el agente no enciende la luz.",
     "landing.showcase.title": "Lo que ves en la app",
-    "landing.showcase.body": "Cada cultivo tiene su página: lecturas en vivo, diagnóstico, pronóstico y lo que hizo el agente. Desliza para ver cada parte.",
+    "landing.showcase.body":
+        "Cada cultivo tiene su página: lecturas en vivo, diagnóstico, pronóstico y lo que hizo el agente. Desliza para ver cada parte.",
     "landing.showcase.example": "Ejemplo · Lechuga en tubos NFT",
     "landing.showcase.live": "Lecturas en vivo",
-    "landing.showcase.liveBody": "Llegan por MQTT y aparecen sin recargar la página, cada una frente al rango de su especie.",
+    "landing.showcase.liveBody":
+        "Llegan por MQTT y aparecen sin recargar la página, cada una frente al rango de su especie.",
     "landing.showcase.diagnosis": "Diagnóstico con confianza heurística",
-    "landing.showcase.diagnosisBody": "Cada conclusión dice qué regla la produjo y su nivel de confianza heurística / prioridad.",
+    "landing.showcase.diagnosisBody":
+        "Cada conclusión dice qué regla la produjo y su nivel de confianza heurística / prioridad.",
     "landing.showcase.diagnosisRule": "Crecimiento ahilado (etiolación)",
-    "landing.showcase.diagnosisMessage": "Poca luz con temperatura cálida: la planta estira los tallos buscando luz y se debilita.",
-    "landing.showcase.diagnosisAction": "Luz insuficiente: enciendo la luz UV durante 15 minutos.",
+    "landing.showcase.diagnosisMessage":
+        "Poca luz con temperatura cálida: la planta estira los tallos buscando luz y se debilita.",
+    "landing.showcase.diagnosisAction":
+        "Luz insuficiente: enciendo la luz UV durante 15 minutos.",
     "landing.showcase.certainty": "confianza heurística {value}",
     "landing.showcase.forecast": "Pronóstico",
-    "landing.showcase.forecastBody": "Si una variable va a salir de su rango en menos de una hora, el agente se adelanta.",
+    "landing.showcase.forecastBody":
+        "Si una variable va a salir de su rango en menos de una hora, el agente se adelanta.",
     "landing.showcase.forecastTrend": "Bajando 1,4 puntos por hora",
-    "landing.showcase.forecastLimit": "Llega al mínimo ({min}) en unos 40 minutos",
-    "landing.showcase.forecastAction": "Riego preventivo: el sustrato llegará al mínimo en menos de 1 h.",
+    "landing.showcase.forecastLimit":
+        "Llega al mínimo ({min}) en unos 40 minutos",
+    "landing.showcase.forecastAction":
+        "Riego preventivo: el sustrato llegará al mínimo en menos de 1 h.",
     "landing.showcase.health": "Índice de salud",
-    "landing.showcase.healthBody": "La lógica difusa resume las seis variables en un número de 0 a 100.",
+    "landing.showcase.healthBody":
+        "La lógica difusa resume las seis variables en un número de 0 a 100.",
     "landing.showcase.healthOf": "de 100",
     "landing.showcase.fleet": "Todos tus cultivos",
-    "landing.showcase.fleetBody": "Si el mismo problema aparece en varios cultivos, probablemente es del entorno y no de uno en particular.",
-    "landing.showcase.fleetIssue": "Poca luz en 2 de 2 cultivos: probablemente sea un problema del entorno y no de un cultivo en particular.",
+    "landing.showcase.fleetBody":
+        "Si el mismo problema aparece en varios cultivos, probablemente es del entorno y no de uno en particular.",
+    "landing.showcase.fleetIssue":
+        "Poca luz en 2 de 2 cultivos: probablemente sea un problema del entorno y no de un cultivo en particular.",
     "landing.showcase.fleetCrop1": "Lechugas del balcón",
     "landing.showcase.fleetCrop2": "Tomates cherry",
     "landing.how.title": "Cómo empieza",
     "landing.how.step1": "Primero, crea el cultivo.",
-    "landing.how.step1Response": "SmartPot carga los rangos de la especie, genera la clave del dispositivo y le asigna sus tópicos MQTT.",
+    "landing.how.step1Response":
+        "SmartPot carga los rangos de la especie, genera la clave del dispositivo y le asigna sus tópicos MQTT.",
     "landing.how.kind": "Origen",
     "landing.how.form": "Forma",
-    "landing.how.step2": "Luego, conecta el ESP32 o deja que SmartPot lo simule.",
-    "landing.how.step2Note": "El firmware en Rust publica cada 15 s (30 s en MicroPython) por TLS, en el puerto 8883. Un cultivo virtual no necesita nada de esto.",
-    "landing.how.step2Response": "La lectura aparece al instante en la página del cultivo.",
+    "landing.how.step2":
+        "Luego, conecta el ESP32 o deja que SmartPot lo simule.",
+    "landing.how.step2Note":
+        "El firmware en Rust publica cada 15 s (30 s en MicroPython) por TLS, en el puerto 8883. Un cultivo virtual no necesita nada de esto.",
+    "landing.how.step2Response":
+        "La lectura aparece al instante en la página del cultivo.",
     "landing.how.step3": "Y lee lo que dice el asistente.",
-    "landing.how.step3Response": "Con el modo automático activo, el agente ejecuta la acción; si no, te la propone.",
+    "landing.how.step3Response":
+        "Con el modo automático activo, el agente ejecuta la acción; si no, te la propone.",
     "landing.how.suggested": "Acción sugerida",
     "landing.how.apply": "Aplicar",
     "landing.species.title": "Rangos ideales por especie",
-    "landing.species.body": "Son los rangos con los que el asistente diagnostica cada cultivo. SmartPot los carga al crearlo.",
+    "landing.species.body":
+        "Son los rangos con los que el asistente diagnostica cada cultivo. SmartPot los carga al crearlo.",
     "landing.species.name": "Especie",
     "landing.features.title": "Qué mide, qué mueve y cómo decide",
     "landing.features.sensors": "Sensores",
-    "landing.features.sensorsBody": "Llegan del ESP32 por MQTT o los simula un cultivo virtual.",
+    "landing.features.sensorsBody":
+        "Llegan del ESP32 por MQTT o los simula un cultivo virtual.",
     "landing.features.actuators": "Actuadores",
-    "landing.features.actuatorsBody": "El agente usa solo los que tiene tu cultivo, y solo en modo automático.",
+    "landing.features.actuatorsBody":
+        "El agente usa solo los que tiene tu cultivo, y solo en modo automático.",
     "landing.features.assistant": "Asistente",
-    "landing.features.assistantBody": "Cada recomendación muestra la regla y la confianza heurística o prioridad que la respaldan.",
+    "landing.features.assistantBody":
+        "Cada recomendación muestra la regla y la confianza heurística o prioridad que la respaldan.",
     "landing.features.ai1": "Sistema experto de 21 reglas",
     "landing.features.ai2": "Índice de salud con lógica difusa",
     "landing.features.ai3": "Pronóstico de cada variable",
@@ -127,7 +159,8 @@ export const es = {
     "landing.features.ai7": "Agente con descanso nocturno",
     "landing.features.ai8": "Comparación entre tus cultivos",
     "landing.open.title": "Abierto de punta a punta",
-    "landing.open.body": "Cada pieza es un repositorio público. El dispositivo se conecta con TLS, cada cultivo tiene su propia clave y el broker solo le deja publicar en sus tópicos.",
+    "landing.open.body":
+        "Cada pieza es un repositorio público. El dispositivo se conecta con TLS, cada cultivo tiene su propia clave y el broker solo le deja publicar en sus tópicos.",
     "landing.open.component": "Pieza",
     "landing.open.stack": "Tecnología",
     "landing.open.repo": "Repositorio",
@@ -142,26 +175,36 @@ export const es = {
     "landing.open.db": "Lecturas en series de tiempo",
     "landing.open.mcp": "Conexión con asistentes de IA (MCP)",
     "landing.faqTitle": "Preguntas frecuentes",
-    "landing.iosHint": "En iPhone, toca «Compartir» y luego «Agregar a pantalla de inicio».",
+    "landing.iosHint":
+        "En iPhone, toca «Compartir» y luego «Agregar a pantalla de inicio».",
     "landing.install": "Instalar SmartPot",
-    "landing.final": "Crea tu primer cultivo, real o virtual, y mira qué te dice el asistente.",
+    "landing.final":
+        "Crea tu primer cultivo, real o virtual, y mira qué te dice el asistente.",
     "faq.q1": "¿Qué es SmartPot?",
-    "faq.a1": "Una plataforma abierta para monitorear y automatizar cultivos hidropónicos en maceta, tubos NFT, torre o balsa. Un ESP32 envía sus lecturas por MQTT, o SmartPot las simula en un cultivo virtual; la aplicación las muestra en vivo, las analiza y puede controlar la bomba, la luz, el ventilador, el humidificador y los dosificadores.",
+    "faq.a1":
+        "Una plataforma abierta para monitorear y automatizar cultivos hidropónicos en maceta, tubos NFT, torre o balsa. Un ESP32 envía sus lecturas por MQTT, o SmartPot las simula en un cultivo virtual; la aplicación las muestra en vivo, las analiza y puede controlar la bomba, la luz, el ventilador, el humidificador y los dosificadores.",
     "faq.q2": "¿Necesito hardware?",
-    "faq.a2": "No. Puedes crear un cultivo virtual que SmartPot simula, o uno real con el firmware simulado en Wokwi o grabado en una placa ESP32 con sensores. Al crearlo eliges real o virtual, y eso no cambia después.",
+    "faq.a2":
+        "No. Puedes crear un cultivo virtual que SmartPot simula, o uno real con el firmware simulado en Wokwi o grabado en una placa ESP32 con sensores. Al crearlo eliges real o virtual, y eso no cambia después.",
     "faq.q3": "¿Qué cultivos soporta?",
-    "faq.a3": "Lechuga, tomate, fresa, albahaca, espinaca y pimentón, cada uno con sus rangos ideales de temperatura, humedad, luz, pH, nutrientes y humedad del sustrato.",
+    "faq.a3":
+        "Lechuga, tomate, fresa, albahaca, espinaca y pimentón, cada uno con sus rangos ideales de temperatura, humedad, luz, pH, nutrientes y humedad del sustrato.",
     "faq.q4": "¿Cómo decide el asistente?",
-    "faq.a4": "Combina un sistema experto con reglas de agronomía, lógica difusa para el índice de salud, modelos de aprendizaje automático y un agente reactivo. Cada recomendación muestra las reglas y la confianza heurística que la respaldan.",
+    "faq.a4":
+        "Combina un sistema experto con reglas de agronomía, lógica difusa para el índice de salud, modelos de aprendizaje automático y un agente reactivo. Cada recomendación muestra las reglas y la confianza heurística que la respaldan.",
     "faq.q5": "¿Es seguro conectar mi dispositivo?",
-    "faq.a5": "La conexión va cifrada con TLS, cada cultivo tiene su propia clave de dispositivo y el broker solo le permite publicar y recibir mensajes en los tópicos de ese cultivo.",
+    "faq.a5":
+        "La conexión va cifrada con TLS, cada cultivo tiene su propia clave de dispositivo y el broker solo le permite publicar y recibir mensajes en los tópicos de ese cultivo.",
     "faq.q6": "¿Cuánto cuesta?",
-    "faq.a6": "Nada. SmartPot es gratuito y de código abierto bajo licencia MIT: incluye 20 cultivos por cuenta, 5 virtuales, 10 conexiones MCP y despliegue propio ilimitado bajo licencia MIT con Docker.",
+    "faq.a6":
+        "Nada. SmartPot es gratuito y de código abierto bajo licencia MIT: incluye 20 cultivos por cuenta, 5 virtuales, 10 conexiones MCP y despliegue propio ilimitado bajo licencia MIT con Docker.",
     "faq.q7": "¿Se instala como una app?",
-    "faq.a7": "Sí. Es una aplicación web progresiva: se instala desde el navegador en Android, iOS o escritorio, sin pasar por una tienda. Sin conexión abre la última versión guardada y lo avisa; los datos nuevos llegan al reconectar.",
+    "faq.a7":
+        "Sí. Es una aplicación web progresiva: se instala desde el navegador en Android, iOS o escritorio, sin pasar por una tienda. Sin conexión abre la última versión guardada y lo avisa; los datos nuevos llegan al reconectar.",
     "notFound.title": "Página no encontrada",
     "notFound.heading": "Esta página no existe",
-    "notFound.body": "Puede que el enlace esté mal escrito o que la página se haya movido.",
+    "notFound.body":
+        "Puede que el enlace esté mal escrito o que la página se haya movido.",
     "notFound.home": "Volver al inicio",
     "prefs.language": "Idioma",
     "prefs.languageNow": "Idioma: {current}. Cambiar a {next}",
@@ -180,7 +223,8 @@ export const es = {
     "validation.emailInvalid": "El correo no es válido",
     "validation.passwordShort": "Usa al menos 8 caracteres",
     "validation.passwordLong": "La contraseña es demasiado larga",
-    "validation.passwordMix": "Incluye una mayúscula, una minúscula y un número",
+    "validation.passwordMix":
+        "Incluye una mayúscula, una minúscula y un número",
     "validation.nameMin": "El {label} debe tener al menos 2 caracteres",
     "validation.nameMax": "El {label} puede tener hasta {max} caracteres",
     "validation.nameChars": "El {label} solo puede tener letras y espacios",
@@ -196,11 +240,14 @@ export const es = {
     "auth.password": "Contraseña",
     "auth.firstName": "Nombre",
     "auth.lastName": "Apellido",
-    "auth.passwordHint": "Mínimo 8 caracteres con mayúscula, minúscula y número",
+    "auth.passwordHint":
+        "Mínimo 8 caracteres con mayúscula, minúscula y número",
     "auth.login.title": "Ingresar",
-    "auth.login.description": "Ingresa a SmartPot para ver y controlar tus cultivos.",
+    "auth.login.description":
+        "Ingresa a SmartPot para ver y controlar tus cultivos.",
     "auth.login.heading": "Ingresa a SmartPot",
-    "auth.login.subtitle": "Monitorea y cuida tus cultivos desde cualquier lugar.",
+    "auth.login.subtitle":
+        "Monitorea y cuida tus cultivos desde cualquier lugar.",
     "auth.login.noAccount": "¿No tienes cuenta?",
     "auth.login.createFree": "Créala gratis",
     "auth.login.passwordRequired": "Escribe tu contraseña",
@@ -209,25 +256,30 @@ export const es = {
     "auth.login.forgot": "¿Olvidaste tu contraseña?",
     "auth.login.submit": "Ingresar",
     "auth.register.title": "Crear cuenta",
-    "auth.register.description": "Crea tu cuenta gratis de SmartPot y crea tu primer cultivo, real o virtual.",
+    "auth.register.description":
+        "Crea tu cuenta gratis de SmartPot y crea tu primer cultivo, real o virtual.",
     "auth.register.heading": "Crea tu cuenta",
     "auth.register.subtitle": "Gratis y en menos de un minuto.",
     "auth.register.haveAccount": "¿Ya tienes cuenta?",
     "auth.register.signIn": "Ingresa",
     "auth.register.strength": "Seguridad: {label}",
     "auth.register.failed": "No pudimos crear tu cuenta",
-    "auth.register.privacy": "Tus datos solo se usan para tu cuenta y tus cultivos. Puedes eliminarlos cuando quieras desde tu perfil.",
+    "auth.register.privacy":
+        "Tus datos solo se usan para tu cuenta y tus cultivos. Puedes eliminarlos cuando quieras desde tu perfil.",
     "auth.forgot.title": "Recuperar contraseña",
-    "auth.forgot.description": "Solicita un enlace por correo para restablecer tu contraseña de SmartPot.",
+    "auth.forgot.description":
+        "Solicita un enlace por correo para restablecer tu contraseña de SmartPot.",
     "auth.forgot.heading": "Recupera tu contraseña",
     "auth.forgot.subtitle": "Te enviaremos un enlace para crear una nueva.",
     "auth.forgot.back": "Volver a ingresar",
     "auth.forgot.submit": "Enviar enlace",
     "auth.forgot.failed": "No pudimos enviar el correo",
     "auth.forgot.sentTitle": "Revisa tu correo",
-    "auth.forgot.sentBody": "Si hay una cuenta con ese correo, recibirás un enlace válido por 30 minutos.",
+    "auth.forgot.sentBody":
+        "Si hay una cuenta con ese correo, recibirás un enlace válido por 30 minutos.",
     "auth.reset.title": "Nueva contraseña",
-    "auth.reset.description": "Crea una nueva contraseña segura para recuperar el acceso a tu cuenta de SmartPot.",
+    "auth.reset.description":
+        "Crea una nueva contraseña segura para recuperar el acceso a tu cuenta de SmartPot.",
     "auth.reset.heading": "Crea una nueva contraseña",
     "auth.reset.another": "Pedir otro enlace",
     "auth.reset.newPassword": "Nueva contraseña",
@@ -249,48 +301,66 @@ export const es = {
     "catalog.crop.PEPPER": "Pimentón",
     "catalog.crop.PEPPER.hint": "Fruto de clima cálido y luz intensa.",
     "catalog.kind.REAL": "Real",
-    "catalog.kind.REAL.hint": "Un ESP32 con el firmware de SmartPot, físico o simulado en Wokwi, con sus sensores y actuadores.",
+    "catalog.kind.REAL.hint":
+        "Un ESP32 con el firmware de SmartPot, físico o simulado en Wokwi, con sus sensores y actuadores.",
     "catalog.kind.VIRTUAL": "Virtual",
-    "catalog.kind.VIRTUAL.hint": "SmartPot lo simula por ti, siempre encendido: clima real, día y noche o valores a mano.",
+    "catalog.kind.VIRTUAL.hint":
+        "SmartPot lo simula por ti, siempre encendido: clima real, día y noche o valores a mano.",
     "catalog.form.POT": "Maceta",
     "catalog.form.POT.phrase": "en maceta",
-    "catalog.form.POT.hint": "Una planta en su maceta con depósito y riego por goteo.",
+    "catalog.form.POT.hint":
+        "Una planta en su maceta con depósito y riego por goteo.",
     "catalog.form.NFT": "Tubos NFT",
     "catalog.form.NFT.phrase": "en tubos NFT",
-    "catalog.form.NFT.hint": "Tubos horizontales por los que corre una película de solución nutritiva.",
+    "catalog.form.NFT.hint":
+        "Tubos horizontales por los que corre una película de solución nutritiva.",
     "catalog.form.TOWER": "Torre vertical",
     "catalog.form.TOWER.phrase": "en torre vertical",
-    "catalog.form.TOWER.hint": "Bolsillos escalonados; la bomba sube la solución y baja por gravedad.",
+    "catalog.form.TOWER.hint":
+        "Bolsillos escalonados; la bomba sube la solución y baja por gravedad.",
     "catalog.form.RAFT": "Balsa flotante",
     "catalog.form.RAFT.phrase": "en balsa flotante",
-    "catalog.form.RAFT.hint": "Plantas sobre una balsa que flota en un estanque de solución aireada.",
+    "catalog.form.RAFT.hint":
+        "Plantas sobre una balsa que flota en un estanque de solución aireada.",
     "catalog.setting.INDOOR": "Bajo techo",
-    "catalog.setting.INDOOR.hint": "Dentro de la casa, un invernadero cerrado o un cuarto de cultivo.",
+    "catalog.setting.INDOOR.hint":
+        "Dentro de la casa, un invernadero cerrado o un cuarto de cultivo.",
     "catalog.setting.OUTDOOR": "Al aire libre",
-    "catalog.setting.OUTDOOR.hint": "Balcón, terraza, patio o huerta, con el clima de afuera.",
+    "catalog.setting.OUTDOOR.hint":
+        "Balcón, terraza, patio o huerta, con el clima de afuera.",
     "catalog.exposure.FULL_SUN.OUTDOOR": "Pleno sol",
     "catalog.exposure.FULL_SUN.OUTDOOR.hint": "6 horas o más de sol directo.",
     "catalog.exposure.FULL_SUN.OUTDOOR.phrase": "a pleno sol",
     "catalog.exposure.FULL_SUN.INDOOR": "Ventana soleada",
-    "catalog.exposure.FULL_SUN.INDOOR.hint": "Le da el sol directo por la ventana.",
+    "catalog.exposure.FULL_SUN.INDOOR.hint":
+        "Le da el sol directo por la ventana.",
     "catalog.exposure.FULL_SUN.INDOOR.phrase": "junto a una ventana soleada",
     "catalog.exposure.PARTIAL_SUN.OUTDOOR": "Media sombra",
-    "catalog.exposure.PARTIAL_SUN.OUTDOOR.hint": "Sol de la mañana o filtrado, de 3 a 5 horas.",
+    "catalog.exposure.PARTIAL_SUN.OUTDOOR.hint":
+        "Sol de la mañana o filtrado, de 3 a 5 horas.",
     "catalog.exposure.PARTIAL_SUN.OUTDOOR.phrase": "en media sombra",
     "catalog.exposure.PARTIAL_SUN.INDOOR": "Luz indirecta",
-    "catalog.exposure.PARTIAL_SUN.INDOOR.hint": "Cerca de una ventana, sin sol directo.",
+    "catalog.exposure.PARTIAL_SUN.INDOOR.hint":
+        "Cerca de una ventana, sin sol directo.",
     "catalog.exposure.PARTIAL_SUN.INDOOR.phrase": "con luz indirecta",
     "catalog.exposure.SHADE.OUTDOOR": "Sombra",
-    "catalog.exposure.SHADE.OUTDOOR.hint": "Bajo un techo o un árbol: menos de 3 horas de sol.",
+    "catalog.exposure.SHADE.OUTDOOR.hint":
+        "Bajo un techo o un árbol: menos de 3 horas de sol.",
     "catalog.exposure.SHADE.OUTDOOR.phrase": "en sombra",
     "catalog.exposure.SHADE.INDOOR": "Sin luz natural",
-    "catalog.exposure.SHADE.INDOOR.hint": "Lejos de las ventanas; depende de la lámpara.",
+    "catalog.exposure.SHADE.INDOOR.hint":
+        "Lejos de las ventanas; depende de la lámpara.",
     "catalog.exposure.SHADE.INDOOR.phrase": "sin luz natural",
-    "catalog.light.LETTUCE": "La lechuga prefiere media sombra: con sol fuerte se espiga.",
-    "catalog.light.SPINACH": "La espinaca prefiere media sombra y clima fresco.",
-    "catalog.light.TOMATO": "El tomate es de sol: de 6 a 8 horas de sol directo.",
-    "catalog.light.PEPPER": "El pimentón es de sol: de 6 a 8 horas de sol directo.",
-    "catalog.light.STRAWBERRY": "La fresa necesita al menos 6 horas de sol directo.",
+    "catalog.light.LETTUCE":
+        "La lechuga prefiere media sombra: con sol fuerte se espiga.",
+    "catalog.light.SPINACH":
+        "La espinaca prefiere media sombra y clima fresco.",
+    "catalog.light.TOMATO":
+        "El tomate es de sol: de 6 a 8 horas de sol directo.",
+    "catalog.light.PEPPER":
+        "El pimentón es de sol: de 6 a 8 horas de sol directo.",
+    "catalog.light.STRAWBERRY":
+        "La fresa necesita al menos 6 horas de sol directo.",
     "catalog.light.BASIL": "La albahaca es de sol: 6 horas de sol directo.",
     "catalog.inPlace": "en {name}",
     "catalog.actuator.WATER_PUMP": "Bomba de agua",
@@ -343,19 +413,23 @@ export const es = {
     "profile.changeFailed": "No se pudo cambiar",
     "profile.currentPassword": "Contraseña actual",
     "profile.newPassword": "Nueva contraseña",
-    "profile.learningHint": "Consulta el estado de los modelos de IA, calibración y el ciclo de entrenamiento continuo.",
+    "profile.learningHint":
+        "Consulta el estado de los modelos de IA, calibración y el ciclo de entrenamiento continuo.",
     "profile.viewLearning": "Ver aprendizaje continuo",
     "profile.session": "Sesión",
     "profile.sessionHint": "Cierra la sesión en este dispositivo.",
     "profile.deleteAccount": "Eliminar cuenta",
-    "profile.deleteHint": "Se borran tu cuenta, tus cultivos, sus lecturas y tus alertas. No se puede deshacer.",
+    "profile.deleteHint":
+        "Se borran tu cuenta, tus cultivos, sus lecturas y tus alertas. No se puede deshacer.",
     "profile.deleteMine": "Eliminar mi cuenta",
     "profile.deleteTitle": "¿Eliminar tu cuenta?",
     "profile.deleteConfirm": "Sí, eliminar todo",
-    "profile.deleteBody": "Tus cultivos quedarán desconectados y perderás todo el historial.",
+    "profile.deleteBody":
+        "Tus cultivos quedarán desconectados y perderás todo el historial.",
     "profile.deleteFailed": "No pudimos eliminar tu cuenta",
     "profile.preferences": "Preferencias",
-    "profile.preferencesHint": "Idioma y apariencia de la aplicación. Se guardan en este dispositivo.",
+    "profile.preferencesHint":
+        "Idioma y apariencia de la aplicación. Se guardan en este dispositivo.",
     "mcp.expiry.never": "Sin vencimiento",
     "mcp.expiry.30": "30 días",
     "mcp.expiry.90": "90 días",
@@ -364,14 +438,16 @@ export const es = {
     "mcp.scope.read": "Solo lectura",
     "mcp.scope.readHint": "Consulta cultivos, lecturas, diagnósticos y avisos.",
     "mcp.scope.control": "Control",
-    "mcp.scope.controlHint": "Además crea, edita y borra cultivos y acciona actuadores (el asistente pide confirmación).",
+    "mcp.scope.controlHint":
+        "Además crea, edita y borra cultivos y acciona actuadores (el asistente pide confirmación).",
     "mcp.nameMax": "Máximo 60 caracteres",
     "mcp.nameRequired": "Ponle un nombre, por ejemplo el del asistente",
     "mcp.createFailed": "No se pudo crear",
     "mcp.revoked": "Conexión «{name}» revocada",
     "mcp.revokeFailed": "No se pudo revocar",
     "mcp.title": "Conexiones con asistentes de IA",
-    "mcp.description": "Conecta un asistente compatible con MCP para que consulte o maneje tus cultivos. Cada conexión tiene su propio token y alcance, y la revocas cuando quieras sin cambiar tu contraseña.",
+    "mcp.description":
+        "Conecta un asistente compatible con MCP para que consulte o maneje tus cultivos. Cada conexión tiene su propio token y alcance, y la revocas cuando quieras sin cambiar tu contraseña.",
     "mcp.nameLabel": "Nombre de la conexión",
     "mcp.namePlaceholder": "Asistente del portátil",
     "mcp.scope": "Alcance",
@@ -381,7 +457,8 @@ export const es = {
     "mcp.active": "Conexiones activas",
     "mcp.revokeTitle": "¿Revocar la conexión?",
     "mcp.revokeConfirm": "Sí, revocar",
-    "mcp.revokeBody": "El asistente que use «{name}» perderá el acceso al instante. Puedes crear otra conexión cuando quieras.",
+    "mcp.revokeBody":
+        "El asistente que use «{name}» perderá el acceso al instante. Puedes crear otra conexión cuando quieras.",
     "mcp.expired": "Vencida",
     "mcp.created": "Creada {date} · {usage}",
     "mcp.lastUsed": "último uso {time}",
@@ -389,10 +466,12 @@ export const es = {
     "mcp.expires": " · vence {date}",
     "mcp.revokeLabel": "Revocar {name}",
     "mcp.revoke": "Revocar",
-    "mcp.copyToken": "Copia el token de «{name}» ahora: por seguridad no se vuelve a mostrar.",
+    "mcp.copyToken":
+        "Copia el token de «{name}» ahora: por seguridad no se vuelve a mostrar.",
     "mcp.tokenLabel": "Token de conexión",
     "mcp.configLabel": "Configuración del cliente MCP (HTTP)",
-    "mcp.replaceUrl": "Reemplaza la URL por la del servidor MCP de SmartPot (en la demo, http://localhost:8002).",
+    "mcp.replaceUrl":
+        "Reemplaza la URL por la del servidor MCP de SmartPot (en la demo, http://localhost:8002).",
     "mcp.saved": "Ya lo guardé",
     "mcp.copy": "Copiar",
     "mcp.copied": "Copiado",
@@ -406,14 +485,17 @@ export const es = {
     "channels.unlinked": "Canal desvinculado",
     "channels.failed": "No se pudo completar",
     "channels.title": "Aplicaciones",
-    "channels.description": "Recibe los avisos de tus cultivos donde ya conversas. Cada cultivo elige en Ajustes qué avisa, cada cuánto y con quién lo compartes.",
+    "channels.description":
+        "Recibe los avisos de tus cultivos donde ya conversas. Cada cultivo elige en Ajustes qué avisa, cada cuánto y con quién lo compartes.",
     "channels.unavailable": "No disponible",
     "channels.linkButton": "Vincular {name}",
     "channels.technical": "Detalle técnico",
-    "channels.notOffered": "Este servidor aún no ofrece {name}. Quien lo administra debe definir ",
+    "channels.notOffered":
+        "Este servidor aún no ofrece {name}. Quien lo administra debe definir ",
     "channels.and": " y ",
     "channels.restart": "en el entorno de SmartPot-API y reiniciarla.",
-    "channels.linkHelp": "Toca «Vincular»: se abrirá {name} con un código de un solo uso. Presiona ",
+    "channels.linkHelp":
+        "Toca «Vincular»: se abrirá {name} con un código de un solo uso. Presiona ",
     "channels.linkHelpStart": "Iniciar",
     "channels.linkHelpEnd": " en el chat del bot y listo.",
     "channels.alreadyLinked": "Ya lo vinculé",
@@ -435,14 +517,16 @@ export const es = {
     "notifications.title": "Alertas",
     "notifications.markAll": "Marcar todas como leídas",
     "notifications.emptyTitle": "Sin alertas",
-    "notifications.emptyBody": "Aquí verás los avisos de tus cultivos, de sus dispositivos y del asistente de IA.",
+    "notifications.emptyBody":
+        "Aquí verás los avisos de tus cultivos, de sus dispositivos y del asistente de IA.",
     "notifications.viewCrop": "Ver cultivo",
     "notifications.markRead": "Marcar como leída",
     "notifications.delete": "Eliminar alerta",
     "notifications.actionFailed": "No se pudo actualizar la alerta",
     "actions.title": "Acciones",
     "actions.eyebrow": "Centro de acciones",
-    "actions.description": "Aplica lo que recomienda el asistente a varios cultivos y revisa todo lo que se ha ejecutado.",
+    "actions.description":
+        "Aplica lo que recomienda el asistente a varios cultivos y revisa todo lo que se ha ejecutado.",
     "actions.statSuggested": "Sugeridas ahora",
     "actions.statExecuted": "Ejecutadas (últimas 100)",
     "actions.statAgent": "Del agente de IA",
@@ -455,7 +539,8 @@ export const es = {
     "actions.sourceUser": "Personas",
     "actions.sourceAgent": "Agente de IA",
     "actions.emptyTitle": "Sin acciones",
-    "actions.emptyBody": "Aquí aparecerán las órdenes enviadas a tus cultivos, por ti o por el agente.",
+    "actions.emptyBody":
+        "Aquí aparecerán las órdenes enviadas a tus cultivos, por ti o por el agente.",
     "actions.badgeAgent": "Agente",
     "actions.badgePerson": "Persona",
     "actions.unavailable": "El asistente no está disponible",
@@ -469,14 +554,17 @@ export const es = {
     "bulk.retryFailed": "Reintentar fallidos",
     "control.title": "Control general",
     "control.eyebrow": "Todos tus cultivos a la vez",
-    "control.description": "Activa el modo automático o envía la misma orden a varios cultivos sin entrar a cada uno.",
+    "control.description":
+        "Activa el modo automático o envía la misma orden a varios cultivos sin entrar a cada uno.",
     "control.statCrops": "Cultivos",
     "control.statAutomatic": "En modo automático",
     "control.statSelected": "Seleccionados",
     "control.emptyTitle": "Sin cultivos para controlar",
-    "control.emptyBody": "Crea un cultivo para poder controlar sus actuadores desde aquí.",
+    "control.emptyBody":
+        "Crea un cultivo para poder controlar sus actuadores desde aquí.",
     "control.autoTitle": "Modo automático",
-    "control.autoBody": "El agente de IA actúa por su cuenta en los cultivos activados.",
+    "control.autoBody":
+        "El agente de IA actúa por su cuenta en los cultivos activados.",
     "control.enableAll": "Activar en todos",
     "control.disableAll": "Desactivar",
     "control.online": "En línea",
@@ -484,7 +572,8 @@ export const es = {
     "control.autoOf": "Modo automático de {name}",
     "control.autoFailed": "No se pudo cambiar el modo automático",
     "control.bulkTitle": "Órdenes en bloque",
-    "control.bulkBody": "Elige los cultivos y la orden. Se omiten los que no tienen ese actuador, los que ya están así y los que esperan otra orden.",
+    "control.bulkBody":
+        "Elige los cultivos y la orden. Se omiten los que no tienen ese actuador, los que ya están así y los que esperan otra orden.",
     "control.crops": "Cultivos",
     "control.shortcuts": "Atajos",
     "control.actuator": "Actuador",
@@ -492,39 +581,53 @@ export const es = {
     "control.turnOn": "Encender",
     "control.turnOff": "Apagar",
     "control.duration": "Duración",
-    "control.submit": "{action} en {count, plural, one {# cultivo} other {# cultivos}}",
+    "control.submit":
+        "{action} en {count, plural, one {# cultivo} other {# cultivos}}",
     "control.confirmBulkTitle": "Confirmar acción física en lote",
-    "control.confirmBulkBody": "Se ejecutará «{action}» en {count} cultivos simultáneamente.",
-    "control.confirmBulkWarning": "Esta operación activará o desactivará actuadores físicos en los cultivos seleccionados. Asegúrate de que las condiciones de las plantas toleren este cambio.",
+    "control.confirmBulkBody":
+        "Se ejecutará «{action}» en {count} cultivos simultáneamente.",
+    "control.confirmBulkWarning":
+        "Esta operación activará o desactivará actuadores físicos en los cultivos seleccionados. Asegúrate de que las condiciones de las plantas toleren este cambio.",
     "control.confirmBulkAction": "Confirmar y ejecutar",
     "learning.title": "Aprendizaje",
     "learning.pageTitle": "Aprendizaje de la IA",
     "learning.eyebrow": "Inteligencia artificial",
-    "learning.description": "El asistente mejora con cada lectura real: aprende a anticipar riego y calor, estima el sustrato y reconoce lo poco habitual.",
+    "learning.description":
+        "El asistente mejora con cada lectura real: aprende a anticipar riego y calor, estima el sustrato y reconoce lo poco habitual.",
     "learning.statReadings": "Lecturas reales",
     "learning.statSpecies": "Especies",
     "learning.statModels": "Modelos entrenados",
     "learning.howTitle": "Cómo aprende",
     "learning.step1": "Datos",
-    "learning.step1Body": "Cada lectura real llega a la IA con el cultivo seudonimizado: aprende de la serie, no de la persona.",
+    "learning.step1Body":
+        "Cada lectura real llega a la IA con el cultivo seudonimizado: aprende de la serie, no de la persona.",
     "learning.step2": "Calidad",
-    "learning.step2Body": "Se mide la completitud y la validez, y se apartan los valores atípicos (rango intercuartílico).",
+    "learning.step2Body":
+        "Se mide la completitud y la validez, y se apartan los valores atípicos (rango intercuartílico).",
     "learning.step3": "Etiquetas",
-    "learning.step3Body": "Lo que pasó en la hora siguiente enseña: ¿se secó el sustrato?, ¿subió la temperatura?",
+    "learning.step3Body":
+        "Lo que pasó en la hora siguiente enseña: ¿se secó el sustrato?, ¿subió la temperatura?",
     "learning.step4": "Comparación",
-    "learning.step4Body": "Siete modelos compiten con validación cruzada temporal frente a una línea base.",
+    "learning.step4Body":
+        "Siete modelos compiten con validación cruzada temporal frente a una línea base.",
     "learning.step5": "Ajuste",
-    "learning.step5Body": "El mejor se afina con búsqueda de hiperparámetros y compite con el modelo vigente.",
+    "learning.step5Body":
+        "El mejor se afina con búsqueda de hiperparámetros y compite con el modelo vigente.",
     "learning.step6": "No supervisado",
-    "learning.step6Body": "K-Means descubre estados típicos y un Isolation Forest reconoce lo poco habitual.",
-    "learning.thresholds": "Una especie empieza a entrenar con {min} lecturas y se reentrena cada {every} lecturas nuevas. ",
-    "learning.persistent": "Los modelos se guardan y sobreviven a los reinicios.",
+    "learning.step6Body":
+        "K-Means descubre estados típicos y un Isolation Forest reconoce lo poco habitual.",
+    "learning.thresholds":
+        "Una especie empieza a entrenar con {min} lecturas y se reentrena cada {every} lecturas nuevas. ",
+    "learning.persistent":
+        "Los modelos se guardan y sobreviven a los reinicios.",
     "learning.memoryOnly": "Este servidor guarda lo aprendido solo en memoria.",
     "learning.emptyTitle": "Aún no hay lecturas reales",
-    "learning.emptyBody": "Conecta un cultivo real y el asistente empezará a aprender de sus lecturas.",
+    "learning.emptyBody":
+        "Conecta un cultivo real y el asistente empezará a aprender de sus lecturas.",
     "learning.readings": "{count, plural, one {# lectura} other {# lecturas}}",
     "learning.crops": "{count, plural, one {# cultivo} other {# cultivos}}",
-    "learning.newReadings": "{count, plural, one {# lectura nueva} other {# lecturas nuevas}}",
+    "learning.newReadings":
+        "{count, plural, one {# lectura nueva} other {# lecturas nuevas}}",
     "learning.summary": "{readings} de {crops}",
     "learning.trained": " · entrenado {time} · {fresh} desde entonces",
     "learning.untrained": " · aún sin entrenar",
@@ -537,11 +640,14 @@ export const es = {
     "learning.validity": "validez {value} %",
     "learning.outliers": "{count} atípicos apartados",
     "learning.states": "Estados de operación",
-    "learning.statesBody": "K-Means con {k} grupos elegidos por silueta ({silhouette}).",
+    "learning.statesBody":
+        "K-Means con {k} grupos elegidos por silueta ({silhouette}).",
     "learning.anomalyTitle": "Lecturas poco habituales",
-    "learning.anomalyBody": "Un Isolation Forest entrenado con {samples} lecturas reales marca como poco habitual el {share} % más raro. Si un cultivo cae ahí sin que nada cambie, conviene revisar los sensores.",
+    "learning.anomalyBody":
+        "Un Isolation Forest entrenado con {samples} lecturas reales marca como poco habitual el {share} % más raro. Si un cultivo cae ahí sin que nada cambie, conviene revisar los sensores.",
     "learning.pending": "Pendiente",
-    "learning.holdout": "{metric} {value} en las lecturas más recientes (línea base {baseline})",
+    "learning.holdout":
+        "{metric} {value} en las lecturas más recientes (línea base {baseline})",
     "learning.compare": "Comparación de modelos para {label}",
     "learning.colModel": "Modelo",
     "learning.colError": "Error (validación)",
@@ -549,7 +655,8 @@ export const es = {
     "learning.examples": "{count} ejemplos",
     "learning.positives": " · {count} casos positivos",
     "overview.title": "Panel general",
-    "overview.description": "Tus cultivos juntos: cómo están, cómo se comparan y qué recomienda el asistente para todos.",
+    "overview.description":
+        "Tus cultivos juntos: cómo están, cómo se comparan y qué recomienda el asistente para todos.",
     "overview.viewCrops": "Ver cultivos",
     "overview.avgHealth": "Salud promedio",
     "overview.outOf100": "de 100",
@@ -559,7 +666,8 @@ export const es = {
     "overview.unreadAlerts": "{count} alertas sin leer",
     "overview.commands24h": "Comandos en 24 h",
     "overview.emptyTitle": "Todavía no tienes cultivos",
-    "overview.emptyBody": "Cuando tengas cultivos, aquí los verás juntos, comparados y analizados por el asistente.",
+    "overview.emptyBody":
+        "Cuando tengas cultivos, aquí los verás juntos, comparados y analizados por el asistente.",
     "overview.createCrop": "Crear un cultivo",
     "table.title": "Última lectura de cada cultivo",
     "table.subtitle": "Frente al rango ideal de su especie.",
@@ -571,7 +679,8 @@ export const es = {
     "fleet.cropFallback": "Cultivo",
     "fleet.none": "El agente no propone acciones en este momento.",
     "fleet.apply": "Aplicar",
-    "fleet.applyTo": "Aplicar en {count, plural, one {# cultivo} other {# cultivos}}",
+    "fleet.applyTo":
+        "Aplicar en {count, plural, one {# cultivo} other {# cultivos}}",
     "fleet.title": "Asistente de IA · todos tus cultivos",
     "fleet.analyzing": "Analizando tus cultivos…",
     "fleet.reanalyze": "Volver a analizar",
@@ -590,7 +699,8 @@ export const es = {
     "compare.variable": "Variable",
     "compare.chartLabel": "Comparación de {metric} entre {count} cultivos",
     "compare.loading": "Cargando lecturas…",
-    "compare.noData": "No hay lecturas en este periodo para los cultivos elegidos.",
+    "compare.noData":
+        "No hay lecturas en este periodo para los cultivos elegidos.",
     "compare.compared": "Cultivos comparados",
     "compare.max": "Máximo {max} cultivos a la vez",
     "compare.activeCrops": "con datos",
@@ -598,13 +708,15 @@ export const es = {
     "compare.low": "bajo",
     "compare.high": "alto",
     "crops.title": "Mis cultivos",
-    "crops.description": "Tus cultivos reales y virtuales con sus lecturas, su asistente y su control. Entra a uno para verlo en vivo.",
+    "crops.description":
+        "Tus cultivos reales y virtuales con sus lecturas, su asistente y su control. Entra a uno para verlo en vivo.",
     "crops.new": "Nuevo cultivo",
     "crops.statCrops": "Cultivos",
     "crops.statOnline": "En línea",
     "crops.statAttention": "Necesitan atención",
     "crops.emptyTitle": "Crea tu primer cultivo",
-    "crops.emptyBody": "Elige si es real (un ESP32, físico o en Wokwi) o virtual (lo simula SmartPot), su especie y su forma: maceta, tubos NFT, torre o balsa.",
+    "crops.emptyBody":
+        "Elige si es real (un ESP32, físico o en Wokwi) o virtual (lo simula SmartPot), su especie y su forma: maceta, tubos NFT, torre o balsa.",
     "card.online": "En línea",
     "card.offline": "Desconectado",
     "card.tempShort": "Temp.",
@@ -615,7 +727,8 @@ export const es = {
     "card.lastReading": "Última lectura {time}",
     "cred.copy": "Copiar {label}",
     "cred.saveNow": "Guarda la clave ahora",
-    "cred.saveNowBody": "Por seguridad no volveremos a mostrarla. Si la pierdes, genera una nueva desde la pestaña Dispositivo.",
+    "cred.saveNowBody":
+        "Por seguridad no volveremos a mostrarla. Si la pierdes, genera una nueva desde la pestaña Dispositivo.",
     "cred.broker": "Broker",
     "cred.username": "Usuario (id del cultivo)",
     "cred.clientId": "ID de cliente MQTT",
@@ -626,13 +739,15 @@ export const es = {
     "device.offline": "Dispositivo desconectado",
     "device.lastSignal": "Última señal {time}",
     "device.howTitle": "Cómo conectarlo",
-    "device.howBody": "Un cultivo real recibe sus lecturas de un ESP32 con el firmware de SmartPot, físico o simulado en Wokwi. Los dos usan estos datos; la clave solo se muestra al crear el cultivo o al generar una nueva.",
+    "device.howBody":
+        "Un cultivo real recibe sus lecturas de un ESP32 con el firmware de SmartPot, físico o simulado en Wokwi. Los dos usan estos datos; la clave solo se muestra al crear el cultivo o al generar una nueva.",
     "device.keyTitle": "Clave del dispositivo",
     "device.keyGenerated": "Generada el {date}",
     "device.newKey": "Generar nueva clave",
     "device.confirmTitle": "¿Generar una nueva clave?",
     "device.generate": "Generar",
-    "device.confirmBody": "La clave actual deja de funcionar y el dispositivo se desconecta hasta que lo configures con la nueva.",
+    "device.confirmBody":
+        "La clave actual deja de funcionar y el dispositivo se desconecta hasta que lo configures con la nueva.",
     "device.newKeyTitle": "Nueva clave del dispositivo",
     "device.saved": "Ya la guardé",
     "gauge.noData": "Salud sin datos, {label}",
@@ -645,7 +760,8 @@ export const es = {
     "learnCard.trained": "Entrenado {time}",
     "learnCard.learning": "Aprendiendo",
     "learnCard.state": "Estado de operación",
-    "learnCard.stateShare": "{description} Aparece en el {share} % de las lecturas.",
+    "learnCard.stateShare":
+        "{description} Aparece en el {share} % de las lecturas.",
     "learnCard.moisture": "Sustrato en 1 hora",
     "learnCard.mae": " · error medio {value} %",
     "learnCard.reading": "Lectura para la especie",
@@ -661,7 +777,8 @@ export const es = {
     "guide.esp32": "ESP32 físico",
     "guide.esp32Hint": "Tu placa con sus sensores y actuadores",
     "guide.targetRust": "ESP32 · Rust (Embassy)",
-    "guide.targetRustHint": "Firmware canónico de alta eficiencia y tareas asíncronas",
+    "guide.targetRustHint":
+        "Firmware canónico de alta eficiencia y tareas asíncronas",
     "guide.targetPython": "ESP32 · MicroPython",
     "guide.targetPythonHint": "Firmware para prototipado rápido con mpremote",
     "guide.targetWokwi": "Simulado en Wokwi",
@@ -693,7 +810,8 @@ export const es = {
     "guide.rust.step4": "Enciende la placa",
     "guide.py.step1": "Arma el circuito analógico y digital",
     "guide.py.step2": "Instala MicroPython y graba el firmware",
-    "guide.py.step2Body1": "Instala MicroPython 1.23 en el ESP32 y copia la carpeta ",
+    "guide.py.step2Body1":
+        "Instala MicroPython 1.23 en el ESP32 y copia la carpeta ",
     "guide.py.step2Body2": " del ",
     "guide.py.step2Link": "SmartPot-IoT-Python",
     "guide.py.step2Body3": " con ",
@@ -711,16 +829,19 @@ export const es = {
     "guide.pin.fan": "Ventilador",
     "guide.pin.lcd": "Pantalla LCD I2C",
     "guide.copyConfig": "Copiar config.json",
-    "guide.caIncluded": " ya trae la CA pública con la que el dispositivo verifica el broker (",
+    "guide.caIncluded":
+        " ya trae la CA pública con la que el dispositivo verifica el broker (",
     "guide.caClose": ").",
     "guide.where": "Dónde corre el firmware",
     "guide.w1": "Abre el proyecto de Wokwi",
     "guide.w1Link": "Proyecto SmartPot en Wokwi",
-    "guide.w1Body": ": el ESP32, los sensores y los actuadores ya están conectados. Guarda una copia en tu cuenta de Wokwi.",
+    "guide.w1Body":
+        ": el ESP32, los sensores y los actuadores ya están conectados. Guarda una copia en tu cuenta de Wokwi.",
     "guide.w2": "Crea config.json y pega esto",
     "guide.w3": "Ejecuta la simulación",
     "guide.w3Body1": "La red ",
-    "guide.w3Body2": " tiene salida a Internet: mueve los sensores del circuito y mira cómo cambian las lecturas y cómo reaccionan los actuadores.",
+    "guide.w3Body2":
+        " tiene salida a Internet: mueve los sensores del circuito y mira cómo cambian las lecturas y cómo reaccionan los actuadores.",
     "guide.p1": "Arma el circuito",
     "guide.p2": "Graba MicroPython y el firmware",
     "guide.p2Body1": "Instala MicroPython 1.23 en el ESP32 y copia la carpeta ",
@@ -730,17 +851,22 @@ export const es = {
     "guide.p3": "Crea config.json con tu red y este cultivo",
     "guide.p4": "Enciende la placa",
     "guide.p4Body1": "En unos segundos el cultivo aparece ",
-    "guide.p4Body2": " y llegan las lecturas; la pantalla LCD muestra los mismos valores.",
+    "guide.p4Body2":
+        " y llegan las lecturas; la pantalla LCD muestra los mismos valores.",
     "guide.private1": "Deja tu copia del proyecto como privada: quien vea ",
-    "guide.private2": " puede publicar como tu cultivo. Si se filtra, genera una nueva clave.",
+    "guide.private2":
+        " puede publicar como tu cultivo. Si se filtra, genera una nueva clave.",
     "control.panelAutoTitle": "Modo automático",
-    "control.panelAutoBody": "El agente de IA ejecuta sus recomendaciones sobre los actuadores de este cultivo, con una pausa de 10 minutos entre acciones del mismo actuador y un límite de seguridad de 3 dosis diarias para dosificadores químicos.",
+    "control.panelAutoBody":
+        "El agente de IA ejecuta sus recomendaciones sobre los actuadores de este cultivo, con una pausa de 10 minutos entre acciones del mismo actuador y un límite de seguridad de 3 dosis diarias para dosificadores químicos.",
     "control.disconnected": "El cultivo está desconectado",
-    "control.disconnectedBody": "Los actuadores se controlan cuando {who} vuelve a conectarse.",
+    "control.disconnectedBody":
+        "Los actuadores se controlan cuando {who} vuelve a conectarse.",
     "control.whoSimulation": "la simulación",
     "control.whoDevice": "el dispositivo",
     "control.actuators": "Actuadores",
-    "control.actuatorsBody": "Enciende o apaga cada uno con su switch; al encender eliges por cuánto tiempo.",
+    "control.actuatorsBody":
+        "Enciende o apaga cada uno con su switch; al encender eliges por cuánto tiempo.",
     "control.durationOf": "Duración de {name}",
     "control.unlimited": "Sin límite",
     "control.removeActuator": "Quitar {name}",
@@ -762,7 +888,8 @@ export const es = {
     "control.statusOnFor": "Encendido · se apaga en {time}",
     "control.statusOn": "Encendido",
     "create.nameTooShort": "Ponle un nombre de al menos 2 caracteres",
-    "create.locationRequired": "Elige la ubicación del cultivo: su clima es el que se simula.",
+    "create.locationRequired":
+        "Elige la ubicación del cultivo: su clima es el que se simula.",
     "create.failed": "No se pudo crear el cultivo",
     "create.titleConnect": "Conecta tu dispositivo",
     "create.titleKind": "Nuevo cultivo {kind}",
@@ -773,24 +900,34 @@ export const es = {
     "create.goToCrop": "Ya lo guardé, ir al cultivo",
     "create.howReadings": "¿Cómo llegarán las lecturas de este cultivo?",
     "create.kindLabel": "Tipo de cultivo",
-    "create.realNote": "Te damos la clave del dispositivo y la guía para conectarlo.",
-    "create.virtualNote": "Sin hardware ni cuentas externas. Hasta 5 por cuenta.",
-    "create.kindWarning": "El tipo no se puede cambiar después: un cultivo real no pasa a virtual ni al revés. Si cambias de idea, crea otro.",
+    "create.realNote":
+        "Te damos la clave del dispositivo y la guía para conectarlo.",
+    "create.virtualNote":
+        "Sin hardware ni cuentas externas. Hasta 5 por cuenta.",
+    "create.kindWarning":
+        "El tipo no se puede cambiar después: un cultivo real no pasa a virtual ni al revés. Si cambias de idea, crea otro.",
     "create.name": "Nombre",
     "create.namePlaceholder": "Lechugas del balcón",
     "create.species": "Especie",
     "create.form": "Forma del cultivo",
     "create.preview": "Vista previa: {species} {form}",
-    "create.realStarts": "Nace con la bomba de agua, la luz ultravioleta y el ventilador del firmware; puedes sumar más en Control.",
-    "create.virtualStarts": "Nace con los seis actuadores: bomba, luz ultravioleta, ventilador, humidificador y dosificadores de nutrientes y pH.",
+    "create.realStarts":
+        "Nace con la bomba de agua, la luz ultravioleta y el ventilador del firmware; puedes sumar más en Control.",
+    "create.virtualStarts":
+        "Nace con los seis actuadores: bomba, luz ultravioleta, ventilador, humidificador y dosificadores de nutrientes y pH.",
     "create.where": "¿Dónde está? ",
     "create.whereHint": "(puedes cambiarlo luego en Ajustes)",
     "create.simStart": "¿Cómo empieza la simulación?",
-    "create.weatherFollows": "Sigue el clima de {name}, filtrado por el lugar que elegiste.",
-    "create.weatherPick": "Elige arriba la ubicación del cultivo: su clima es el que se simula.",
-    "create.manualStart": "Empieza con los valores típicos de la especie; muévelos luego en la pestaña Simulación.",
-    "create.virtualIntervalNotice": "El intervalo de simulación por defecto es de 30 s (alineado con la API; configurable en ajustes).",
-    "create.ready": "«{name}» está listo. Conéctalo con un ESP32 físico o con la simulación del mismo firmware en Wokwi: los dos son cultivos reales y usan esta clave.",
+    "create.weatherFollows":
+        "Sigue el clima de {name}, filtrado por el lugar que elegiste.",
+    "create.weatherPick":
+        "Elige arriba la ubicación del cultivo: su clima es el que se simula.",
+    "create.manualStart":
+        "Empieza con los valores típicos de la especie; muévelos luego en la pestaña Simulación.",
+    "create.virtualIntervalNotice":
+        "El intervalo de simulación por defecto es de 30 s (alineado con la API; configurable en ajustes).",
+    "create.ready":
+        "«{name}» está listo. Conéctalo con un ESP32 físico o con la simulación del mismo firmware en Wokwi: los dos son cultivos reales y usan esta clave.",
     "hero.label": "{species}, {place}, {daytime}; {actuators}",
     "hero.outdoors": "al aire libre",
     "hero.indoors": "bajo techo",
@@ -802,14 +939,18 @@ export const es = {
     "hero.illustration": "Ilustración del cultivo",
     "hero.notConnected": "Tu cultivo no está conectado",
     "hero.howConnect": "Ver cómo conectarlo",
-    "hero.notConnectedBody": "Sin conexión no hay nada que ilustrar. La última señal llegó {time}.",
+    "hero.notConnectedBody":
+        "Sin conexión no hay nada que ilustrar. La última señal llegó {time}.",
     "hero.connecting": "Conectando la simulación…",
-    "hero.connectingBody": "En unos segundos el cultivo publica su primera lectura y aparece aquí.",
+    "hero.connectingBody":
+        "En unos segundos el cultivo publica su primera lectura y aparece aquí.",
     "hero.simUnavailable": "El simulador no está disponible",
-    "hero.simUnavailableBody": "Este servidor no tiene el simulador de cultivos virtuales encendido. Tus datos siguen guardados.",
+    "hero.simUnavailableBody":
+        "Este servidor no tiene el simulador de cultivos virtuales encendido. Tus datos siguen guardados.",
     "hero.paused": "La simulación está en pausa",
     "hero.goSimulation": "Ir a Simulación",
-    "hero.pausedBody": "Sin lecturas no hay nada que ilustrar. Reanúdala y el cultivo vuelve a crecer aquí.",
+    "hero.pausedBody":
+        "Sin lecturas no hay nada que ilustrar. Reanúdala y el cultivo vuelve a crecer aquí.",
     "hero.waitingFirst": "Esperando la primera lectura…",
     "hero.virtualCrop": "Cultivo virtual",
     "hero.setPlace": "Indicar dónde está",
@@ -820,9 +961,11 @@ export const es = {
     "hero.actuatorOn": "encendido",
     "hero.actuatorOff": "apagado",
     "location.searchFailed": "No se pudo buscar el lugar",
-    "location.noGeolocation": "Este navegador no comparte la ubicación; busca el lugar por su nombre.",
+    "location.noGeolocation":
+        "Este navegador no comparte la ubicación; busca el lugar por su nombre.",
     "location.myLocation": "Mi ubicación",
-    "location.denied": "No se pudo obtener tu ubicación; busca el lugar por su nombre.",
+    "location.denied":
+        "No se pudo obtener tu ubicación; busca el lugar por su nombre.",
     "location.searchLabel": "Buscar ciudad o municipio",
     "location.placeholder": "Ciudad o municipio",
     "location.search": "Buscar",
@@ -831,10 +974,12 @@ export const es = {
     "placement.where": "Dónde está",
     "placement.sun": "Cuánto sol recibe",
     "placement.ideal": "· ideal",
-    "placement.note": "{note} Puedes ponerlo donde quieras: si el lugar afecta su salud, el asistente te recomendará moverlo.",
+    "placement.note":
+        "{note} Puedes ponerlo donde quieras: si el lugar afecta su salud, el asistente te recomendará moverlo.",
     "placement.location": "Ubicación ",
     "placement.optional": "(opcional)",
-    "placement.locationHint": "Sirve para ilustrarlo con el clima del lugar y para comparar los sensores con el clima de afuera.",
+    "placement.locationHint":
+        "Sirve para ilustrarlo con el clima del lugar y para comparar los sensores con el clima de afuera.",
     "cropNotif.event.ALERT": "Alertas de sus variables",
     "cropNotif.event.DEVICE": "Se desconecta",
     "cropNotif.event.AI": "Acciones del asistente",
@@ -842,13 +987,17 @@ export const es = {
     "cropNotif.outsideTitle": "Avisos fuera de SmartPot",
     "cropNotif.linkBefore": "Vincula una aplicación en ",
     "cropNotif.linkProfile": "tu perfil",
-    "cropNotif.linkAfter": " y aquí eliges qué avisa este cultivo, cada cuánto y con quién lo compartes.",
+    "cropNotif.linkAfter":
+        " y aquí eliges qué avisa este cultivo, cada cuánto y con quién lo compartes.",
     "cropNotif.saved": "Avisos guardados",
-    "cropNotif.copied": "Enlace copiado: envíaselo a quien quieras que reciba los avisos.",
-    "cropNotif.copyFailed": "No se pudo copiar; selecciona el enlace y cópialo a mano.",
+    "cropNotif.copied":
+        "Enlace copiado: envíaselo a quien quieras que reciba los avisos.",
+    "cropNotif.copyFailed":
+        "No se pudo copiar; selecciona el enlace y cópialo a mano.",
     "cropNotif.region": "Avisos por {name}",
     "cropNotif.byChannel": "Avisos por {name}",
-    "cropNotif.byChannelBody": "Lo que este cultivo te avisa a ti y a los chats con los que lo compartes.",
+    "cropNotif.byChannelBody":
+        "Lo que este cultivo te avisa a ti y a los chats con los que lo compartes.",
     "cropNotif.toggle": "Avisos de este cultivo por {name}",
     "cropNotif.what": "Qué avisar",
     "cropNotif.when": "Cuándo",
@@ -863,7 +1012,8 @@ export const es = {
     "cropNotif.dailyBody": "Salud, última lectura y lo que pasó en 24 h.",
     "cropNotif.saveAlerts": "Guardar avisos",
     "cropNotif.sharedWith": "Compartido con",
-    "cropNotif.shareBody": "Si cuidas este cultivo con alguien, compártele un enlace: recibirá en su {name} los mismos avisos, sin entrar a tu cuenta. Hasta 10 chats.",
+    "cropNotif.shareBody":
+        "Si cuidas este cultivo con alguien, compártele un enlace: recibirá en su {name} los mismos avisos, sin entrar a tu cuenta. Hasta 10 chats.",
     "cropNotif.unnamedChat": "Chat sin nombre",
     "cropNotif.since": " · desde {time}",
     "cropNotif.stopShareLabel": "Dejar de compartir con {name}",
@@ -872,27 +1022,34 @@ export const es = {
     "cropNotif.remove": "Quitar",
     "cropNotif.notShared": "Todavía no lo compartes.",
     "cropNotif.shareButton": "Compartir con otro chat",
-    "cropNotif.sendLink": "Envía este enlace; vence {time} y sirve una sola vez.",
+    "cropNotif.sendLink":
+        "Envía este enlace; vence {time} y sirve una sola vez.",
     "cropNotif.copyLink": "Copiar enlace",
     "cropNotif.open": "Abrir",
     "cropNotif.used": "Ya lo usaron",
-    "settings.placementSaved": "Lugar guardado: la ilustración y el asistente ya lo usan",
+    "settings.placementSaved":
+        "Lugar guardado: la ilustración y el asistente ya lo usan",
     "settings.nameTooShort": "El nombre debe tener al menos 2 caracteres",
     "settings.changesSaved": "Cambios guardados",
     "settings.saveFailed": "No se pudo guardar",
     "settings.deleteFailed": "No se pudo eliminar",
     "settings.dataTitle": "Datos del cultivo",
-    "settings.speciesHint": "Cambiar la especie cambia los rangos ideales que usa el asistente.",
+    "settings.speciesHint":
+        "Cambiar la especie cambia los rangos ideales que usa el asistente.",
     "settings.formHint": "{hint} Cambia cómo se ilustra el cultivo.",
     "settings.kind": "Tipo: {kind}.",
-    "settings.kindFixed": "No se puede cambiar: para pasar de real a virtual, o al revés, crea otro cultivo.",
+    "settings.kindFixed":
+        "No se puede cambiar: para pasar de real a virtual, o al revés, crea otro cultivo.",
     "settings.saveChanges": "Guardar cambios",
     "settings.whereTitle": "Dónde está",
-    "settings.whereBody": "Cambia cómo se ilustra y lo que recomienda el asistente{extra}.",
-    "settings.whereExtra": "; en un cultivo virtual también cambia el clima que simula",
+    "settings.whereBody":
+        "Cambia cómo se ilustra y lo que recomienda el asistente{extra}.",
+    "settings.whereExtra":
+        "; en un cultivo virtual también cambia el clima que simula",
     "settings.savePlace": "Guardar lugar",
     "settings.deleteTitle": "Eliminar cultivo",
-    "settings.deleteBody": "Se borran sus lecturas, comandos y actuadores; la clave del dispositivo deja de funcionar y, si es virtual, se apaga su simulación.",
+    "settings.deleteBody":
+        "Se borran sus lecturas, comandos y actuadores; la clave del dispositivo deja de funcionar y, si es virtual, se apaga su simulación.",
     "settings.deleteForever": "Eliminar definitivamente",
     "settings.deleteWarning": "Esta acción no se puede deshacer. Escribe ",
     "settings.deleteToConfirm": " para confirmar.",
@@ -900,9 +1057,11 @@ export const es = {
     "sim.mode.AUTO": "Día y noche",
     "sim.mode.AUTO.hint": "Valores típicos de la especie con su ciclo diario.",
     "sim.mode.WEATHER": "Clima real",
-    "sim.mode.WEATHER.hint": "Sigue el clima del lugar que elijas: sol, nubes, lluvia y temperatura.",
+    "sim.mode.WEATHER.hint":
+        "Sigue el clima del lugar que elijas: sol, nubes, lluvia y temperatura.",
     "sim.mode.MANUAL": "Manual",
-    "sim.mode.MANUAL.hint": "Mueve los medidores y mira cómo reacciona el asistente.",
+    "sim.mode.MANUAL.hint":
+        "Mueve los medidores y mira cómo reacciona el asistente.",
     "sim.modeLabel": "Modo de la simulación",
     "sim.pickPlace": "Elige el lugar cuyo clima seguirá el cultivo.",
     "sim.saveFailed": "No se pudo guardar la simulación",
@@ -918,10 +1077,12 @@ export const es = {
     "sim.resume": "Reanudar",
     "sim.pause": "Pausar",
     "sim.howTitle": "Cómo se simula",
-    "sim.howBody": "SmartPot publica las lecturas de este cultivo virtual con su propia cuenta en el broker: pasan por la IA, las alertas y el modo automático igual que las de un dispositivo real. En todos los modos, lo que enciendes en Control (o el asistente) cambia las lecturas: el ventilador enfría, el humidificador humedece, la luz ultravioleta ilumina y la bomba moja el sustrato.",
+    "sim.howBody":
+        "SmartPot publica las lecturas de este cultivo virtual con su propia cuenta en el broker: pasan por la IA, las alertas y el modo automático igual que las de un dispositivo real. En todos los modos, lo que enciendes en Control (o el asistente) cambia las lecturas: el ventilador enfría, el humidificador humedece, la luz ultravioleta ilumina y la bomba moja el sustrato.",
     "sim.weatherArrives": "El clima llega ",
     "sim.openAir": "como si estuviera al aire libre a pleno sol",
-    "sim.weatherNote": ": bajo techo se amortigua y la sombra baja la luz y el calor. ",
+    "sim.weatherNote":
+        ": bajo techo se amortigua y la sombra baja la luz y el calor. ",
     "sim.changeWhere": "Cambiar dónde está",
     "sim.ideal": "Ideal: {min}–{max} {unit}",
     "sim.every": "Una lectura cada",
@@ -956,24 +1117,31 @@ export const es = {
     "insight.predictions": "Predicciones de los modelos",
     "insight.howTitle": "¿Cómo decide el asistente?",
     "insight.how.expert": "Sistema experto:",
-    "insight.how.expertBody": " compara cada lectura con los rangos ideales de la especie y encadena reglas de agronomía; la confianza heurística indica la prioridad y certeza de cada conclusión.",
+    "insight.how.expertBody":
+        " compara cada lectura con los rangos ideales de la especie y encadena reglas de agronomía; la confianza heurística indica la prioridad y certeza de cada conclusión.",
     "insight.how.fuzzy": "Lógica difusa:",
-    "insight.how.fuzzyBody": " mide qué tan lejos está cada variable de su rango y lo resume en el índice de salud, dando más peso al pH, la temperatura y el sustrato.",
+    "insight.how.fuzzyBody":
+        " mide qué tan lejos está cada variable de su rango y lo resume en el índice de salud, dando más peso al pH, la temperatura y el sustrato.",
     "insight.how.ml": "Aprendizaje automático:",
-    "insight.how.mlBody": " una regresión logística estima la necesidad de ventilar, una red neuronal la de corregir el pH y un Isolation Forest detecta lecturas atípicas que pueden ser fallas de sensor.",
+    "insight.how.mlBody":
+        " una regresión logística estima la necesidad de ventilar, una red neuronal la de corregir el pH y un Isolation Forest detecta lecturas atípicas que pueden ser fallas de sensor.",
     "insight.how.continuous": "Aprendizaje continuo:",
-    "insight.how.continuousBody": " con las lecturas reales de todos los cultivos de la especie aprende a anticipar riego y calor en la próxima hora, estima la humedad del sustrato y reconoce estados típicos y lecturas poco habituales. Se reentrena solo cuando llegan datos nuevos.",
+    "insight.how.continuousBody":
+        " con las lecturas reales de todos los cultivos de la especie aprende a anticipar riego y calor en la próxima hora, estima la humedad del sustrato y reconoce estados típicos y lecturas poco habituales. Se reentrena solo cuando llegan datos nuevos.",
     "insight.how.agent": "Agente:",
-    "insight.how.agentBody": " con el modo automático activo ejecuta estas acciones por su cuenta, con una pausa de 10 minutos entre acciones del mismo actuador y un límite de seguridad de 3 dosis diarias para dosificadores químicos.",
+    "insight.how.agentBody":
+        " con el modo automático activo ejecuta estas acciones por su cuenta, con una pausa de 10 minutos entre acciones del mismo actuador y un límite de seguridad de 3 dosis diarias para dosificadores químicos.",
     "insight.trend.RISING": "Sube",
     "insight.trend.FALLING": "Baja",
     "insight.trend.STABLE": "Estable",
     "insight.forecast": "Pronóstico de las próximas horas",
-    "insight.forecastBody": "Tendencia de cada variable según las últimas lecturas.",
+    "insight.forecastBody":
+        "Tendencia de cada variable según las últimas lecturas.",
     "insight.in3h": "en 3 h ≈ {value}",
     "insight.leavesRange": "Saldrá del rango ideal en {time}",
     "insight.factors": "De qué depende el índice",
-    "insight.factorsBody": "Salud de cada variable; las más bajas son las que restan.",
+    "insight.factorsBody":
+        "Salud de cada variable; las más bajas son las que restan.",
     "detail.tab.summary": "Resumen",
     "detail.tab.assistant": "Asistente IA",
     "detail.tab.control": "Control",
@@ -988,14 +1156,18 @@ export const es = {
     "detail.healthBadge": "Salud {index}/100 · {label}",
     "detail.sections": "Secciones del cultivo",
     "detail.noReadings": "Aún no hay lecturas",
-    "detail.noReadingsVirtual": "La simulación publica la primera lectura en unos segundos; su configuración está en la pestaña Simulación.",
-    "detail.noReadingsReal": "Conecta tu ESP32 o la simulación de Wokwi con la guía de la pestaña Dispositivo; las lecturas aparecerán aquí en segundos.",
+    "detail.noReadingsVirtual":
+        "La simulación publica la primera lectura en unos segundos; su configuración está en la pestaña Simulación.",
+    "detail.noReadingsReal":
+        "Conecta tu ESP32 o la simulación de Wokwi con la guía de la pestaña Dispositivo; las lecturas aparecerán aquí en segundos.",
     "detail.metricLast": "{metric} · últimas {range}",
     "detail.variable": "Variable",
     "detail.greenBand": "La franja verde es el rango ideal para {species}.",
     "detail.exportCsv": "Exportar CSV",
-    "detail.readingsInPeriod": "{count, plural, one {# lectura} other {# lecturas}} en el periodo.",
-    "detail.simUnavailable": "Este servidor no tiene el simulador de cultivos virtuales encendido. La configuración sigue guardada.",
+    "detail.readingsInPeriod":
+        "{count, plural, one {# lectura} other {# lecturas}} en el periodo.",
+    "detail.simUnavailable":
+        "Este servidor no tiene el simulador de cultivos virtuales encendido. La configuración sigue guardada.",
     "detail.defaultTitle": "Cultivo",
     "device.specsTitle": "Ficha técnica del hardware",
     "device.specsFirmware": "Firmware",
@@ -1012,7 +1184,8 @@ export const es = {
     "cred.downloadPy": "Descargar config.py",
     "cred.downloadEnv": "Descargar .env",
     "cred.lastRotated": "Última rotación: {date}",
-    "cred.downloadHint": "Archivos de aprovisionamiento listos para flashear con CA incrustada.",
+    "cred.downloadHint":
+        "Archivos de aprovisionamiento listos para flashear con CA incrustada.",
     "overview.exportFleet": "Exportar flota",
     "overview.exportCsv": "Exportar CSV",
     "overview.exportJson": "Exportar JSON",
@@ -1021,39 +1194,53 @@ export const es = {
     "settings.cascadeCommands": "Historial de comandos y órdenes pendientes",
     "settings.cascadeActuators": "Configuración de actuadores asociados",
     "settings.cascadeAlerts": "Alertas y notificaciones del cultivo",
-    "settings.cascadeChannels": "Vínculos de notificación de Telegram específicos",
+    "settings.cascadeChannels":
+        "Vínculos de notificación de Telegram específicos",
     "settings.downloadBackup": "Descargar respaldo antes de eliminar",
     "settings.downloadingBackup": "Descargando respaldo...",
     "profile.cascadeTitle": "Alcance de la eliminación en cascada:",
     "profile.cascadeCrops": "Todos los cultivos de la cuenta ({count})",
-    "profile.cascadeReadings": "Todas las lecturas de telemetría de todos los cultivos",
+    "profile.cascadeReadings":
+        "Todas las lecturas de telemetría de todos los cultivos",
     "profile.cascadeCommands": "Historial completo de comandos y actuadores",
-    "profile.cascadeNotifications": "Todas las notificaciones y alertas acumuladas",
+    "profile.cascadeNotifications":
+        "Todas las notificaciones y alertas acumuladas",
     "profile.cascadeTelegram": "Vínculo de Telegram y canales de notificación",
     "profile.cascadeMcp": "Todos los tokens de conexión MCP activos",
     "profile.downloadBackup": "Descargar respaldo antes de eliminar",
     "profile.downloadingBackup": "Descargando respaldo...",
     "crops.quotaUsage": "{current} / {max} cultivos",
     "crops.quotaVirtualUsage": "{current} / {max} virtuales",
-    "crops.quotaMaxReached": "Has alcanzado el límite de 20 cultivos por cuenta",
-    "create.cropLimitReached": "Has alcanzado el límite máximo de 20 cultivos por cuenta.",
-    "create.virtualLimitReached": "Has alcanzado el límite de 5 cultivos virtuales por cuenta.",
+    "crops.quotaMaxReached":
+        "Has alcanzado el límite de 20 cultivos por cuenta",
+    "create.cropLimitReached":
+        "Has alcanzado el límite máximo de 20 cultivos por cuenta.",
+    "create.virtualLimitReached":
+        "Has alcanzado el límite de 5 cultivos virtuales por cuenta.",
     "mcp.quotaUsage": "{current} / {max} conexiones MCP",
-    "mcp.quotaReached": "Has alcanzado el límite de 10 conexiones MCP. Revoca una para crear otra.",
+    "mcp.quotaReached":
+        "Has alcanzado el límite de 10 conexiones MCP. Revoca una para crear otra.",
     "legal.modalTitle": "Privacidad, Seguridad y Licencia MIT",
     "legal.tabPrivacy": "Privacidad de Datos",
     "legal.tabSecurity": "Seguridad Técnica",
     "legal.tabLicense": "Licencia MIT",
     "legal.privacyTitle": "Privacidad y Soberanía de Datos",
-    "legal.privacyBody1": "Tus datos personales y de cultivo solo se utilizan para el funcionamiento de tu cuenta y la optimización de tus plantas. SmartPot no vende, comercializa ni transfiere tus datos a terceros.",
-    "legal.privacyBody2": "Retención de telemetría: las lecturas se conservan agregadas durante 365 días en TimescaleDB para análisis agronómico y aprendizaje continuo. Puedes descargar un respaldo completo o eliminar tu cultivo/cuenta en cualquier momento con borrado en cascada inmediato.",
+    "legal.privacyBody1":
+        "Tus datos personales y de cultivo solo se utilizan para el funcionamiento de tu cuenta y la optimización de tus plantas. SmartPot no vende, comercializa ni transfiere tus datos a terceros.",
+    "legal.privacyBody2":
+        "Retención de telemetría: las lecturas se conservan agregadas durante 365 días en TimescaleDB para análisis agronómico y aprendizaje continuo. Puedes descargar un respaldo completo o eliminar tu cultivo/cuenta en cualquier momento con borrado en cascada inmediato.",
     "legal.securityTitle": "Arquitectura de Seguridad Endurecida",
-    "legal.securityAes": "Cifrado AES-256-GCM: las claves de dispositivo se cifran en reposo con AES-256-GCM. Solo tú puedes ver la clave generada al crear el cultivo o rotarla.",
-    "legal.securityCookies": "Sesiones HttpOnly y CSRF: la autenticación utiliza cookies seguras HttpOnly con protección CSRF de doble envío firmado (HMAC-SHA256). Los tokens nunca se exponen a scripts del navegador.",
-    "legal.securityMqtt": "MQTT sobre TLS (puerto 8883): la comunicación con los dispositivos ESP32 y simuladores viaja cifrada con TLS y CA dedicada, con listas de control de acceso (ACL) aisladas por cultivo.",
-    "legal.securityEd25519": "Modelos de IA firmados con Ed25519: los modelos de aprendizaje continuo son exportados con firma criptográfica Ed25519 y BLAKE2b para garantizar integridad y prevenir inyecciones.",
+    "legal.securityAes":
+        "Cifrado AES-256-GCM: las claves de dispositivo se cifran en reposo con AES-256-GCM. Solo tú puedes ver la clave generada al crear el cultivo o rotarla.",
+    "legal.securityCookies":
+        "Sesiones HttpOnly y CSRF: la autenticación utiliza cookies seguras HttpOnly con protección CSRF de doble envío firmado (HMAC-SHA256). Los tokens nunca se exponen a scripts del navegador.",
+    "legal.securityMqtt":
+        "MQTT sobre TLS (puerto 8883): la comunicación con los dispositivos ESP32 y simuladores viaja cifrada con TLS y CA dedicada, con listas de control de acceso (ACL) aisladas por cultivo.",
+    "legal.securityEd25519":
+        "Modelos de IA firmados con Ed25519: los modelos de aprendizaje continuo son exportados con firma criptográfica Ed25519 y BLAKE2b para garantizar integridad y prevenir inyecciones.",
     "legal.licenseTitle": "Licencia Abierta MIT",
-    "legal.licenseBody": "SmartPot es software libre y de código abierto publicado bajo la licencia MIT. Eres libre de usar, estudiar, modificar y desplegar la plataforma en tus propios servidores sin restricciones comerciales.",
+    "legal.licenseBody":
+        "SmartPot es software libre y de código abierto publicado bajo la licencia MIT. Eres libre de usar, estudiar, modificar y desplegar la plataforma en tus propios servidores sin restricciones comerciales.",
     "legal.openModal": "Privacidad, Seguridad y Licencia",
     "legal.close": "Cerrar",
 } as const;

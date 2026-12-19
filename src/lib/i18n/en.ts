@@ -1,4 +1,4 @@
-import type {TranslationDictionary} from "./es";
+import type { TranslationDictionary } from "./es";
 
 /** Diccionario en inglés: tsc falla si falta o sobra una llave respecto a es.ts. */
 export const en: TranslationDictionary = {
@@ -21,7 +21,8 @@ export const en: TranslationDictionary = {
     "api.error503": "The service is unavailable right now.",
     "api.errorUnexpected": "An unexpected error occurred.",
     "api.offline": "You're offline. Check your internet and try again.",
-    "api.unreachable": "We couldn't reach SmartPot. Try again in a few seconds.",
+    "api.unreachable":
+        "We couldn't reach SmartPot. Try again in a few seconds.",
     "nav.dashboard": "Dashboard",
     "nav.crops": "Crops",
     "nav.control": "Control",
@@ -46,14 +47,18 @@ export const en: TranslationDictionary = {
     "public.footerTagline": "Hydroponic crop monitoring",
     "public.github": "SmartPotTech on GitHub",
     "public.licence": "MIT license · Made in Colombia",
-    "landing.description": "SmartPot reads the sensors of your hydroponic crop, explains what each plant needs and can act for you. Free and open source.",
+    "landing.description":
+        "SmartPot reads the sensors of your hydroponic crop, explains what each plant needs and can act for you. Free and open source.",
     "landing.heroTitle": "Hydroponic crop monitoring",
-    "landing.heroBody": "SmartPot reads your crop's sensors, tells you what each plant needs and why, and can act for you.",
+    "landing.heroBody":
+        "SmartPot reads your crop's sensors, tells you what each plant needs and why, and can act for you.",
     "landing.ctaCreate": "Create a free account",
     "landing.ctaDemo": "Try the interactive assistant",
-    "landing.heroNote": "No hardware needed: start with a virtual crop that SmartPot simulates.",
+    "landing.heroNote":
+        "No hardware needed: start with a virtual crop that SmartPot simulates.",
     "landing.demo.title": "Try the assistant",
-    "landing.demo.caption": "Example with each species' real ranges and the agent's rules.",
+    "landing.demo.caption":
+        "Example with each species' real ranges and the agent's rules.",
     "landing.demo.species": "Species",
     "landing.demo.presets": "Quick scenarios",
     "landing.demo.preset.optimal": "Optimal",
@@ -68,58 +73,82 @@ export const en: TranslationDictionary = {
     "landing.demo.nothing": "Nothing: all three readings are in range.",
     "landing.demo.actionFanOn": "Turns the fan on for 10 minutes.",
     "landing.demo.actionFanOff": "Turns the fan off.",
-    "landing.demo.actionPhDown": "Gives a 3 s dose of pH Down, if the pH correction model confirms it.",
+    "landing.demo.actionPhDown":
+        "Gives a 3 s dose of pH Down, if the pH correction model confirms it.",
     "landing.demo.actionNutrients": "Gives a 3 s dose of nutrient solution.",
-    "landing.demo.lockoutRule": "Rule “Nutrient lockout” · heuristic confidence {certainty}",
-    "landing.demo.lockoutBody": "Nutrients are present in the solution, but out-of-range pH prevents absorption. Correct pH before adding more nutrients.",
-    "landing.demo.lowPh": "Low pH: the assistant warns you; the agent has no doser to raise it.",
-    "landing.demo.footnote": "In the app, humidity, light, substrate, the forecast and the time of day count too: from 22:00 to 6:00 the agent never turns the light on.",
+    "landing.demo.lockoutRule":
+        "Rule “Nutrient lockout” · heuristic confidence {certainty}",
+    "landing.demo.lockoutBody":
+        "Nutrients are present in the solution, but out-of-range pH prevents absorption. Correct pH before adding more nutrients.",
+    "landing.demo.lowPh":
+        "Low pH: the assistant warns you; the agent has no doser to raise it.",
+    "landing.demo.footnote":
+        "In the app, humidity, light, substrate, the forecast and the time of day count too: from 22:00 to 6:00 the agent never turns the light on.",
     "landing.showcase.title": "What you see in the app",
-    "landing.showcase.body": "Every crop has its own page: live readings, diagnosis, forecast and what the agent did. Swipe to see each part.",
+    "landing.showcase.body":
+        "Every crop has its own page: live readings, diagnosis, forecast and what the agent did. Swipe to see each part.",
     "landing.showcase.example": "Example · Lettuce in NFT pipes",
     "landing.showcase.live": "Live readings",
-    "landing.showcase.liveBody": "They arrive over MQTT and show up without reloading, each one against its species' range.",
+    "landing.showcase.liveBody":
+        "They arrive over MQTT and show up without reloading, each one against its species' range.",
     "landing.showcase.diagnosis": "Diagnosis with heuristic confidence",
-    "landing.showcase.diagnosisBody": "Every conclusion says which rule produced it and its heuristic confidence / priority level.",
+    "landing.showcase.diagnosisBody":
+        "Every conclusion says which rule produced it and its heuristic confidence / priority level.",
     "landing.showcase.diagnosisRule": "Leggy growth",
-    "landing.showcase.diagnosisMessage": "Low light with warm temperature: the plant stretches its stems seeking light and weakens.",
-    "landing.showcase.diagnosisAction": "Insufficient light: turning on the UV light for 15 minutes.",
+    "landing.showcase.diagnosisMessage":
+        "Low light with warm temperature: the plant stretches its stems seeking light and weakens.",
+    "landing.showcase.diagnosisAction":
+        "Insufficient light: turning on the UV light for 15 minutes.",
     "landing.showcase.certainty": "heuristic confidence {value}",
     "landing.showcase.forecast": "Forecast",
-    "landing.showcase.forecastBody": "If a variable will leave its range within the hour, the agent acts ahead of time.",
+    "landing.showcase.forecastBody":
+        "If a variable will leave its range within the hour, the agent acts ahead of time.",
     "landing.showcase.forecastTrend": "Falling 1.4 points per hour",
-    "landing.showcase.forecastLimit": "Reaches the minimum ({min}) in about 40 minutes",
-    "landing.showcase.forecastAction": "Preventive irrigation: the substrate will reach the minimum in less than 1 h.",
+    "landing.showcase.forecastLimit":
+        "Reaches the minimum ({min}) in about 40 minutes",
+    "landing.showcase.forecastAction":
+        "Preventive irrigation: the substrate will reach the minimum in less than 1 h.",
     "landing.showcase.health": "Health index",
-    "landing.showcase.healthBody": "Fuzzy logic sums up the six variables in a number from 0 to 100.",
+    "landing.showcase.healthBody":
+        "Fuzzy logic sums up the six variables in a number from 0 to 100.",
     "landing.showcase.healthOf": "out of 100",
     "landing.showcase.fleet": "All your crops",
-    "landing.showcase.fleetBody": "When the same problem shows up in several crops, the environment is probably the cause.",
-    "landing.showcase.fleetIssue": "Low light in 2 of 2 crops: probably an environmental problem rather than one specific crop.",
+    "landing.showcase.fleetBody":
+        "When the same problem shows up in several crops, the environment is probably the cause.",
+    "landing.showcase.fleetIssue":
+        "Low light in 2 of 2 crops: probably an environmental problem rather than one specific crop.",
     "landing.showcase.fleetCrop1": "Balcony lettuce",
     "landing.showcase.fleetCrop2": "Cherry tomatoes",
     "landing.how.title": "How it starts",
     "landing.how.step1": "First, create the crop.",
-    "landing.how.step1Response": "SmartPot loads the species' ranges, generates the device key and assigns its MQTT topics.",
+    "landing.how.step1Response":
+        "SmartPot loads the species' ranges, generates the device key and assigns its MQTT topics.",
     "landing.how.kind": "Source",
     "landing.how.form": "Form",
     "landing.how.step2": "Then connect the ESP32, or let SmartPot simulate it.",
-    "landing.how.step2Note": "The Rust firmware publishes every 15 s (30 s in MicroPython) over TLS on port 8883. A virtual crop needs none of this.",
-    "landing.how.step2Response": "The reading shows up right away on the crop's page.",
+    "landing.how.step2Note":
+        "The Rust firmware publishes every 15 s (30 s in MicroPython) over TLS on port 8883. A virtual crop needs none of this.",
+    "landing.how.step2Response":
+        "The reading shows up right away on the crop's page.",
     "landing.how.step3": "And read what the assistant says.",
-    "landing.how.step3Response": "With automatic mode on, the agent carries out the action; otherwise it suggests it to you.",
+    "landing.how.step3Response":
+        "With automatic mode on, the agent carries out the action; otherwise it suggests it to you.",
     "landing.how.suggested": "Suggested action",
     "landing.how.apply": "Apply",
     "landing.species.title": "Ideal ranges by species",
-    "landing.species.body": "These are the ranges the assistant uses to diagnose each crop. SmartPot loads them when you create it.",
+    "landing.species.body":
+        "These are the ranges the assistant uses to diagnose each crop. SmartPot loads them when you create it.",
     "landing.species.name": "Species",
     "landing.features.title": "What it measures, moves and decides",
     "landing.features.sensors": "Sensors",
-    "landing.features.sensorsBody": "They come from the ESP32 over MQTT, or a virtual crop simulates them.",
+    "landing.features.sensorsBody":
+        "They come from the ESP32 over MQTT, or a virtual crop simulates them.",
     "landing.features.actuators": "Actuators",
-    "landing.features.actuatorsBody": "The agent only uses the ones your crop has, and only in automatic mode.",
+    "landing.features.actuatorsBody":
+        "The agent only uses the ones your crop has, and only in automatic mode.",
     "landing.features.assistant": "Assistant",
-    "landing.features.assistantBody": "Every recommendation shows the rule and the heuristic confidence behind it.",
+    "landing.features.assistantBody":
+        "Every recommendation shows the rule and the heuristic confidence behind it.",
     "landing.features.ai1": "Expert system with 21 rules",
     "landing.features.ai2": "Fuzzy-logic health index",
     "landing.features.ai3": "Forecast for every variable",
@@ -129,7 +158,8 @@ export const en: TranslationDictionary = {
     "landing.features.ai7": "Agent that respects the night",
     "landing.features.ai8": "Comparison across your crops",
     "landing.open.title": "Open from end to end",
-    "landing.open.body": "Every piece is a public repository. The device connects over TLS, every crop has its own key and the broker only lets it publish on its own topics.",
+    "landing.open.body":
+        "Every piece is a public repository. The device connects over TLS, every crop has its own key and the broker only lets it publish on its own topics.",
     "landing.open.component": "Piece",
     "landing.open.stack": "Technology",
     "landing.open.repo": "Repository",
@@ -146,21 +176,29 @@ export const en: TranslationDictionary = {
     "landing.faqTitle": "Frequently asked questions",
     "landing.iosHint": "On iPhone, tap “Share” and then “Add to Home Screen”.",
     "landing.install": "Install SmartPot",
-    "landing.final": "Create your first crop, real or virtual, and see what the assistant tells you.",
+    "landing.final":
+        "Create your first crop, real or virtual, and see what the assistant tells you.",
     "faq.q1": "What is SmartPot?",
-    "faq.a1": "An open platform to monitor and automate hydroponic crops in pots, NFT pipes, towers or rafts. An ESP32 sends its readings over MQTT, or SmartPot simulates them in a virtual crop; the app shows them live, analyzes them and can control the pump, the light, the fan, the humidifier and the dosers.",
+    "faq.a1":
+        "An open platform to monitor and automate hydroponic crops in pots, NFT pipes, towers or rafts. An ESP32 sends its readings over MQTT, or SmartPot simulates them in a virtual crop; the app shows them live, analyzes them and can control the pump, the light, the fan, the humidifier and the dosers.",
     "faq.q2": "Do I need hardware?",
-    "faq.a2": "No. You can create a virtual crop that SmartPot simulates, or a real one with the firmware simulated in Wokwi or flashed onto an ESP32 board with sensors. You choose real or virtual when you create it, and that does not change later.",
+    "faq.a2":
+        "No. You can create a virtual crop that SmartPot simulates, or a real one with the firmware simulated in Wokwi or flashed onto an ESP32 board with sensors. You choose real or virtual when you create it, and that does not change later.",
     "faq.q3": "Which crops does it support?",
-    "faq.a3": "Lettuce, tomato, strawberry, basil, spinach and bell pepper, each with its ideal ranges for temperature, humidity, light, pH, nutrients and substrate moisture.",
+    "faq.a3":
+        "Lettuce, tomato, strawberry, basil, spinach and bell pepper, each with its ideal ranges for temperature, humidity, light, pH, nutrients and substrate moisture.",
     "faq.q4": "How does the assistant decide?",
-    "faq.a4": "It combines an expert system with agronomy rules, fuzzy logic for the health index, machine learning models and a reactive agent. Every recommendation shows the rules and the heuristic confidence behind it.",
+    "faq.a4":
+        "It combines an expert system with agronomy rules, fuzzy logic for the health index, machine learning models and a reactive agent. Every recommendation shows the rules and the heuristic confidence behind it.",
     "faq.q5": "Is it safe to connect my device?",
-    "faq.a5": "The connection is encrypted with TLS, every crop has its own device key and the broker only lets it publish and receive messages on that crop's topics.",
+    "faq.a5":
+        "The connection is encrypted with TLS, every crop has its own device key and the broker only lets it publish and receive messages on that crop's topics.",
     "faq.q6": "How much does it cost?",
-    "faq.a6": "Nothing. SmartPot is free and open source under the MIT license: it includes 20 crops per account, 5 virtual, 10 MCP connections, and unlimited self-hosted deployment under the MIT license with Docker.",
+    "faq.a6":
+        "Nothing. SmartPot is free and open source under the MIT license: it includes 20 crops per account, 5 virtual, 10 MCP connections, and unlimited self-hosted deployment under the MIT license with Docker.",
     "faq.q7": "Can I install it as an app?",
-    "faq.a7": "Yes. It is a progressive web app: you install it from the browser on Android, iOS or desktop, without an app store. Offline it opens the last saved version and says so; new data arrives when you reconnect.",
+    "faq.a7":
+        "Yes. It is a progressive web app: you install it from the browser on Android, iOS or desktop, without an app store. Offline it opens the last saved version and says so; new data arrives when you reconnect.",
     "notFound.title": "Page not found",
     "notFound.heading": "This page doesn't exist",
     "notFound.body": "The link may be mistyped or the page may have moved.",
@@ -182,7 +220,8 @@ export const en: TranslationDictionary = {
     "validation.emailInvalid": "Email is not valid",
     "validation.passwordShort": "Use at least 8 characters",
     "validation.passwordLong": "The password is too long",
-    "validation.passwordMix": "Include an uppercase letter, a lowercase letter and a number",
+    "validation.passwordMix":
+        "Include an uppercase letter, a lowercase letter and a number",
     "validation.nameMin": "The {label} must be at least 2 characters",
     "validation.nameMax": "The {label} can be up to {max} characters",
     "validation.nameChars": "The {label} can only contain letters and spaces",
@@ -198,9 +237,11 @@ export const en: TranslationDictionary = {
     "auth.password": "Password",
     "auth.firstName": "First name",
     "auth.lastName": "Last name",
-    "auth.passwordHint": "At least 8 characters with an uppercase letter, a lowercase letter and a number",
+    "auth.passwordHint":
+        "At least 8 characters with an uppercase letter, a lowercase letter and a number",
     "auth.login.title": "Sign in",
-    "auth.login.description": "Sign in to SmartPot to view and control your crops.",
+    "auth.login.description":
+        "Sign in to SmartPot to view and control your crops.",
     "auth.login.heading": "Sign in to SmartPot",
     "auth.login.subtitle": "Monitor and care for your crops from anywhere.",
     "auth.login.noAccount": "Don't have an account?",
@@ -211,25 +252,30 @@ export const en: TranslationDictionary = {
     "auth.login.forgot": "Forgot your password?",
     "auth.login.submit": "Sign in",
     "auth.register.title": "Create account",
-    "auth.register.description": "Create your free SmartPot account and set up your first crop, real or virtual.",
+    "auth.register.description":
+        "Create your free SmartPot account and set up your first crop, real or virtual.",
     "auth.register.heading": "Create your account",
     "auth.register.subtitle": "Free and in under a minute.",
     "auth.register.haveAccount": "Already have an account?",
     "auth.register.signIn": "Sign in",
     "auth.register.strength": "Strength: {label}",
     "auth.register.failed": "We couldn't create your account",
-    "auth.register.privacy": "Your data is only used for your account and your crops. You can delete it anytime from your profile.",
+    "auth.register.privacy":
+        "Your data is only used for your account and your crops. You can delete it anytime from your profile.",
     "auth.forgot.title": "Recover password",
-    "auth.forgot.description": "Request an email link to reset your SmartPot password.",
+    "auth.forgot.description":
+        "Request an email link to reset your SmartPot password.",
     "auth.forgot.heading": "Recover your password",
     "auth.forgot.subtitle": "We'll send you a link to create a new one.",
     "auth.forgot.back": "Back to sign in",
     "auth.forgot.submit": "Send link",
     "auth.forgot.failed": "We couldn't send the email",
     "auth.forgot.sentTitle": "Check your email",
-    "auth.forgot.sentBody": "If an account exists for that email, you'll receive a link valid for 30 minutes.",
+    "auth.forgot.sentBody":
+        "If an account exists for that email, you'll receive a link valid for 30 minutes.",
     "auth.reset.title": "New password",
-    "auth.reset.description": "Create a new strong password to restore access to your SmartPot account.",
+    "auth.reset.description":
+        "Create a new strong password to restore access to your SmartPot account.",
     "auth.reset.heading": "Create a new password",
     "auth.reset.another": "Request another link",
     "auth.reset.newPassword": "New password",
@@ -239,60 +285,82 @@ export const en: TranslationDictionary = {
     "auth.reset.failed": "We couldn't change the password",
     "auth.reset.submit": "Save password",
     "catalog.crop.LETTUCE": "Lettuce",
-    "catalog.crop.LETTUCE.hint": "A cool-climate leafy green, ideal to start with.",
+    "catalog.crop.LETTUCE.hint":
+        "A cool-climate leafy green, ideal to start with.",
     "catalog.crop.TOMATO": "Tomato",
-    "catalog.crop.TOMATO.hint": "A fruiting crop that demands light and nutrients.",
+    "catalog.crop.TOMATO.hint":
+        "A fruiting crop that demands light and nutrients.",
     "catalog.crop.STRAWBERRY": "Strawberry",
     "catalog.crop.STRAWBERRY.hint": "Sensitive to salts and high humidity.",
     "catalog.crop.BASIL": "Basil",
     "catalog.crop.BASIL.hint": "A warm-climate aromatic herb.",
     "catalog.crop.SPINACH": "Spinach",
-    "catalog.crop.SPINACH.hint": "A cool-climate leafy green that likes plenty of nitrogen.",
+    "catalog.crop.SPINACH.hint":
+        "A cool-climate leafy green that likes plenty of nitrogen.",
     "catalog.crop.PEPPER": "Bell pepper",
-    "catalog.crop.PEPPER.hint": "A warm-climate fruiting crop that needs intense light.",
+    "catalog.crop.PEPPER.hint":
+        "A warm-climate fruiting crop that needs intense light.",
     "catalog.kind.REAL": "Real",
-    "catalog.kind.REAL.hint": "An ESP32 running the SmartPot firmware, physical or simulated in Wokwi, with its sensors and actuators.",
+    "catalog.kind.REAL.hint":
+        "An ESP32 running the SmartPot firmware, physical or simulated in Wokwi, with its sensors and actuators.",
     "catalog.kind.VIRTUAL": "Virtual",
-    "catalog.kind.VIRTUAL.hint": "SmartPot simulates it for you, always on: real weather, day and night, or manual values.",
+    "catalog.kind.VIRTUAL.hint":
+        "SmartPot simulates it for you, always on: real weather, day and night, or manual values.",
     "catalog.form.POT": "Pot",
     "catalog.form.POT.phrase": "in a pot",
-    "catalog.form.POT.hint": "A single plant in its pot with a reservoir and drip irrigation.",
+    "catalog.form.POT.hint":
+        "A single plant in its pot with a reservoir and drip irrigation.",
     "catalog.form.NFT": "NFT tubes",
     "catalog.form.NFT.phrase": "in NFT tubes",
-    "catalog.form.NFT.hint": "Horizontal tubes with a thin film of nutrient solution flowing through.",
+    "catalog.form.NFT.hint":
+        "Horizontal tubes with a thin film of nutrient solution flowing through.",
     "catalog.form.TOWER": "Vertical tower",
     "catalog.form.TOWER.phrase": "in a vertical tower",
-    "catalog.form.TOWER.hint": "Staggered pockets; the pump lifts the solution and it flows down by gravity.",
+    "catalog.form.TOWER.hint":
+        "Staggered pockets; the pump lifts the solution and it flows down by gravity.",
     "catalog.form.RAFT": "Floating raft",
     "catalog.form.RAFT.phrase": "on a floating raft",
-    "catalog.form.RAFT.hint": "Plants on a raft that floats in a pond of aerated solution.",
+    "catalog.form.RAFT.hint":
+        "Plants on a raft that floats in a pond of aerated solution.",
     "catalog.setting.INDOOR": "Indoors",
-    "catalog.setting.INDOOR.hint": "Inside the house, a closed greenhouse or a grow room.",
+    "catalog.setting.INDOOR.hint":
+        "Inside the house, a closed greenhouse or a grow room.",
     "catalog.setting.OUTDOOR": "Outdoors",
-    "catalog.setting.OUTDOOR.hint": "Balcony, terrace, patio or garden, exposed to the outside weather.",
+    "catalog.setting.OUTDOOR.hint":
+        "Balcony, terrace, patio or garden, exposed to the outside weather.",
     "catalog.exposure.FULL_SUN.OUTDOOR": "Full sun",
     "catalog.exposure.FULL_SUN.OUTDOOR.hint": "6 hours or more of direct sun.",
     "catalog.exposure.FULL_SUN.OUTDOOR.phrase": "in full sun",
     "catalog.exposure.FULL_SUN.INDOOR": "Sunny window",
-    "catalog.exposure.FULL_SUN.INDOOR.hint": "It gets direct sun through the window.",
+    "catalog.exposure.FULL_SUN.INDOOR.hint":
+        "It gets direct sun through the window.",
     "catalog.exposure.FULL_SUN.INDOOR.phrase": "next to a sunny window",
     "catalog.exposure.PARTIAL_SUN.OUTDOOR": "Partial shade",
-    "catalog.exposure.PARTIAL_SUN.OUTDOOR.hint": "Morning or filtered sun, 3 to 5 hours.",
+    "catalog.exposure.PARTIAL_SUN.OUTDOOR.hint":
+        "Morning or filtered sun, 3 to 5 hours.",
     "catalog.exposure.PARTIAL_SUN.OUTDOOR.phrase": "in partial shade",
     "catalog.exposure.PARTIAL_SUN.INDOOR": "Indirect light",
-    "catalog.exposure.PARTIAL_SUN.INDOOR.hint": "Near a window, without direct sun.",
+    "catalog.exposure.PARTIAL_SUN.INDOOR.hint":
+        "Near a window, without direct sun.",
     "catalog.exposure.PARTIAL_SUN.INDOOR.phrase": "with indirect light",
     "catalog.exposure.SHADE.OUTDOOR": "Shade",
-    "catalog.exposure.SHADE.OUTDOOR.hint": "Under a roof or a tree: less than 3 hours of sun.",
+    "catalog.exposure.SHADE.OUTDOOR.hint":
+        "Under a roof or a tree: less than 3 hours of sun.",
     "catalog.exposure.SHADE.OUTDOOR.phrase": "in the shade",
     "catalog.exposure.SHADE.INDOOR": "No natural light",
-    "catalog.exposure.SHADE.INDOOR.hint": "Away from windows; it depends on the lamp.",
+    "catalog.exposure.SHADE.INDOOR.hint":
+        "Away from windows; it depends on the lamp.",
     "catalog.exposure.SHADE.INDOOR.phrase": "without natural light",
-    "catalog.light.LETTUCE": "Lettuce prefers partial shade: strong sun makes it bolt.",
-    "catalog.light.SPINACH": "Spinach prefers partial shade and a cool climate.",
-    "catalog.light.TOMATO": "Tomatoes are sun lovers: 6 to 8 hours of direct sun.",
-    "catalog.light.PEPPER": "Bell peppers are sun lovers: 6 to 8 hours of direct sun.",
-    "catalog.light.STRAWBERRY": "Strawberries need at least 6 hours of direct sun.",
+    "catalog.light.LETTUCE":
+        "Lettuce prefers partial shade: strong sun makes it bolt.",
+    "catalog.light.SPINACH":
+        "Spinach prefers partial shade and a cool climate.",
+    "catalog.light.TOMATO":
+        "Tomatoes are sun lovers: 6 to 8 hours of direct sun.",
+    "catalog.light.PEPPER":
+        "Bell peppers are sun lovers: 6 to 8 hours of direct sun.",
+    "catalog.light.STRAWBERRY":
+        "Strawberries need at least 6 hours of direct sun.",
     "catalog.light.BASIL": "Basil is a sun lover: 6 hours of direct sun.",
     "catalog.inPlace": "in {name}",
     "catalog.actuator.WATER_PUMP": "Water pump",
@@ -345,19 +413,23 @@ export const en: TranslationDictionary = {
     "profile.changeFailed": "Couldn't change it",
     "profile.currentPassword": "Current password",
     "profile.newPassword": "New password",
-    "profile.learningHint": "Check the status of AI models, calibration, and the continuous training cycle.",
+    "profile.learningHint":
+        "Check the status of AI models, calibration, and the continuous training cycle.",
     "profile.viewLearning": "View continuous learning",
     "profile.session": "Session",
     "profile.sessionHint": "Sign out on this device.",
     "profile.deleteAccount": "Delete account",
-    "profile.deleteHint": "Your account, crops, their readings and your alerts are erased. This can't be undone.",
+    "profile.deleteHint":
+        "Your account, crops, their readings and your alerts are erased. This can't be undone.",
     "profile.deleteMine": "Delete my account",
     "profile.deleteTitle": "Delete your account?",
     "profile.deleteConfirm": "Yes, delete everything",
-    "profile.deleteBody": "Your crops will be disconnected and you'll lose all history.",
+    "profile.deleteBody":
+        "Your crops will be disconnected and you'll lose all history.",
     "profile.deleteFailed": "We couldn't delete your account",
     "profile.preferences": "Preferences",
-    "profile.preferencesHint": "Language and appearance of the app. Saved on this device.",
+    "profile.preferencesHint":
+        "Language and appearance of the app. Saved on this device.",
     "mcp.expiry.never": "No expiry",
     "mcp.expiry.30": "30 days",
     "mcp.expiry.90": "90 days",
@@ -366,14 +438,16 @@ export const en: TranslationDictionary = {
     "mcp.scope.read": "Read only",
     "mcp.scope.readHint": "Views crops, readings, diagnostics and alerts.",
     "mcp.scope.control": "Control",
-    "mcp.scope.controlHint": "Also creates, edits and deletes crops and operates actuators (the assistant asks for confirmation).",
+    "mcp.scope.controlHint":
+        "Also creates, edits and deletes crops and operates actuators (the assistant asks for confirmation).",
     "mcp.nameMax": "At most 60 characters",
     "mcp.nameRequired": "Give it a name, for example the assistant's",
     "mcp.createFailed": "Couldn't create it",
     "mcp.revoked": "Connection “{name}” revoked",
     "mcp.revokeFailed": "Couldn't revoke it",
     "mcp.title": "AI assistant connections",
-    "mcp.description": "Connect an MCP-compatible assistant so it can view or manage your crops. Each connection has its own token and scope, and you can revoke it anytime without changing your password.",
+    "mcp.description":
+        "Connect an MCP-compatible assistant so it can view or manage your crops. Each connection has its own token and scope, and you can revoke it anytime without changing your password.",
     "mcp.nameLabel": "Connection name",
     "mcp.namePlaceholder": "Laptop assistant",
     "mcp.scope": "Scope",
@@ -383,7 +457,8 @@ export const en: TranslationDictionary = {
     "mcp.active": "Active connections",
     "mcp.revokeTitle": "Revoke the connection?",
     "mcp.revokeConfirm": "Yes, revoke",
-    "mcp.revokeBody": "The assistant using “{name}” will lose access immediately. You can create another connection anytime.",
+    "mcp.revokeBody":
+        "The assistant using “{name}” will lose access immediately. You can create another connection anytime.",
     "mcp.expired": "Expired",
     "mcp.created": "Created {date} · {usage}",
     "mcp.lastUsed": "last used {time}",
@@ -391,10 +466,12 @@ export const en: TranslationDictionary = {
     "mcp.expires": " · expires {date}",
     "mcp.revokeLabel": "Revoke {name}",
     "mcp.revoke": "Revoke",
-    "mcp.copyToken": "Copy the token for “{name}” now: for security it won't be shown again.",
+    "mcp.copyToken":
+        "Copy the token for “{name}” now: for security it won't be shown again.",
     "mcp.tokenLabel": "Connection token",
     "mcp.configLabel": "MCP client configuration (HTTP)",
-    "mcp.replaceUrl": "Replace the URL with your SmartPot MCP server's (in the demo, http://localhost:8002).",
+    "mcp.replaceUrl":
+        "Replace the URL with your SmartPot MCP server's (in the demo, http://localhost:8002).",
     "mcp.saved": "I've saved it",
     "mcp.copy": "Copy",
     "mcp.copied": "Copied",
@@ -408,14 +485,17 @@ export const en: TranslationDictionary = {
     "channels.unlinked": "Channel unlinked",
     "channels.failed": "Couldn't complete it",
     "channels.title": "Apps",
-    "channels.description": "Get your crop alerts where you already chat. Each crop chooses in Settings what to report, how often and who to share it with.",
+    "channels.description":
+        "Get your crop alerts where you already chat. Each crop chooses in Settings what to report, how often and who to share it with.",
     "channels.unavailable": "Unavailable",
     "channels.linkButton": "Link {name}",
     "channels.technical": "Technical details",
-    "channels.notOffered": "This server doesn't offer {name} yet. Whoever runs it must set ",
+    "channels.notOffered":
+        "This server doesn't offer {name} yet. Whoever runs it must set ",
     "channels.and": " and ",
     "channels.restart": "in the SmartPot-API environment and restart it.",
-    "channels.linkHelp": "Tap “Link”: {name} will open with a one-time code. Press ",
+    "channels.linkHelp":
+        "Tap “Link”: {name} will open with a one-time code. Press ",
     "channels.linkHelpStart": "Start",
     "channels.linkHelpEnd": " in the bot's chat and you're done.",
     "channels.alreadyLinked": "I've linked it",
@@ -437,14 +517,16 @@ export const en: TranslationDictionary = {
     "notifications.title": "Alerts",
     "notifications.markAll": "Mark all as read",
     "notifications.emptyTitle": "No alerts",
-    "notifications.emptyBody": "Here you'll see alerts from your crops, their devices and the AI assistant.",
+    "notifications.emptyBody":
+        "Here you'll see alerts from your crops, their devices and the AI assistant.",
     "notifications.viewCrop": "View crop",
     "notifications.markRead": "Mark as read",
     "notifications.delete": "Delete alert",
     "notifications.actionFailed": "We couldn't update the alert",
     "actions.title": "Actions",
     "actions.eyebrow": "Action center",
-    "actions.description": "Apply the assistant's recommendations to several crops and review everything that has run.",
+    "actions.description":
+        "Apply the assistant's recommendations to several crops and review everything that has run.",
     "actions.statSuggested": "Suggested now",
     "actions.statExecuted": "Executed (last 100)",
     "actions.statAgent": "From the AI agent",
@@ -457,7 +539,8 @@ export const en: TranslationDictionary = {
     "actions.sourceUser": "People",
     "actions.sourceAgent": "AI agent",
     "actions.emptyTitle": "No actions",
-    "actions.emptyBody": "Orders sent to your crops, by you or by the agent, will show up here.",
+    "actions.emptyBody":
+        "Orders sent to your crops, by you or by the agent, will show up here.",
     "actions.badgeAgent": "Agent",
     "actions.badgePerson": "Person",
     "actions.unavailable": "The assistant is unavailable",
@@ -471,14 +554,16 @@ export const en: TranslationDictionary = {
     "bulk.retryFailed": "Retry failed",
     "control.title": "General control",
     "control.eyebrow": "All your crops at once",
-    "control.description": "Turn on automatic mode or send the same order to several crops without opening each one.",
+    "control.description":
+        "Turn on automatic mode or send the same order to several crops without opening each one.",
     "control.statCrops": "Crops",
     "control.statAutomatic": "In automatic mode",
     "control.statSelected": "Selected",
     "control.emptyTitle": "No crops to control",
     "control.emptyBody": "Create a crop to control its actuators from here.",
     "control.autoTitle": "Automatic mode",
-    "control.autoBody": "The AI agent acts on its own on the crops that are turned on.",
+    "control.autoBody":
+        "The AI agent acts on its own on the crops that are turned on.",
     "control.enableAll": "Turn on for all",
     "control.disableAll": "Turn off",
     "control.online": "Online",
@@ -486,7 +571,8 @@ export const en: TranslationDictionary = {
     "control.autoOf": "Automatic mode for {name}",
     "control.autoFailed": "Couldn't change automatic mode",
     "control.bulkTitle": "Bulk orders",
-    "control.bulkBody": "Choose the crops and the order. Crops without that actuator, already in that state or waiting for another order are skipped.",
+    "control.bulkBody":
+        "Choose the crops and the order. Crops without that actuator, already in that state or waiting for another order are skipped.",
     "control.crops": "Crops",
     "control.shortcuts": "Shortcuts",
     "control.actuator": "Actuator",
@@ -494,39 +580,52 @@ export const en: TranslationDictionary = {
     "control.turnOn": "Turn on",
     "control.turnOff": "Turn off",
     "control.duration": "Duration",
-    "control.submit": "{action} on {count, plural, one {# crop} other {# crops}}",
+    "control.submit":
+        "{action} on {count, plural, one {# crop} other {# crops}}",
     "control.confirmBulkTitle": "Confirm bulk hardware action",
-    "control.confirmBulkBody": "Will execute “{action}” on {count} crops simultaneously.",
-    "control.confirmBulkWarning": "This operation will activate or deactivate physical actuators on the selected crops. Ensure plant conditions tolerate this change.",
+    "control.confirmBulkBody":
+        "Will execute “{action}” on {count} crops simultaneously.",
+    "control.confirmBulkWarning":
+        "This operation will activate or deactivate physical actuators on the selected crops. Ensure plant conditions tolerate this change.",
     "control.confirmBulkAction": "Confirm and execute",
     "learning.title": "Learning",
     "learning.pageTitle": "AI learning",
     "learning.eyebrow": "Artificial intelligence",
-    "learning.description": "The assistant improves with every real reading: it learns to anticipate watering and heat, estimates the substrate and spots the unusual.",
+    "learning.description":
+        "The assistant improves with every real reading: it learns to anticipate watering and heat, estimates the substrate and spots the unusual.",
     "learning.statReadings": "Real readings",
     "learning.statSpecies": "Species",
     "learning.statModels": "Trained models",
     "learning.howTitle": "How it learns",
     "learning.step1": "Data",
-    "learning.step1Body": "Every real reading reaches the AI with the crop pseudonymized: it learns from the series, not from the person.",
+    "learning.step1Body":
+        "Every real reading reaches the AI with the crop pseudonymized: it learns from the series, not from the person.",
     "learning.step2": "Quality",
-    "learning.step2Body": "Completeness and validity are measured, and outliers are set aside (interquartile range).",
+    "learning.step2Body":
+        "Completeness and validity are measured, and outliers are set aside (interquartile range).",
     "learning.step3": "Labels",
-    "learning.step3Body": "What happened in the next hour teaches: did the substrate dry out? Did the temperature rise?",
+    "learning.step3Body":
+        "What happened in the next hour teaches: did the substrate dry out? Did the temperature rise?",
     "learning.step4": "Comparison",
-    "learning.step4Body": "Seven models compete with time-series cross-validation against a baseline.",
+    "learning.step4Body":
+        "Seven models compete with time-series cross-validation against a baseline.",
     "learning.step5": "Tuning",
-    "learning.step5Body": "The best one is tuned with hyperparameter search and competes with the current model.",
+    "learning.step5Body":
+        "The best one is tuned with hyperparameter search and competes with the current model.",
     "learning.step6": "Unsupervised",
-    "learning.step6Body": "K-Means discovers typical states and an Isolation Forest recognizes the unusual.",
-    "learning.thresholds": "A species starts training with {min} readings and retrains every {every} new readings. ",
+    "learning.step6Body":
+        "K-Means discovers typical states and an Isolation Forest recognizes the unusual.",
+    "learning.thresholds":
+        "A species starts training with {min} readings and retrains every {every} new readings. ",
     "learning.persistent": "Models are saved and survive restarts.",
     "learning.memoryOnly": "This server keeps what it learned in memory only.",
     "learning.emptyTitle": "No real readings yet",
-    "learning.emptyBody": "Connect a real crop and the assistant will start learning from its readings.",
+    "learning.emptyBody":
+        "Connect a real crop and the assistant will start learning from its readings.",
     "learning.readings": "{count, plural, one {# reading} other {# readings}}",
     "learning.crops": "{count, plural, one {# crop} other {# crops}}",
-    "learning.newReadings": "{count, plural, one {# new reading} other {# new readings}}",
+    "learning.newReadings":
+        "{count, plural, one {# new reading} other {# new readings}}",
     "learning.summary": "{readings} from {crops}",
     "learning.trained": " · trained {time} · {fresh} since then",
     "learning.untrained": " · not trained yet",
@@ -539,11 +638,14 @@ export const en: TranslationDictionary = {
     "learning.validity": "validity {value} %",
     "learning.outliers": "{count} outliers set aside",
     "learning.states": "Operating states",
-    "learning.statesBody": "K-Means with {k} groups chosen by silhouette ({silhouette}).",
+    "learning.statesBody":
+        "K-Means with {k} groups chosen by silhouette ({silhouette}).",
     "learning.anomalyTitle": "Unusual readings",
-    "learning.anomalyBody": "An Isolation Forest trained on {samples} real readings flags the rarest {share} % as unusual. If a crop lands there without anything changing, check the sensors.",
+    "learning.anomalyBody":
+        "An Isolation Forest trained on {samples} real readings flags the rarest {share} % as unusual. If a crop lands there without anything changing, check the sensors.",
     "learning.pending": "Pending",
-    "learning.holdout": "{metric} {value} on the most recent readings (baseline {baseline})",
+    "learning.holdout":
+        "{metric} {value} on the most recent readings (baseline {baseline})",
     "learning.compare": "Model comparison for {label}",
     "learning.colModel": "Model",
     "learning.colError": "Error (validation)",
@@ -551,7 +653,8 @@ export const en: TranslationDictionary = {
     "learning.examples": "{count} examples",
     "learning.positives": " · {count} positive cases",
     "overview.title": "Overview",
-    "overview.description": "Your crops together: how they are, how they compare and what the assistant recommends for all of them.",
+    "overview.description":
+        "Your crops together: how they are, how they compare and what the assistant recommends for all of them.",
     "overview.viewCrops": "View crops",
     "overview.avgHealth": "Average health",
     "overview.outOf100": "out of 100",
@@ -561,7 +664,8 @@ export const en: TranslationDictionary = {
     "overview.unreadAlerts": "{count} unread alerts",
     "overview.commands24h": "Commands in 24 h",
     "overview.emptyTitle": "You don't have any crops yet",
-    "overview.emptyBody": "Once you have crops, you'll see them here together, compared and analyzed by the assistant.",
+    "overview.emptyBody":
+        "Once you have crops, you'll see them here together, compared and analyzed by the assistant.",
     "overview.createCrop": "Create a crop",
     "table.title": "Latest reading of each crop",
     "table.subtitle": "Against its species' ideal range.",
@@ -592,7 +696,8 @@ export const en: TranslationDictionary = {
     "compare.variable": "Variable",
     "compare.chartLabel": "Comparison of {metric} across {count} crops",
     "compare.loading": "Loading readings…",
-    "compare.noData": "There are no readings in this period for the selected crops.",
+    "compare.noData":
+        "There are no readings in this period for the selected crops.",
     "compare.compared": "Compared crops",
     "compare.max": "At most {max} crops at a time",
     "compare.activeCrops": "crops with data",
@@ -600,13 +705,15 @@ export const en: TranslationDictionary = {
     "compare.low": "low",
     "compare.high": "high",
     "crops.title": "My crops",
-    "crops.description": "Your real and virtual crops with their readings, assistant and control. Open one to see it live.",
+    "crops.description":
+        "Your real and virtual crops with their readings, assistant and control. Open one to see it live.",
     "crops.new": "New crop",
     "crops.statCrops": "Crops",
     "crops.statOnline": "Online",
     "crops.statAttention": "Need attention",
     "crops.emptyTitle": "Create your first crop",
-    "crops.emptyBody": "Choose whether it's real (an ESP32, physical or in Wokwi) or virtual (SmartPot simulates it), its species and its form: pot, NFT tubes, tower or raft.",
+    "crops.emptyBody":
+        "Choose whether it's real (an ESP32, physical or in Wokwi) or virtual (SmartPot simulates it), its species and its form: pot, NFT tubes, tower or raft.",
     "card.online": "Online",
     "card.offline": "Offline",
     "card.tempShort": "Temp.",
@@ -617,7 +724,8 @@ export const en: TranslationDictionary = {
     "card.lastReading": "Last reading {time}",
     "cred.copy": "Copy {label}",
     "cred.saveNow": "Save the key now",
-    "cred.saveNowBody": "For security we won't show it again. If you lose it, generate a new one from the Device tab.",
+    "cred.saveNowBody":
+        "For security we won't show it again. If you lose it, generate a new one from the Device tab.",
     "cred.broker": "Broker",
     "cred.username": "Username (crop id)",
     "cred.clientId": "MQTT Client ID",
@@ -628,13 +736,15 @@ export const en: TranslationDictionary = {
     "device.offline": "Device offline",
     "device.lastSignal": "Last signal {time}",
     "device.howTitle": "How to connect it",
-    "device.howBody": "A real crop receives its readings from an ESP32 running the SmartPot firmware, physical or simulated in Wokwi. Both use this data; the key is only shown when you create the crop or generate a new one.",
+    "device.howBody":
+        "A real crop receives its readings from an ESP32 running the SmartPot firmware, physical or simulated in Wokwi. Both use this data; the key is only shown when you create the crop or generate a new one.",
     "device.keyTitle": "Device key",
     "device.keyGenerated": "Generated on {date}",
     "device.newKey": "Generate new key",
     "device.confirmTitle": "Generate a new key?",
     "device.generate": "Generate",
-    "device.confirmBody": "The current key stops working and the device disconnects until you set it up with the new one.",
+    "device.confirmBody":
+        "The current key stops working and the device disconnects until you set it up with the new one.",
     "device.newKeyTitle": "New device key",
     "device.saved": "I've saved it",
     "gauge.noData": "Health: no data, {label}",
@@ -647,7 +757,8 @@ export const en: TranslationDictionary = {
     "learnCard.trained": "Trained {time}",
     "learnCard.learning": "Learning",
     "learnCard.state": "Operating state",
-    "learnCard.stateShare": "{description} It appears in {share} % of readings.",
+    "learnCard.stateShare":
+        "{description} It appears in {share} % of readings.",
     "learnCard.moisture": "Substrate in 1 hour",
     "learnCard.mae": " · mean error {value} %",
     "learnCard.reading": "Reading for the species",
@@ -663,7 +774,8 @@ export const en: TranslationDictionary = {
     "guide.esp32": "Physical ESP32",
     "guide.esp32Hint": "Your board with its sensors and actuators",
     "guide.targetRust": "ESP32 · Rust (Embassy)",
-    "guide.targetRustHint": "Canonical high-efficiency firmware with async tasks",
+    "guide.targetRustHint":
+        "Canonical high-efficiency firmware with async tasks",
     "guide.targetPython": "ESP32 · MicroPython",
     "guide.targetPythonHint": "Rapid prototyping firmware with mpremote",
     "guide.targetWokwi": "Simulated in Wokwi",
@@ -695,7 +807,8 @@ export const en: TranslationDictionary = {
     "guide.rust.step4": "Power on the board",
     "guide.py.step1": "Build the analog and digital circuit",
     "guide.py.step2": "Flash MicroPython and upload the firmware",
-    "guide.py.step2Body1": "Install MicroPython 1.23 on the ESP32 and copy the ",
+    "guide.py.step2Body1":
+        "Install MicroPython 1.23 on the ESP32 and copy the ",
     "guide.py.step2Body2": " folder from ",
     "guide.py.step2Link": "SmartPot-IoT-Python",
     "guide.py.step2Body3": " using ",
@@ -713,16 +826,19 @@ export const en: TranslationDictionary = {
     "guide.pin.fan": "Fan",
     "guide.pin.lcd": "I2C LCD screen",
     "guide.copyConfig": "Copy config.json",
-    "guide.caIncluded": " already includes the public CA the device uses to verify the broker (",
+    "guide.caIncluded":
+        " already includes the public CA the device uses to verify the broker (",
     "guide.caClose": ").",
     "guide.where": "Where the firmware runs",
     "guide.w1": "Open the Wokwi project",
     "guide.w1Link": "SmartPot project on Wokwi",
-    "guide.w1Body": ": the ESP32, sensors and actuators are already wired. Save a copy to your Wokwi account.",
+    "guide.w1Body":
+        ": the ESP32, sensors and actuators are already wired. Save a copy to your Wokwi account.",
     "guide.w2": "Create config.json and paste this",
     "guide.w3": "Run the simulation",
     "guide.w3Body1": "The ",
-    "guide.w3Body2": " network has Internet access: move the circuit's sensors and watch the readings change and the actuators react.",
+    "guide.w3Body2":
+        " network has Internet access: move the circuit's sensors and watch the readings change and the actuators react.",
     "guide.p1": "Build the circuit",
     "guide.p2": "Flash MicroPython and the firmware",
     "guide.p2Body1": "Install MicroPython 1.23 on the ESP32 and copy the ",
@@ -734,15 +850,19 @@ export const en: TranslationDictionary = {
     "guide.p4Body1": "In a few seconds the crop shows as ",
     "guide.p4Body2": " and readings arrive; the LCD shows the same values.",
     "guide.private1": "Keep your copy of the project private: anyone who sees ",
-    "guide.private2": " can publish as your crop. If it leaks, generate a new key.",
+    "guide.private2":
+        " can publish as your crop. If it leaks, generate a new key.",
     "control.panelAutoTitle": "Automatic mode",
-    "control.panelAutoBody": "The AI agent carries out its recommendations on this crop's actuators, with a 10-minute pause between actions on the same actuator and a safety limit of 3 daily doses for chemical dosers.",
+    "control.panelAutoBody":
+        "The AI agent carries out its recommendations on this crop's actuators, with a 10-minute pause between actions on the same actuator and a safety limit of 3 daily doses for chemical dosers.",
     "control.disconnected": "The crop is offline",
-    "control.disconnectedBody": "The actuators can be controlled once {who} reconnects.",
+    "control.disconnectedBody":
+        "The actuators can be controlled once {who} reconnects.",
     "control.whoSimulation": "the simulation",
     "control.whoDevice": "the device",
     "control.actuators": "Actuators",
-    "control.actuatorsBody": "Turn each one on or off with its switch; when turning on you choose for how long.",
+    "control.actuatorsBody":
+        "Turn each one on or off with its switch; when turning on you choose for how long.",
     "control.durationOf": "Duration of {name}",
     "control.unlimited": "No limit",
     "control.removeActuator": "Remove {name}",
@@ -764,7 +884,8 @@ export const en: TranslationDictionary = {
     "control.statusOnFor": "On · turns off in {time}",
     "control.statusOn": "On",
     "create.nameTooShort": "Give it a name of at least 2 characters",
-    "create.locationRequired": "Choose the crop's location: its weather is the one simulated.",
+    "create.locationRequired":
+        "Choose the crop's location: its weather is the one simulated.",
     "create.failed": "Couldn't create the crop",
     "create.titleConnect": "Connect your device",
     "create.titleKind": "New {kind} crop",
@@ -775,24 +896,34 @@ export const en: TranslationDictionary = {
     "create.goToCrop": "I've saved it, go to the crop",
     "create.howReadings": "How will this crop's readings arrive?",
     "create.kindLabel": "Crop type",
-    "create.realNote": "We give you the device key and the guide to connect it.",
-    "create.virtualNote": "No hardware or external accounts. Up to 5 per account.",
-    "create.kindWarning": "The type can't be changed later: a real crop doesn't become virtual or the other way around. If you change your mind, create another one.",
+    "create.realNote":
+        "We give you the device key and the guide to connect it.",
+    "create.virtualNote":
+        "No hardware or external accounts. Up to 5 per account.",
+    "create.kindWarning":
+        "The type can't be changed later: a real crop doesn't become virtual or the other way around. If you change your mind, create another one.",
     "create.name": "Name",
     "create.namePlaceholder": "Balcony lettuces",
     "create.species": "Species",
     "create.form": "Crop form",
     "create.preview": "Preview: {species} {form}",
-    "create.realStarts": "It starts with the firmware's water pump, UV light and fan; you can add more in Control.",
-    "create.virtualStarts": "It starts with all six actuators: pump, UV light, fan, humidifier and nutrient and pH dosers.",
+    "create.realStarts":
+        "It starts with the firmware's water pump, UV light and fan; you can add more in Control.",
+    "create.virtualStarts":
+        "It starts with all six actuators: pump, UV light, fan, humidifier and nutrient and pH dosers.",
     "create.where": "Where is it? ",
     "create.whereHint": "(you can change it later in Settings)",
     "create.simStart": "How does the simulation start?",
-    "create.weatherFollows": "It follows the weather of {name}, filtered by the place you chose.",
-    "create.weatherPick": "Choose the crop's location above: its weather is the one simulated.",
-    "create.manualStart": "It starts with the species' typical values; move them later in the Simulation tab.",
-    "create.virtualIntervalNotice": "Default simulation interval is 30 s (aligned with the API; configurable in crop settings).",
-    "create.ready": "“{name}” is ready. Connect it with a physical ESP32 or with the same firmware simulated in Wokwi: both are real crops and use this key.",
+    "create.weatherFollows":
+        "It follows the weather of {name}, filtered by the place you chose.",
+    "create.weatherPick":
+        "Choose the crop's location above: its weather is the one simulated.",
+    "create.manualStart":
+        "It starts with the species' typical values; move them later in the Simulation tab.",
+    "create.virtualIntervalNotice":
+        "Default simulation interval is 30 s (aligned with the API; configurable in crop settings).",
+    "create.ready":
+        "“{name}” is ready. Connect it with a physical ESP32 or with the same firmware simulated in Wokwi: both are real crops and use this key.",
     "hero.label": "{species}, {place}, {daytime}; {actuators}",
     "hero.outdoors": "outdoors",
     "hero.indoors": "indoors",
@@ -804,27 +935,34 @@ export const en: TranslationDictionary = {
     "hero.illustration": "Crop illustration",
     "hero.notConnected": "Your crop isn't connected",
     "hero.howConnect": "See how to connect it",
-    "hero.notConnectedBody": "Without a connection there's nothing to illustrate. The last signal arrived {time}.",
+    "hero.notConnectedBody":
+        "Without a connection there's nothing to illustrate. The last signal arrived {time}.",
     "hero.connecting": "Connecting the simulation…",
-    "hero.connectingBody": "In a few seconds the crop publishes its first reading and shows up here.",
+    "hero.connectingBody":
+        "In a few seconds the crop publishes its first reading and shows up here.",
     "hero.simUnavailable": "The simulator is unavailable",
-    "hero.simUnavailableBody": "This server doesn't have the virtual crop simulator turned on. Your data is still saved.",
+    "hero.simUnavailableBody":
+        "This server doesn't have the virtual crop simulator turned on. Your data is still saved.",
     "hero.paused": "The simulation is paused",
     "hero.goSimulation": "Go to Simulation",
-    "hero.pausedBody": "Without readings there's nothing to illustrate. Resume it and the crop grows here again.",
+    "hero.pausedBody":
+        "Without readings there's nothing to illustrate. Resume it and the crop grows here again.",
     "hero.waitingFirst": "Waiting for the first reading…",
     "hero.virtualCrop": "Virtual crop",
     "hero.setPlace": "Set where it is",
-    "hero.outside": "Outside: {label} · {temperature} °C · humidity {humidity} %",
+    "hero.outside":
+        "Outside: {label} · {temperature} °C · humidity {humidity} %",
     "hero.rain": " · rain {value} mm",
     "hero.light": " · light {value}",
     "hero.actuatorStatus": "Actuator status",
     "hero.actuatorOn": "on",
     "hero.actuatorOff": "off",
     "location.searchFailed": "Couldn't search for the place",
-    "location.noGeolocation": "This browser doesn't share your location; search for the place by name.",
+    "location.noGeolocation":
+        "This browser doesn't share your location; search for the place by name.",
     "location.myLocation": "My location",
-    "location.denied": "Couldn't get your location; search for the place by name.",
+    "location.denied":
+        "Couldn't get your location; search for the place by name.",
     "location.searchLabel": "Search for a city or town",
     "location.placeholder": "City or town",
     "location.search": "Search",
@@ -833,10 +971,12 @@ export const en: TranslationDictionary = {
     "placement.where": "Where it is",
     "placement.sun": "How much sun it gets",
     "placement.ideal": "· ideal",
-    "placement.note": "{note} You can put it anywhere: if the place affects its health, the assistant will recommend moving it.",
+    "placement.note":
+        "{note} You can put it anywhere: if the place affects its health, the assistant will recommend moving it.",
     "placement.location": "Location ",
     "placement.optional": "(optional)",
-    "placement.locationHint": "It's used to illustrate it with the place's weather and to compare the sensors with the weather outside.",
+    "placement.locationHint":
+        "It's used to illustrate it with the place's weather and to compare the sensors with the weather outside.",
     "cropNotif.event.ALERT": "Alerts on its variables",
     "cropNotif.event.DEVICE": "It disconnects",
     "cropNotif.event.AI": "Assistant actions",
@@ -844,13 +984,17 @@ export const en: TranslationDictionary = {
     "cropNotif.outsideTitle": "Alerts outside SmartPot",
     "cropNotif.linkBefore": "Link an app in ",
     "cropNotif.linkProfile": "your profile",
-    "cropNotif.linkAfter": " and here you choose what this crop reports, how often and who you share it with.",
+    "cropNotif.linkAfter":
+        " and here you choose what this crop reports, how often and who you share it with.",
     "cropNotif.saved": "Alerts saved",
-    "cropNotif.copied": "Link copied: send it to whoever should receive the alerts.",
-    "cropNotif.copyFailed": "Couldn't copy; select the link and copy it by hand.",
+    "cropNotif.copied":
+        "Link copied: send it to whoever should receive the alerts.",
+    "cropNotif.copyFailed":
+        "Couldn't copy; select the link and copy it by hand.",
     "cropNotif.region": "Alerts via {name}",
     "cropNotif.byChannel": "Alerts via {name}",
-    "cropNotif.byChannelBody": "What this crop reports to you and to the chats you share it with.",
+    "cropNotif.byChannelBody":
+        "What this crop reports to you and to the chats you share it with.",
     "cropNotif.toggle": "This crop's alerts via {name}",
     "cropNotif.what": "What to report",
     "cropNotif.when": "When",
@@ -865,7 +1009,8 @@ export const en: TranslationDictionary = {
     "cropNotif.dailyBody": "Health, latest reading and what happened in 24 h.",
     "cropNotif.saveAlerts": "Save alerts",
     "cropNotif.sharedWith": "Shared with",
-    "cropNotif.shareBody": "If you care for this crop with someone, share a link: they'll receive the same alerts in their {name}, without entering your account. Up to 10 chats.",
+    "cropNotif.shareBody":
+        "If you care for this crop with someone, share a link: they'll receive the same alerts in their {name}, without entering your account. Up to 10 chats.",
     "cropNotif.unnamedChat": "Unnamed chat",
     "cropNotif.since": " · since {time}",
     "cropNotif.stopShareLabel": "Stop sharing with {name}",
@@ -874,27 +1019,34 @@ export const en: TranslationDictionary = {
     "cropNotif.remove": "Remove",
     "cropNotif.notShared": "You're not sharing it yet.",
     "cropNotif.shareButton": "Share with another chat",
-    "cropNotif.sendLink": "Send this link; it expires {time} and works only once.",
+    "cropNotif.sendLink":
+        "Send this link; it expires {time} and works only once.",
     "cropNotif.copyLink": "Copy link",
     "cropNotif.open": "Open",
     "cropNotif.used": "They've used it",
-    "settings.placementSaved": "Place saved: the illustration and the assistant already use it",
+    "settings.placementSaved":
+        "Place saved: the illustration and the assistant already use it",
     "settings.nameTooShort": "The name must be at least 2 characters",
     "settings.changesSaved": "Changes saved",
     "settings.saveFailed": "Couldn't save",
     "settings.deleteFailed": "Couldn't delete",
     "settings.dataTitle": "Crop details",
-    "settings.speciesHint": "Changing the species changes the ideal ranges the assistant uses.",
+    "settings.speciesHint":
+        "Changing the species changes the ideal ranges the assistant uses.",
     "settings.formHint": "{hint} It changes how the crop is illustrated.",
     "settings.kind": "Type: {kind}.",
-    "settings.kindFixed": "It can't be changed: to go from real to virtual, or the other way around, create another crop.",
+    "settings.kindFixed":
+        "It can't be changed: to go from real to virtual, or the other way around, create another crop.",
     "settings.saveChanges": "Save changes",
     "settings.whereTitle": "Where it is",
-    "settings.whereBody": "Change how it's illustrated and what the assistant recommends{extra}.",
-    "settings.whereExtra": "; for a virtual crop it also changes the weather it simulates",
+    "settings.whereBody":
+        "Change how it's illustrated and what the assistant recommends{extra}.",
+    "settings.whereExtra":
+        "; for a virtual crop it also changes the weather it simulates",
     "settings.savePlace": "Save place",
     "settings.deleteTitle": "Delete crop",
-    "settings.deleteBody": "Its readings, commands and actuators are erased; the device key stops working and, if virtual, its simulation is turned off.",
+    "settings.deleteBody":
+        "Its readings, commands and actuators are erased; the device key stops working and, if virtual, its simulation is turned off.",
     "settings.deleteForever": "Delete permanently",
     "settings.deleteWarning": "This can't be undone. Type ",
     "settings.deleteToConfirm": " to confirm.",
@@ -902,7 +1054,8 @@ export const en: TranslationDictionary = {
     "sim.mode.AUTO": "Day and night",
     "sim.mode.AUTO.hint": "The species' typical values with its daily cycle.",
     "sim.mode.WEATHER": "Real weather",
-    "sim.mode.WEATHER.hint": "Follows the weather of the place you choose: sun, clouds, rain and temperature.",
+    "sim.mode.WEATHER.hint":
+        "Follows the weather of the place you choose: sun, clouds, rain and temperature.",
     "sim.mode.MANUAL": "Manual",
     "sim.mode.MANUAL.hint": "Move the gauges and see how the assistant reacts.",
     "sim.modeLabel": "Simulation mode",
@@ -914,16 +1067,19 @@ export const en: TranslationDictionary = {
     "sim.stateConnecting": "Connecting the simulation…",
     "sim.stateRestarting": "Restarting the simulation…",
     "sim.statusLabel": "Simulation status",
-    "sim.pausedBody": "It isn't publishing readings; its settings are still saved.",
+    "sim.pausedBody":
+        "It isn't publishing readings; its settings are still saved.",
     "sim.lastReading": "Last reading {time} · every {seconds} s",
     "sim.lastCommand": " · last order: {message}",
     "sim.resume": "Resume",
     "sim.pause": "Pause",
     "sim.howTitle": "How it's simulated",
-    "sim.howBody": "SmartPot publishes this virtual crop's readings with its own account on the broker: they go through the AI, the alerts and automatic mode just like a real device's. In every mode, what you turn on in Control (or the assistant does) changes the readings: the fan cools, the humidifier humidifies, the UV light illuminates and the pump wets the substrate.",
+    "sim.howBody":
+        "SmartPot publishes this virtual crop's readings with its own account on the broker: they go through the AI, the alerts and automatic mode just like a real device's. In every mode, what you turn on in Control (or the assistant does) changes the readings: the fan cools, the humidifier humidifies, the UV light illuminates and the pump wets the substrate.",
     "sim.weatherArrives": "The weather comes ",
     "sim.openAir": "as if it were outdoors in full sun",
-    "sim.weatherNote": ": indoors it is dampened and shade lowers light and heat. ",
+    "sim.weatherNote":
+        ": indoors it is dampened and shade lowers light and heat. ",
     "sim.changeWhere": "Change where it is",
     "sim.ideal": "Ideal: {min}–{max} {unit}",
     "sim.every": "One reading every",
@@ -958,24 +1114,31 @@ export const en: TranslationDictionary = {
     "insight.predictions": "Model predictions",
     "insight.howTitle": "How does the assistant decide?",
     "insight.how.expert": "Expert system:",
-    "insight.how.expertBody": " compares each reading with the species' ideal ranges and chains agronomy rules; heuristic confidence shows the priority and reliability of each conclusion.",
+    "insight.how.expertBody":
+        " compares each reading with the species' ideal ranges and chains agronomy rules; heuristic confidence shows the priority and reliability of each conclusion.",
     "insight.how.fuzzy": "Fuzzy logic:",
-    "insight.how.fuzzyBody": " measures how far each variable is from its range and sums it up in the health index, giving more weight to pH, temperature and substrate.",
+    "insight.how.fuzzyBody":
+        " measures how far each variable is from its range and sums it up in the health index, giving more weight to pH, temperature and substrate.",
     "insight.how.ml": "Machine learning:",
-    "insight.how.mlBody": " a logistic regression estimates the need to ventilate, a neural network the need to correct pH and an Isolation Forest detects unusual readings that may be sensor faults.",
+    "insight.how.mlBody":
+        " a logistic regression estimates the need to ventilate, a neural network the need to correct pH and an Isolation Forest detects unusual readings that may be sensor faults.",
     "insight.how.continuous": "Continuous learning:",
-    "insight.how.continuousBody": " from the real readings of all crops of the species it learns to anticipate watering and heat in the next hour, estimates substrate moisture and recognizes typical states and unusual readings. It retrains only when new data arrives.",
+    "insight.how.continuousBody":
+        " from the real readings of all crops of the species it learns to anticipate watering and heat in the next hour, estimates substrate moisture and recognizes typical states and unusual readings. It retrains only when new data arrives.",
     "insight.how.agent": "Agent:",
-    "insight.how.agentBody": " with automatic mode on it runs these actions on its own, with a 10-minute pause between actions on the same actuator and a safety limit of 3 daily doses for chemical dosers.",
+    "insight.how.agentBody":
+        " with automatic mode on it runs these actions on its own, with a 10-minute pause between actions on the same actuator and a safety limit of 3 daily doses for chemical dosers.",
     "insight.trend.RISING": "Rising",
     "insight.trend.FALLING": "Falling",
     "insight.trend.STABLE": "Stable",
     "insight.forecast": "Forecast for the next hours",
-    "insight.forecastBody": "Trend of each variable based on the latest readings.",
+    "insight.forecastBody":
+        "Trend of each variable based on the latest readings.",
     "insight.in3h": "in 3 h ≈ {value}",
     "insight.leavesRange": "It will leave the ideal range in {time}",
     "insight.factors": "What the index depends on",
-    "insight.factorsBody": "Health of each variable; the lowest ones are those that subtract.",
+    "insight.factorsBody":
+        "Health of each variable; the lowest ones are those that subtract.",
     "detail.tab.summary": "Summary",
     "detail.tab.assistant": "AI assistant",
     "detail.tab.control": "Control",
@@ -990,14 +1153,18 @@ export const en: TranslationDictionary = {
     "detail.healthBadge": "Health {index}/100 · {label}",
     "detail.sections": "Crop sections",
     "detail.noReadings": "No readings yet",
-    "detail.noReadingsVirtual": "The simulation publishes its first reading in a few seconds; its settings are in the Simulation tab.",
-    "detail.noReadingsReal": "Connect your ESP32 or the Wokwi simulation with the guide in the Device tab; readings will appear here in seconds.",
+    "detail.noReadingsVirtual":
+        "The simulation publishes its first reading in a few seconds; its settings are in the Simulation tab.",
+    "detail.noReadingsReal":
+        "Connect your ESP32 or the Wokwi simulation with the guide in the Device tab; readings will appear here in seconds.",
     "detail.metricLast": "{metric} · last {range}",
     "detail.variable": "Variable",
     "detail.greenBand": "The green band is the ideal range for {species}.",
     "detail.exportCsv": "Export CSV",
-    "detail.readingsInPeriod": "{count, plural, one {# reading} other {# readings}} in the period.",
-    "detail.simUnavailable": "This server doesn't have the virtual crop simulator turned on. The settings are still saved.",
+    "detail.readingsInPeriod":
+        "{count, plural, one {# reading} other {# readings}} in the period.",
+    "detail.simUnavailable":
+        "This server doesn't have the virtual crop simulator turned on. The settings are still saved.",
     "detail.defaultTitle": "Crop",
     "device.specsTitle": "Hardware specifications",
     "device.specsFirmware": "Firmware",
@@ -1038,24 +1205,34 @@ export const en: TranslationDictionary = {
     "crops.quotaUsage": "{current} / {max} crops",
     "crops.quotaVirtualUsage": "{current} / {max} virtual",
     "crops.quotaMaxReached": "You reached the limit of 20 crops per account",
-    "create.cropLimitReached": "You reached the maximum limit of 20 crops per account.",
-    "create.virtualLimitReached": "You reached the limit of 5 virtual crops per account.",
+    "create.cropLimitReached":
+        "You reached the maximum limit of 20 crops per account.",
+    "create.virtualLimitReached":
+        "You reached the limit of 5 virtual crops per account.",
     "mcp.quotaUsage": "{current} / {max} MCP connections",
-    "mcp.quotaReached": "You reached the limit of 10 MCP connections. Revoke one to create another.",
+    "mcp.quotaReached":
+        "You reached the limit of 10 MCP connections. Revoke one to create another.",
     "legal.modalTitle": "Privacy, Security & MIT License",
     "legal.tabPrivacy": "Data Privacy",
     "legal.tabSecurity": "Technical Security",
     "legal.tabLicense": "MIT License",
     "legal.privacyTitle": "Data Privacy and Sovereignty",
-    "legal.privacyBody1": "Your personal and crop data is only used to operate your account and optimize your plants. SmartPot does not sell, market, or transfer your data to third parties.",
-    "legal.privacyBody2": "Telemetry retention: readings are retained in aggregated form for 365 days in TimescaleDB for agronomic analysis and continuous learning. You can download a complete backup or delete your crop/account at any time with immediate cascade purging.",
+    "legal.privacyBody1":
+        "Your personal and crop data is only used to operate your account and optimize your plants. SmartPot does not sell, market, or transfer your data to third parties.",
+    "legal.privacyBody2":
+        "Telemetry retention: readings are retained in aggregated form for 365 days in TimescaleDB for agronomic analysis and continuous learning. You can download a complete backup or delete your crop/account at any time with immediate cascade purging.",
     "legal.securityTitle": "Hardened Security Architecture",
-    "legal.securityAes": "AES-256-GCM Encryption: device keys are encrypted at rest with AES-256-GCM. Only you can view the key generated upon crop creation or rotation.",
-    "legal.securityCookies": "HttpOnly Sessions & CSRF: authentication uses secure HttpOnly cookies with signed double-submit CSRF protection (HMAC-SHA256). Tokens are never exposed to browser scripts.",
-    "legal.securityMqtt": "MQTT over TLS (port 8883): communication with ESP32 devices and simulators travels encrypted with TLS and a dedicated CA, with per-crop isolated ACLs.",
-    "legal.securityEd25519": "Ed25519 Signed AI Models: continuous learning models are exported with Ed25519 cryptographic signatures and BLAKE2b digests to guarantee integrity and prevent tampering.",
+    "legal.securityAes":
+        "AES-256-GCM Encryption: device keys are encrypted at rest with AES-256-GCM. Only you can view the key generated upon crop creation or rotation.",
+    "legal.securityCookies":
+        "HttpOnly Sessions & CSRF: authentication uses secure HttpOnly cookies with signed double-submit CSRF protection (HMAC-SHA256). Tokens are never exposed to browser scripts.",
+    "legal.securityMqtt":
+        "MQTT over TLS (port 8883): communication with ESP32 devices and simulators travels encrypted with TLS and a dedicated CA, with per-crop isolated ACLs.",
+    "legal.securityEd25519":
+        "Ed25519 Signed AI Models: continuous learning models are exported with Ed25519 cryptographic signatures and BLAKE2b digests to guarantee integrity and prevent tampering.",
     "legal.licenseTitle": "Open Source MIT License",
-    "legal.licenseBody": "SmartPot is free and open-source software released under the MIT license. You are free to use, study, modify, and deploy the platform on your own servers without commercial restrictions.",
+    "legal.licenseBody":
+        "SmartPot is free and open-source software released under the MIT license. You are free to use, study, modify, and deploy the platform on your own servers without commercial restrictions.",
     "legal.openModal": "Privacy, Security & License",
     "legal.close": "Close",
 };

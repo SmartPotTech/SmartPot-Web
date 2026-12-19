@@ -1,4 +1,4 @@
-import type {AuthResponse, User} from "../../lib/api/types";
+import type { AuthResponse, User } from "../../lib/api/types";
 
 export const CSRF_COOKIE_NAME = "smartpot_csrf";
 export const CSRF_HEADER_NAME = "X-CSRF-Token";
@@ -18,7 +18,9 @@ function readCsrfFromCookie(): string | null {
     for (const part of document.cookie.split(";")) {
         const trimmed = part.trim();
         if (trimmed.startsWith(`${CSRF_COOKIE_NAME}=`)) {
-            const value = decodeURIComponent(trimmed.slice(CSRF_COOKIE_NAME.length + 1)).trim();
+            const value = decodeURIComponent(
+                trimmed.slice(CSRF_COOKIE_NAME.length + 1),
+            ).trim();
             return value || null;
         }
     }
@@ -48,7 +50,7 @@ export function loadSession(now: number = Date.now()): Session | null {
 /** Guarda en memoria los metadatos públicos de la sesión; el JWT permanece en la cookie HttpOnly del navegador. */
 export function saveSession(auth: AuthResponse): Session {
     purgeLegacyStorage();
-    const session: Session = {expiresAt: auth.expiresAt, user: auth.user};
+    const session: Session = { expiresAt: auth.expiresAt, user: auth.user };
     activeSession = session;
     const cookieToken = readCsrfFromCookie();
     if (cookieToken) csrfToken = cookieToken;
@@ -57,7 +59,7 @@ export function saveSession(auth: AuthResponse): Session {
 
 export function updateStoredUser(user: User) {
     if (activeSession) {
-        activeSession = {...activeSession, user};
+        activeSession = { ...activeSession, user };
     }
 }
 

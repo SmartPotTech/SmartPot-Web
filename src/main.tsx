@@ -1,10 +1,10 @@
-import {render} from "solid-js/web";
-import {AppRouter} from "./app/router";
-import {preloadRoute} from "./app/routes";
-import {AuthProvider} from "./features/auth/AuthProvider";
-import {registerServiceWorker} from "./features/pwa/pwa";
-import {initI18n} from "./lib/i18n";
-import {initTheme} from "./lib/theme";
+import { render } from "solid-js/web";
+import { AppRouter } from "./app/router";
+import { preloadRoute } from "./app/routes";
+import { AuthProvider } from "./features/auth/AuthProvider";
+import { registerServiceWorker } from "./features/pwa/pwa";
+import { initI18n } from "./lib/i18n";
+import { initTheme } from "./lib/theme";
 import "./styles/index.css";
 
 // El trozo de la vista abierta empieza a bajar ya, en paralelo con el idioma y la verificación de la sesión.
@@ -23,7 +23,7 @@ root.replaceChildren();
 render(
     () => (
         <AuthProvider>
-            <AppRouter/>
+            <AppRouter />
         </AuthProvider>
     ),
     root,

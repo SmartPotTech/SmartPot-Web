@@ -1,6 +1,6 @@
-import {API_URL} from "../../config/env";
-import {CSRF_HEADER_NAME} from "../../features/auth/session";
-import {t, type TranslationKey} from "../i18n";
+import { API_URL } from "../../config/env";
+import { CSRF_HEADER_NAME } from "../../features/auth/session";
+import { t, type TranslationKey } from "../i18n";
 
 const TIMEOUT_MS = 15_000;
 
@@ -28,7 +28,11 @@ export class ApiError extends Error {
     readonly status: number;
     readonly fields: Record<string, string>;
 
-    constructor(status: number, message: string, fields: Record<string, string> = {}) {
+    constructor(
+        status: number,
+        message: string,
+        fields: Record<string, string> = {},
+    ) {
         super(message);
         this.name = "ApiError";
         this.status = status;
@@ -48,7 +52,7 @@ interface CachedResource {
     value: unknown;
 }
 
-let hooks: ApiHooks = {onUnauthorized: () => undefined};
+let hooks: ApiHooks = { onUnauthorized: () => undefined };
 const etagCache = new Map<string, CachedResource>();
 
 export function configureApi(next: ApiHooks) {
@@ -78,14 +82,25 @@ const FALLBACK_MESSAGES: Record<number, TranslationKey> = {
     503: "api.error503",
 };
 
-export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
-    const {method = "GET", body, auth = true, signal, accept = "json"} = options;
+export async function request<T>(
+    path: string,
+    options: RequestOptions = {},
+): Promise<T> {
+    const {
+        method = "GET",
+        body,
+        auth = true,
+        signal,
+        accept = "json",
+    } = options;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
     const abort = () => controller.abort();
-    signal?.addEventListener("abort", abort, {once: true});
+    signal?.addEventListener("abort", abort, { once: true });
 
-    const headers: Record<string, string> = {Accept: accept === "json" ? "application/json" : "text/csv"};
+    const headers: Record<string, string> = {
+        Accept: accept === "json" ? "application/json" : "text/csv",
+    };
     if (body !== undefined) headers["Content-Type"] = "application/json";
     if (auth && method !== "GET") {
         const csrf = hooks.getCsrfToken?.() ?? null;
@@ -93,7 +108,8 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     }
 
     const scope = auth ? (hooks.getCacheScope?.() ?? "session") : "public";
-    const cacheKey = method === "GET" && accept === "json" ? `${scope}:${path}` : null;
+    const cacheKey =
+        method === "GET" && accept === "json" ? `${scope}:${path}` : null;
     const cached = cacheKey ? etagCache.get(cacheKey) : undefined;
     if (cached) headers["If-None-Match"] = cached.etag;
 
@@ -112,10 +128,12 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
             signal: controller.signal,
         }).catch((error) => {
             if (signal?.aborted) throw error;
-            const offline = typeof navigator !== "undefined" && !navigator.onLine;
-            throw new ApiError(0, offline
-                ? t("api.offline")
-                : t("api.unreachable"));
+            const offline =
+                typeof navigator !== "undefined" && !navigator.onLine;
+            throw new ApiError(
+                0,
+                offline ? t("api.offline") : t("api.unreachable"),
+            );
         });
 
         const nextCsrf = response.headers?.get(CSRF_HEADER_NAME);
@@ -133,16 +151,22 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
         }
 
         if (!response.ok) {
-            let message = t(FALLBACK_MESSAGES[response.status] ?? "api.errorUnexpected");
+            let message = t(
+                FALLBACK_MESSAGES[response.status] ?? "api.errorUnexpected",
+            );
             let fields: Record<string, string> = {};
             try {
                 const data = await response.json();
                 const translateServerText = await loadServerText();
-                if (typeof data?.message === "string") message = translateServerText(data.message);
+                if (typeof data?.message === "string")
+                    message = translateServerText(data.message);
                 if (data?.fields && typeof data.fields === "object") {
                     fields = {};
                     for (const [k, v] of Object.entries(data.fields)) {
-                        fields[k] = typeof v === "string" ? translateServerText(v) : String(v);
+                        fields[k] =
+                            typeof v === "string"
+                                ? translateServerText(v)
+                                : String(v);
                     }
                 }
             } catch {
@@ -161,7 +185,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
                 const oldestKey = etagCache.keys().next().value;
                 if (oldestKey !== undefined) etagCache.delete(oldestKey);
             }
-            etagCache.set(cacheKey, {etag, value: parsed});
+            etagCache.set(cacheKey, { etag, value: parsed });
         }
 
         return parsed;

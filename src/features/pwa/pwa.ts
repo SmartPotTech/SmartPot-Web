@@ -1,4 +1,4 @@
-import {createSignal, onCleanup} from "solid-js";
+import { createSignal, onCleanup } from "solid-js";
 
 interface InstallPromptEvent extends Event {
     prompt: () => Promise<void>;
@@ -28,7 +28,10 @@ export function registerServiceWorker() {
 }
 
 export function isStandalone(): boolean {
-    return window.matchMedia?.("(display-mode: standalone)").matches || "standalone" in navigator;
+    return (
+        window.matchMedia?.("(display-mode: standalone)").matches ||
+        "standalone" in navigator
+    );
 }
 
 export function isIos(): boolean {

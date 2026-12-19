@@ -1,27 +1,45 @@
-import {render, screen} from "@solidjs/testing-library";
+import { render, screen } from "@solidjs/testing-library";
 import userEvent from "@testing-library/user-event";
-import {beforeAll, beforeEach, describe, expect, it} from "vitest";
-import {PreferenceSelectors, ThemeToggle} from "../../components/ui/PreferenceControls";
-import {initTheme, resolvedTheme, setThemePreference, THEME_COLORS, THEME_STORAGE_KEY, themePreference} from "./index";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import {
+    PreferenceSelectors,
+    ThemeToggle,
+} from "../../components/ui/PreferenceControls";
+import {
+    initTheme,
+    resolvedTheme,
+    setThemePreference,
+    THEME_COLORS,
+    THEME_STORAGE_KEY,
+    themePreference,
+} from "./index";
 
 /** matchMedia controlable: jsdom no lo trae. */
 const media = {
     matches: false,
     listeners: new Set<(event: { matches: boolean }) => void>(),
-    addEventListener(_: string, listener: (event: { matches: boolean }) => void) {
+    addEventListener(
+        _: string,
+        listener: (event: { matches: boolean }) => void,
+    ) {
         this.listeners.add(listener);
     },
-    removeEventListener(_: string, listener: (event: { matches: boolean }) => void) {
+    removeEventListener(
+        _: string,
+        listener: (event: { matches: boolean }) => void,
+    ) {
         this.listeners.delete(listener);
     },
     setSystemDark(dark: boolean) {
         this.matches = dark;
-        this.listeners.forEach((listener) => listener({matches: dark}));
+        this.listeners.forEach((listener) => listener({ matches: dark }));
     },
 };
 
 const root = document.documentElement;
-const metaColor = () => document.head.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content;
+const metaColor = () =>
+    document.head.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+        ?.content;
 
 beforeAll(() => {
     window.matchMedia = (() => media) as unknown as typeof window.matchMedia;
@@ -46,7 +64,11 @@ describe("tema", () => {
         expect(root.classList.contains("dark")).toBe(true);
         expect(root.dataset.theme).toBe("dark");
         expect(metaColor()).toBe(THEME_COLORS.dark);
-        expect(document.head.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')?.content).toBe("dark");
+        expect(
+            document.head.querySelector<HTMLMetaElement>(
+                'meta[name="color-scheme"]',
+            )?.content,
+        ).toBe("dark");
         expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
 
         setThemePreference("light");
@@ -79,7 +101,12 @@ describe("tema", () => {
         expect(root.classList.contains("dark")).toBe(true);
 
         window.localStorage.setItem(THEME_STORAGE_KEY, "light");
-        window.dispatchEvent(new StorageEvent("storage", {key: THEME_STORAGE_KEY, newValue: "light"}));
+        window.dispatchEvent(
+            new StorageEvent("storage", {
+                key: THEME_STORAGE_KEY,
+                newValue: "light",
+            }),
+        );
         expect(themePreference()).toBe("light");
         expect(root.classList.contains("dark")).toBe(false);
     });
@@ -94,14 +121,18 @@ describe("tema", () => {
 describe("controles de tema", () => {
     it("el botón recorre claro → oscuro → automático con una etiqueta accesible", async () => {
         setThemePreference("light");
-        render(() => <ThemeToggle/>);
+        render(() => <ThemeToggle />);
         const button = () => screen.getByRole("button");
-        expect(button()).toHaveAccessibleName("Apariencia: Claro. Cambiar a Oscuro");
+        expect(button()).toHaveAccessibleName(
+            "Apariencia: Claro. Cambiar a Oscuro",
+        );
 
         await userEvent.click(button());
         expect(themePreference()).toBe("dark");
         expect(root.classList.contains("dark")).toBe(true);
-        expect(button()).toHaveAccessibleName("Apariencia: Oscuro. Cambiar a Automático del sistema");
+        expect(button()).toHaveAccessibleName(
+            "Apariencia: Oscuro. Cambiar a Automático del sistema",
+        );
 
         await userEvent.click(button());
         expect(themePreference()).toBe("system");
@@ -111,15 +142,20 @@ describe("controles de tema", () => {
     });
 
     it("el selector del perfil elige explícitamente la apariencia", async () => {
-        render(() => <PreferenceSelectors/>);
-        expect(screen.getByRole("radio", {name: "Automático del sistema"})).toHaveAttribute("aria-checked", "true");
+        render(() => <PreferenceSelectors />);
+        expect(
+            screen.getByRole("radio", { name: "Automático del sistema" }),
+        ).toHaveAttribute("aria-checked", "true");
 
-        await userEvent.click(screen.getByRole("radio", {name: "Oscuro"}));
-        expect(screen.getByRole("radio", {name: "Oscuro"})).toHaveAttribute("aria-checked", "true");
+        await userEvent.click(screen.getByRole("radio", { name: "Oscuro" }));
+        expect(screen.getByRole("radio", { name: "Oscuro" })).toHaveAttribute(
+            "aria-checked",
+            "true",
+        );
         expect(root.classList.contains("dark")).toBe(true);
         expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
 
-        await userEvent.click(screen.getByRole("radio", {name: "Claro"}));
+        await userEvent.click(screen.getByRole("radio", { name: "Claro" }));
         expect(root.classList.contains("dark")).toBe(false);
     });
 });

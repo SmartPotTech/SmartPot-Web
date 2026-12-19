@@ -1,9 +1,9 @@
-import {createEffect, createSignal, type JSX, onCleanup} from "solid-js";
-import {clearApiCache, configureApi} from "../../lib/api/client";
-import {authApi} from "../../lib/api/services";
-import type {TranslationKey} from "../../lib/i18n";
-import type {AuthResponse, User} from "../../lib/api/types";
-import {AuthContext, type AuthState} from "./AuthContext";
+import { createEffect, createSignal, type JSX, onCleanup } from "solid-js";
+import { clearApiCache, configureApi } from "../../lib/api/client";
+import { authApi } from "../../lib/api/services";
+import type { TranslationKey } from "../../lib/i18n";
+import type { AuthResponse, User } from "../../lib/api/types";
+import { AuthContext, type AuthState } from "./AuthContext";
 import {
     clearSession,
     currentCsrfToken,
@@ -24,14 +24,20 @@ configureApi({
     onUnauthorized: () => handleUnauthorized(),
 });
 
-type AuthBroadcast = { type: "signOut" } | { type: "signIn"; auth: AuthResponse } | { type: "userUpdated"; user: User };
+type AuthBroadcast =
+    | { type: "signOut" }
+    | { type: "signIn"; auth: AuthResponse }
+    | { type: "userUpdated"; user: User };
 
 export function AuthProvider(props: { children: JSX.Element }) {
     const initial = loadSession();
     const [session, setSession] = createSignal<Session | null>(initial);
     const [loading, setLoading] = createSignal(!initial && hasSessionCookie());
     const [notice, setNotice] = createSignal<TranslationKey | null>(null);
-    const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("smartpot.auth") : null;
+    const channel =
+        typeof BroadcastChannel !== "undefined"
+            ? new BroadcastChannel("smartpot.auth")
+            : null;
 
     const applySignOut = (reason?: TranslationKey, notifyServer = true) => {
         clearSession();
@@ -44,7 +50,8 @@ export function AuthProvider(props: { children: JSX.Element }) {
         }
     };
 
-    const broadcastSignOut = () => channel?.postMessage({type: "signOut"} satisfies AuthBroadcast);
+    const broadcastSignOut = () =>
+        channel?.postMessage({ type: "signOut" } satisfies AuthBroadcast);
 
     const signOut = (reason?: TranslationKey) => {
         applySignOut(reason, true);
@@ -76,7 +83,9 @@ export function AuthProvider(props: { children: JSX.Element }) {
                 setNotice(null);
             } else if (msg.type === "userUpdated") {
                 updateStoredUser(msg.user);
-                setSession((current) => (current ? {...current, user: msg.user} : current));
+                setSession((current) =>
+                    current ? { ...current, user: msg.user } : current,
+                );
             }
         };
         channel.addEventListener("message", onMessage);
@@ -87,7 +96,8 @@ export function AuthProvider(props: { children: JSX.Element }) {
     }
 
     if (!initial && hasSessionCookie()) {
-        void authApi.session()
+        void authApi
+            .session()
             .then((auth) => {
                 setSession(saveSession(auth));
             })
@@ -104,7 +114,10 @@ export function AuthProvider(props: { children: JSX.Element }) {
         const current = session();
         if (!current) return;
         const remaining = new Date(current.expiresAt).getTime() - Date.now();
-        const timer = setTimeout(() => signOut(EXPIRED), Math.max(0, Math.min(remaining, 2_000_000_000)));
+        const timer = setTimeout(
+            () => signOut(EXPIRED),
+            Math.max(0, Math.min(remaining, 2_000_000_000)),
+        );
         onCleanup(() => clearTimeout(timer));
     });
 
@@ -113,13 +126,16 @@ export function AuthProvider(props: { children: JSX.Element }) {
         setSession(saveSession(auth));
         setLoading(false);
         setNotice(null);
-        channel?.postMessage({type: "signIn", auth} satisfies AuthBroadcast);
+        channel?.postMessage({ type: "signIn", auth } satisfies AuthBroadcast);
     };
 
     const updateUser = (user: User) => {
         updateStoredUser(user);
-        setSession((current) => (current ? {...current, user} : current));
-        channel?.postMessage({type: "userUpdated", user} satisfies AuthBroadcast);
+        setSession((current) => (current ? { ...current, user } : current));
+        channel?.postMessage({
+            type: "userUpdated",
+            user,
+        } satisfies AuthBroadcast);
     };
 
     const value: AuthState = {
@@ -141,5 +157,9 @@ export function AuthProvider(props: { children: JSX.Element }) {
         clearNotice: () => setNotice(null),
     };
 
-    return <AuthContext.Provider value={value}>{props.children}</AuthContext.Provider>;
+    return (
+        <AuthContext.Provider value={value}>
+            {props.children}
+        </AuthContext.Provider>
+    );
 }

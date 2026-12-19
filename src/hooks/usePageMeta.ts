@@ -1,11 +1,13 @@
-import {useLocation} from "@solidjs/router";
-import {createEffect} from "solid-js";
-import {t} from "../lib/i18n";
+import { useLocation } from "@solidjs/router";
+import { createEffect } from "solid-js";
+import { t } from "../lib/i18n";
 
 const BASE_TITLE = "SmartPot";
 
 function setMeta(name: string, content: string) {
-    let element = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+    let element = document.head.querySelector<HTMLMetaElement>(
+        `meta[name="${name}"]`,
+    );
     if (!element) {
         element = document.createElement("meta");
         element.name = name;
@@ -15,7 +17,9 @@ function setMeta(name: string, content: string) {
 }
 
 function setCanonical(href: string) {
-    let element = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    let element = document.head.querySelector<HTMLLinkElement>(
+        'link[rel="canonical"]',
+    );
     if (!element) {
         element = document.createElement("link");
         element.rel = "canonical";
@@ -50,7 +54,11 @@ export function usePageMeta(
         index = false,
         description,
         canonical,
-    }: { index?: boolean; description?: string | (() => string); canonical?: string } = {},
+    }: {
+        index?: boolean;
+        description?: string | (() => string);
+        canonical?: string;
+    } = {},
 ) {
     const pathname = usePathname();
 
@@ -60,12 +68,20 @@ export function usePageMeta(
             ? `${resolved} · ${BASE_TITLE}`
             : `${BASE_TITLE} — ${t("meta.defaultTitle")}`;
         setMeta("robots", index ? "index, follow" : "noindex, nofollow");
-        if (description) setMeta("description", typeof description === "function" ? description() : description);
+        if (description)
+            setMeta(
+                "description",
+                typeof description === "function" ? description() : description,
+            );
 
         // Se lee dentro del efecto para que el canonical siga a la navegación SPA, no a la ruta con la que se montó.
         const path = pathname();
         const normalized = path !== "/" ? path.replace(/\/+$/, "") : "/";
-        const targetUrl = canonical ?? (normalized === "/" ? "https://smartpot.app/" : `https://smartpot.app${normalized}`);
+        const targetUrl =
+            canonical ??
+            (normalized === "/"
+                ? "https://smartpot.app/"
+                : `https://smartpot.app${normalized}`);
         setCanonical(targetUrl);
     });
 }

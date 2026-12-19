@@ -1,4 +1,4 @@
-import {t} from "../../lib/i18n";
+import { t } from "../../lib/i18n";
 
 /**
  * Primer elemento enfocable de cada diseño: lleva el foco al contenido. El router intercepta los enlaces en el
@@ -7,12 +7,16 @@ import {t} from "../../lib/i18n";
  */
 export function SkipLink() {
     return (
-        <a href="#main" class="skip-link" on:click={(event: MouseEvent) => {
-            const main = document.getElementById("main");
-            if (!main) return;
-            event.preventDefault();
-            main.focus();
-        }}>
+        <a
+            href="#main"
+            class="skip-link"
+            on:click={(event: MouseEvent) => {
+                const main = document.getElementById("main");
+                if (!main) return;
+                event.preventDefault();
+                main.focus();
+            }}
+        >
             {t("nav.skipToContent")}
         </a>
     );

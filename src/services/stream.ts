@@ -1,5 +1,5 @@
-import {API_URL} from "../config/env";
-import type {Reading} from "../lib/api/types";
+import { API_URL } from "../config/env";
+import type { Reading } from "../lib/api/types";
 
 export interface StreamSubscription {
     unsubscribe: () => void;
@@ -14,9 +14,12 @@ const MAX_RETRY_MS = 60_000;
  * reconecta solo con espera creciente. Si el navegador o un proxy no dejan pasar el flujo, la página sigue con su
  * consulta periódica (con ETag).
  */
-export function subscribeTelemetryStream(cropId: string, onReading: (reading: Reading) => void): StreamSubscription {
+export function subscribeTelemetryStream(
+    cropId: string,
+    onReading: (reading: Reading) => void,
+): StreamSubscription {
     if (typeof ReadableStream === "undefined" || typeof fetch !== "function") {
-        return {unsubscribe: () => undefined};
+        return { unsubscribe: () => undefined };
     }
     let controller: AbortController | null = null;
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -27,7 +30,10 @@ export function subscribeTelemetryStream(cropId: string, onReading: (reading: Re
     const schedule = () => {
         if (!active) return;
         // El primer reintento debe respetar los 5000 ms anunciados: failures ya se incrementó antes de programar.
-        const wait = Math.min(retryMs * 2 ** Math.min(Math.max(failures - 1, 0), 4), MAX_RETRY_MS);
+        const wait = Math.min(
+            retryMs * 2 ** Math.min(Math.max(failures - 1, 0), 4),
+            MAX_RETRY_MS,
+        );
         timer = setTimeout(() => void connect(), wait);
     };
 
@@ -39,10 +45,12 @@ export function subscribeTelemetryStream(cropId: string, onReading: (reading: Re
             if (line.startsWith(":")) continue;
             const colon = line.indexOf(":");
             const field = colon === -1 ? line : line.slice(0, colon);
-            const value = colon === -1 ? "" : line.slice(colon + 1).replace(/^ /, "");
+            const value =
+                colon === -1 ? "" : line.slice(colon + 1).replace(/^ /, "");
             if (field === "event") event = value;
             else if (field === "data") data.push(value);
-            else if (field === "retry" && /^\d+$/.test(value)) retryMs = Math.max(1_000, Number(value));
+            else if (field === "retry" && /^\d+$/.test(value))
+                retryMs = Math.max(1_000, Number(value));
         }
         if (event !== "reading" || data.length === 0) return;
         try {
@@ -55,16 +63,24 @@ export function subscribeTelemetryStream(cropId: string, onReading: (reading: Re
     async function connect() {
         controller = new AbortController();
         try {
-            const response = await fetch(`${API_URL}/api/v1/crops/${encodeURIComponent(cropId)}/stream`, {
-                headers: {Accept: "text/event-stream"},
-                credentials: "include",
-                signal: controller.signal,
-                cache: "no-store",
-            });
+            const response = await fetch(
+                `${API_URL}/api/v1/crops/${encodeURIComponent(cropId)}/stream`,
+                {
+                    headers: { Accept: "text/event-stream" },
+                    credentials: "include",
+                    signal: controller.signal,
+                    cache: "no-store",
+                },
+            );
             if (!response.ok || !response.body) {
                 failures += 1;
                 // Sin permiso no tiene sentido insistir.
-                if (response.status !== 401 && response.status !== 403 && response.status !== 404) schedule();
+                if (
+                    response.status !== 401 &&
+                    response.status !== 403 &&
+                    response.status !== 404
+                )
+                    schedule();
                 return;
             }
             failures = 0;
@@ -72,9 +88,11 @@ export function subscribeTelemetryStream(cropId: string, onReading: (reading: Re
             const decoder = new TextDecoder();
             let buffer = "";
             while (active) {
-                const {done, value} = await reader.read();
+                const { done, value } = await reader.read();
                 if (done) break;
-                buffer += decoder.decode(value, {stream: true}).replace(/\r\n/g, "\n");
+                buffer += decoder
+                    .decode(value, { stream: true })
+                    .replace(/\r\n/g, "\n");
                 let cut = buffer.indexOf("\n\n");
                 while (cut !== -1) {
                     handleBlock(buffer.slice(0, cut));

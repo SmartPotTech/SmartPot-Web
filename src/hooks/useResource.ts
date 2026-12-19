@@ -1,6 +1,12 @@
-import {createEffect, createMemo, createSignal, onCleanup, untrack} from "solid-js";
-import {ApiError} from "../lib/api/client";
-import {t} from "../lib/i18n";
+import {
+    createEffect,
+    createMemo,
+    createSignal,
+    onCleanup,
+    untrack,
+} from "solid-js";
+import { ApiError } from "../lib/api/client";
+import { t } from "../lib/i18n";
 
 export interface Resource<T> {
     readonly data: T | undefined;
@@ -31,9 +37,14 @@ export function useResource<T>(
     let generation = 0;
 
     const key = createMemo(() => {
-        const raw = typeof deps === "function"
-            ? deps()
-            : deps.map((item) => (typeof item === "function" ? (item as () => unknown)() : item));
+        const raw =
+            typeof deps === "function"
+                ? deps()
+                : deps.map((item) =>
+                      typeof item === "function"
+                          ? (item as () => unknown)()
+                          : item,
+                  );
         return JSON.stringify(raw);
     });
 
@@ -46,7 +57,11 @@ export function useResource<T>(
             setError(null);
         } catch (caught) {
             if (run !== generation) return;
-            setError(caught instanceof ApiError ? caught.message : t("api.errorUnexpected"));
+            setError(
+                caught instanceof ApiError
+                    ? caught.message
+                    : t("api.errorUnexpected"),
+            );
         } finally {
             if (run === generation) setLoadedKey(forKey);
         }
@@ -60,7 +75,8 @@ export function useResource<T>(
     // este mismo recurso o de otro declarado más abajo sin tocarlo antes de que exista.
     createEffect(() => {
         const currentKey = key();
-        const period = typeof intervalMs === "function" ? intervalMs() : intervalMs;
+        const period =
+            typeof intervalMs === "function" ? intervalMs() : intervalMs;
         if (!period) return;
         const refresh = () => {
             if (document.visibilityState === "visible") void load(currentKey);

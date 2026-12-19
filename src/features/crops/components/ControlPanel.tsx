@@ -1,17 +1,28 @@
-import {Bot, Plus, Trash2} from "lucide-solid";
-import {createSignal, For, onCleanup, onMount, Show} from "solid-js";
-import {Button} from "../../../components/ui/Button";
-import {SelectField} from "../../../components/ui/Field";
-import {Alert, Badge} from "../../../components/ui/Feedback";
-import {Switch} from "../../../components/ui/Switch";
-import {ApiError} from "../../../lib/api/client";
-import {actuatorApi, commandApi} from "../../../lib/api/services";
-import {ACTUATORS, COMMAND_STATUS} from "../../../lib/catalog";
-import {describeAction, formatDateTime, formatDuration, timeAgo} from "../../../lib/format";
-import type {Actuator, ActuatorType, Command, CommandAction, Crop} from "../../../lib/api/types";
-import {t} from "../../../lib/i18n";
-import {st} from "../../../lib/i18n/serverText";
-import {pendingCommands, runningActuators} from "../live";
+import { Bot, Plus, Trash2 } from "lucide-solid";
+import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { Button } from "../../../components/ui/Button";
+import { SelectField } from "../../../components/ui/Field";
+import { Alert, Badge } from "../../../components/ui/Feedback";
+import { Switch } from "../../../components/ui/Switch";
+import { ApiError } from "../../../lib/api/client";
+import { actuatorApi, commandApi } from "../../../lib/api/services";
+import { ACTUATORS, COMMAND_STATUS } from "../../../lib/catalog";
+import {
+    describeAction,
+    formatDateTime,
+    formatDuration,
+    timeAgo,
+} from "../../../lib/format";
+import type {
+    Actuator,
+    ActuatorType,
+    Command,
+    CommandAction,
+    Crop,
+} from "../../../lib/api/types";
+import { t } from "../../../lib/i18n";
+import { st } from "../../../lib/i18n/serverText";
+import { pendingCommands, runningActuators } from "../live";
 
 interface ControlPanelProps {
     crop: Crop;
@@ -29,11 +40,19 @@ export function ControlPanel(props: ControlPanelProps) {
     const [error, setError] = createSignal<string | null>(null);
     const [newType, setNewType] = createSignal<ActuatorType | "">("");
     // Órdenes enviadas desde aquí que aún no aparecen en la lista de comandos: el switch no vuelve atrás mientras tanto.
-    const [sending, setSending] = createSignal<Partial<Record<ActuatorType, { action: CommandAction; at: number }>>>({});
-    const [durations, setDurations] = createSignal<Partial<Record<ActuatorType, number>>>({});
+    const [sending, setSending] = createSignal<
+        Partial<Record<ActuatorType, { action: CommandAction; at: number }>>
+    >({});
+    const [durations, setDurations] = createSignal<
+        Partial<Record<ActuatorType, number>>
+    >({});
     const [now, setNow] = createSignal(Date.now());
-    const available = () => (Object.keys(ACTUATORS) as ActuatorType[]).filter((type) => !props.actuators.some((a) => a.type === type));
-    const running = () => runningActuators(props.actuators, props.commands, [], now());
+    const available = () =>
+        (Object.keys(ACTUATORS) as ActuatorType[]).filter(
+            (type) => !props.actuators.some((a) => a.type === type),
+        );
+    const running = () =>
+        runningActuators(props.actuators, props.commands, [], now());
     const pending = () => pendingCommands(props.commands);
     const online = () => props.crop.device.online;
 
@@ -50,8 +69,11 @@ export function ControlPanel(props: ControlPanelProps) {
     function sentFromHere(type: ActuatorType): CommandAction | undefined {
         const sent = sending()[type];
         if (!sent || now() - sent.at > 30_000) return undefined;
-        const arrived = props.commands.some((command) => command.actuatorType === type
-            && Date.parse(command.createdAt) >= sent.at - 5_000);
+        const arrived = props.commands.some(
+            (command) =>
+                command.actuatorType === type &&
+                Date.parse(command.createdAt) >= sent.at - 5_000,
+        );
         return arrived ? undefined : sent.action;
     }
 
@@ -62,7 +84,11 @@ export function ControlPanel(props: ControlPanelProps) {
             await task();
             props.onChanged();
         } catch (caught) {
-            setError(caught instanceof ApiError ? caught.message : t("control.actionFailed"));
+            setError(
+                caught instanceof ApiError
+                    ? caught.message
+                    : t("control.actionFailed"),
+            );
         } finally {
             setBusy(null);
         }
@@ -70,44 +96,90 @@ export function ControlPanel(props: ControlPanelProps) {
 
     async function toggle(actuator: Actuator, on: boolean) {
         const info = ACTUATORS[actuator.type];
-        const chosen = durations()[actuator.type] ?? info.defaultSeconds ?? UNLIMITED;
+        const chosen =
+            durations()[actuator.type] ?? info.defaultSeconds ?? UNLIMITED;
         const action: CommandAction = on ? "ACTIVATE" : "DEACTIVATE";
-        setSending((current) => ({...current, [actuator.type]: {action, at: Date.now()}}));
+        setSending((current) => ({
+            ...current,
+            [actuator.type]: { action, at: Date.now() },
+        }));
         setError(null);
         try {
-            await commandApi.send(props.crop.id, actuator.id, action, on && chosen !== UNLIMITED ? chosen : undefined);
+            await commandApi.send(
+                props.crop.id,
+                actuator.id,
+                action,
+                on && chosen !== UNLIMITED ? chosen : undefined,
+            );
             props.onChanged();
         } catch (caught) {
-            setSending((current) => ({...current, [actuator.type]: undefined}));
-            setError(caught instanceof ApiError ? caught.message : t("control.sendFailed"));
+            setSending((current) => ({
+                ...current,
+                [actuator.type]: undefined,
+            }));
+            setError(
+                caught instanceof ApiError
+                    ? caught.message
+                    : t("control.sendFailed"),
+            );
             props.onChanged();
         }
     }
 
-    function status(actuator: Actuator, on: boolean, waiting: CommandAction | undefined): string {
-        if (waiting) return waiting === "ACTIVATE" ? t("control.statusTurningOn") : t("control.statusTurningOff");
-        if (!on) return actuator.lastChangedAt ? t("control.statusOffAgo", {time: timeAgo(actuator.lastChangedAt)}) : t("control.statusOff");
+    function status(
+        actuator: Actuator,
+        on: boolean,
+        waiting: CommandAction | undefined,
+    ): string {
+        if (waiting)
+            return waiting === "ACTIVATE"
+                ? t("control.statusTurningOn")
+                : t("control.statusTurningOff");
+        if (!on)
+            return actuator.lastChangedAt
+                ? t("control.statusOffAgo", {
+                      time: timeAgo(actuator.lastChangedAt),
+                  })
+                : t("control.statusOff");
         if (actuator.active) return t("control.statusOnManual");
-        const until = actuator.runningUntil ? Date.parse(actuator.runningUntil) : null;
-        return until ? t("control.statusOnFor", {time: formatDuration(Math.max(1, Math.round((until - now()) / 1000)))}) : t("control.statusOn");
+        const until = actuator.runningUntil
+            ? Date.parse(actuator.runningUntil)
+            : null;
+        return until
+            ? t("control.statusOnFor", {
+                  time: formatDuration(
+                      Math.max(1, Math.round((until - now()) / 1000)),
+                  ),
+              })
+            : t("control.statusOn");
     }
 
     return (
         <div class="space-y-5">
             <section class="card flex items-start justify-between gap-4 p-5">
                 <div class="flex gap-3">
-                    <div
-                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-leaf-50 text-accent">
-                        <Bot size={20}/></div>
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-leaf-50 text-accent">
+                        <Bot size={20} />
+                    </div>
                     <div>
-                        <h3 class="font-semibold">{t("control.panelAutoTitle")}</h3>
+                        <h3 class="font-semibold">
+                            {t("control.panelAutoTitle")}
+                        </h3>
                         <p class="text-sm text-muted">
                             {t("control.panelAutoBody")}
                         </p>
                     </div>
                 </div>
-                <Switch label={t("control.panelAutoTitle")} checked={props.crop.automationEnabled} disabled={busy() === "automation"}
-                        onChange={(enabled) => void run("automation", () => props.onAutomation(enabled))}/>
+                <Switch
+                    label={t("control.panelAutoTitle")}
+                    checked={props.crop.automationEnabled}
+                    disabled={busy() === "automation"}
+                    onChange={(enabled) =>
+                        void run("automation", () =>
+                            props.onAutomation(enabled),
+                        )
+                    }
+                />
             </section>
 
             <Show when={error()}>
@@ -115,7 +187,12 @@ export function ControlPanel(props: ControlPanelProps) {
             </Show>
             <Show when={!online()}>
                 <Alert tone="warning" title={t("control.disconnected")}>
-                    {t("control.disconnectedBody", {who: props.crop.kind === "VIRTUAL" ? t("control.whoSimulation") : t("control.whoDevice")})}
+                    {t("control.disconnectedBody", {
+                        who:
+                            props.crop.kind === "VIRTUAL"
+                                ? t("control.whoSimulation")
+                                : t("control.whoDevice"),
+                    })}
                 </Alert>
             </Show>
 
@@ -126,44 +203,102 @@ export function ControlPanel(props: ControlPanelProps) {
                     <For each={props.actuators}>
                         {(actuator) => {
                             const info = ACTUATORS[actuator.type];
-                            const waiting = () => sentFromHere(actuator.type) ?? pending().get(actuator.type)?.action;
-                            const on = () => waiting() ? waiting() === "ACTIVATE" : running().has(actuator.type);
-                            const chosen = () => durations()[actuator.type] ?? info.defaultSeconds ?? UNLIMITED;
+                            const waiting = () =>
+                                sentFromHere(actuator.type) ??
+                                pending().get(actuator.type)?.action;
+                            const on = () =>
+                                waiting()
+                                    ? waiting() === "ACTIVATE"
+                                    : running().has(actuator.type);
+                            const chosen = () =>
+                                durations()[actuator.type] ??
+                                info.defaultSeconds ??
+                                UNLIMITED;
                             return (
-                                <li class="flex flex-wrap items-center justify-between gap-3 py-3"
-                                    data-actuator-row={actuator.type}>
+                                <li
+                                    class="flex flex-wrap items-center justify-between gap-3 py-3"
+                                    data-actuator-row={actuator.type}
+                                >
                                     <div class="min-w-0">
                                         <p class="font-medium">{info.label}</p>
-                                        <p class={`text-xs ${waiting() ? "text-link" : on() ? "text-accent" : "text-muted"}`}>
+                                        <p
+                                            class={`text-xs ${waiting() ? "text-link" : on() ? "text-accent" : "text-muted"}`}
+                                        >
                                             {status(actuator, on(), waiting())}
                                         </p>
                                     </div>
                                     <div class="flex items-center gap-3">
                                         <Show when={!on() && !waiting()}>
-                                            <select value={chosen()} aria-label={t("control.durationOf", {name: info.label})}
-                                                    disabled={!online()}
-                                                    onChange={(event) => setDurations((current) => ({
+                                            <select
+                                                value={chosen()}
+                                                aria-label={t(
+                                                    "control.durationOf",
+                                                    { name: info.label },
+                                                )}
+                                                disabled={!online()}
+                                                onChange={(event) =>
+                                                    setDurations((current) => ({
                                                         ...current,
-                                                        [actuator.type]: Number(event.currentTarget.value),
-                                                    }))}
-                                                    class="h-9 rounded-lg border border-line bg-card px-2 text-sm disabled:opacity-50">
+                                                        [actuator.type]: Number(
+                                                            event.currentTarget
+                                                                .value,
+                                                        ),
+                                                    }))
+                                                }
+                                                class="h-9 rounded-lg border border-line bg-card px-2 text-sm disabled:opacity-50"
+                                            >
                                                 <For each={info.durations}>
                                                     {(seconds) => (
-                                                        <option value={seconds}>{formatDuration(seconds)}</option>
+                                                        <option value={seconds}>
+                                                            {formatDuration(
+                                                                seconds,
+                                                            )}
+                                                        </option>
                                                     )}
                                                 </For>
                                                 <Show when={info.unlimited}>
-                                                    <option value={UNLIMITED}>{t("control.unlimited")}</option>
+                                                    <option value={UNLIMITED}>
+                                                        {t("control.unlimited")}
+                                                    </option>
                                                 </Show>
                                             </select>
                                         </Show>
-                                        <Switch checked={on()} label={info.label} disabled={!online() || Boolean(waiting())}
-                                                onChange={(next) => void toggle(actuator, next)}/>
-                                        <Button size="sm" variant="ghost" aria-label={t("control.removeActuator", {name: info.label})}
-                                                disabled={on() || Boolean(waiting())}
-                                                loading={busy() === `${actuator.id}-remove`}
-                                                onClick={() => void run(`${actuator.id}-remove`, () => actuatorApi.remove(props.crop.id, actuator.id))}>
-                                            <Trash2 size={14}/>
+                                        <Switch
+                                            checked={on()}
+                                            label={info.label}
+                                            disabled={
+                                                !online() || Boolean(waiting())
+                                            }
+                                            onChange={(next) =>
+                                                void toggle(actuator, next)
+                                            }
+                                        />
+                                        <Button
+                                            size="sm"
+                                            variant="ghost"
+                                            aria-label={t(
+                                                "control.removeActuator",
+                                                { name: info.label },
+                                            )}
+                                            disabled={
+                                                on() || Boolean(waiting())
+                                            }
+                                            loading={
+                                                busy() ===
+                                                `${actuator.id}-remove`
+                                            }
+                                            onClick={() =>
+                                                void run(
+                                                    `${actuator.id}-remove`,
+                                                    () =>
+                                                        actuatorApi.remove(
+                                                            props.crop.id,
+                                                            actuator.id,
+                                                        ),
+                                                )
+                                            }
+                                        >
+                                            <Trash2 size={14} />
                                         </Button>
                                     </div>
                                 </li>
@@ -171,28 +306,49 @@ export function ControlPanel(props: ControlPanelProps) {
                         }}
                     </For>
                     <Show when={props.actuators.length === 0}>
-                        <p class="py-3 text-sm text-muted">{t("control.noActuators")}</p>
+                        <p class="py-3 text-sm text-muted">
+                            {t("control.noActuators")}
+                        </p>
                     </Show>
                 </ul>
                 <Show when={available().length > 0}>
                     <div class="mt-3 flex flex-wrap items-end gap-2 border-t border-line pt-4">
-                        <SelectField label={t("control.addActuator")} class="min-w-56 flex-1" value={newType()}
-                                     onChange={(event) => setNewType(event.currentTarget.value as ActuatorType)}>
+                        <SelectField
+                            label={t("control.addActuator")}
+                            class="min-w-56 flex-1"
+                            value={newType()}
+                            onChange={(event) =>
+                                setNewType(
+                                    event.currentTarget.value as ActuatorType,
+                                )
+                            }
+                        >
                             <option value="">{t("control.chooseType")}</option>
                             <For each={available()}>
-                                {(type) => <option value={type}>{ACTUATORS[type].label}</option>}
+                                {(type) => (
+                                    <option value={type}>
+                                        {ACTUATORS[type].label}
+                                    </option>
+                                )}
                             </For>
                         </SelectField>
-                        <Button icon={<Plus size={16}/>} disabled={!newType()} loading={busy() === "add"}
-                                onClick={() => {
-                                    const type = newType();
-                                    if (type) {
-                                        void run("add", async () => {
-                                            await actuatorApi.add(props.crop.id, type);
-                                            setNewType("");
-                                        });
-                                    }
-                                }}>
+                        <Button
+                            icon={<Plus size={16} />}
+                            disabled={!newType()}
+                            loading={busy() === "add"}
+                            onClick={() => {
+                                const type = newType();
+                                if (type) {
+                                    void run("add", async () => {
+                                        await actuatorApi.add(
+                                            props.crop.id,
+                                            type,
+                                        );
+                                        setNewType("");
+                                    });
+                                }
+                            }}
+                        >
                             {t("control.add")}
                         </Button>
                     </div>
@@ -207,15 +363,27 @@ export function ControlPanel(props: ControlPanelProps) {
                             <li class="flex flex-wrap items-center justify-between gap-2 py-2.5">
                                 <div>
                                     <p class="font-medium">
-                                        {describeAction(command.actuatorType, command.action, command.durationSeconds)}
+                                        {describeAction(
+                                            command.actuatorType,
+                                            command.action,
+                                            command.durationSeconds,
+                                        )}
                                     </p>
                                     <p class="text-xs text-muted">
-                                        {command.source === "AGENT" ? t("control.sourceAgent") : t("control.sourceYou")} · {formatDateTime(command.createdAt)}
-                                        {command.message ? ` · ${st(command.message)}` : ""}
+                                        {command.source === "AGENT"
+                                            ? t("control.sourceAgent")
+                                            : t("control.sourceYou")}{" "}
+                                        · {formatDateTime(command.createdAt)}
+                                        {command.message
+                                            ? ` · ${st(command.message)}`
+                                            : ""}
                                     </p>
                                 </div>
                                 <Badge
-                                    tone={COMMAND_STATUS[command.status].tone}>{COMMAND_STATUS[command.status].label}</Badge>
+                                    tone={COMMAND_STATUS[command.status].tone}
+                                >
+                                    {COMMAND_STATUS[command.status].label}
+                                </Badge>
                             </li>
                         )}
                     </For>

@@ -1,4 +1,4 @@
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 import {
     SPECIES,
     SPECIES_DESCRIPTIONS,
@@ -9,7 +9,14 @@ import {
 describe("agronomic profiles synchronization (ARQ-07, AGRO-12)", () => {
     // Verifica que existan exactamente las 6 especies agronómicas del Stack B
     it("defines exactly the 6 canonical hydroponic species", () => {
-        expect(SPECIES).toEqual(["LETTUCE", "TOMATO", "STRAWBERRY", "BASIL", "SPINACH", "PEPPER"]);
+        expect(SPECIES).toEqual([
+            "LETTUCE",
+            "TOMATO",
+            "STRAWBERRY",
+            "BASIL",
+            "SPINACH",
+            "PEPPER",
+        ]);
         expect(Object.keys(SPECIES_RANGES)).toHaveLength(6);
         expect(Object.keys(SPECIES_DESCRIPTIONS)).toHaveLength(6);
         expect(Object.keys(SPECIES_NAMES)).toHaveLength(6);
