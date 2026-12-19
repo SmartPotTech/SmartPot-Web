@@ -1,48 +1,61 @@
 <!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8"/>
-    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-    <title>SmartPot — Monitoreo inteligente de cultivos hidropónicos</title>
-    <meta content="SmartPot lee los sensores de tu cultivo hidropónico, te explica qué necesita cada planta y puede actuar por ti. Gratis y de código abierto."
-          name="description"/>
-    <meta content="hidroponía, cultivos hidropónicos, huerto inteligente, IoT, ESP32, MQTT, sensores de pH, TDS, inteligencia artificial, agricultura urbana, Wokwi"
-          name="keywords"/>
-    <meta content="index, follow" name="robots"/>
-    <meta content="SmartPot Tech" name="author"/>
-    <meta content="#0B3D2B" name="theme-color"/>
-    <meta content="light dark" name="color-scheme"/>
-    <link href="https://smartpot.app/" rel="canonical"/>
-    <link href="https://smartpot.app/" hreflang="es" rel="alternate"/>
-    <link href="https://smartpot.app/" hreflang="x-default" rel="alternate"/>
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+            name="viewport" />
+        <title>SmartPot — Monitoreo inteligente de cultivos hidropónicos</title>
+        <meta
+            content="SmartPot lee los sensores de tu cultivo hidropónico, te explica qué necesita cada planta y puede actuar por ti. Gratis y de código abierto."
+            name="description" />
+        <meta
+            content="hidroponía, cultivos hidropónicos, huerto inteligente, IoT, ESP32, MQTT, sensores de pH, TDS, inteligencia artificial, agricultura urbana, Wokwi"
+            name="keywords" />
+        <meta content="index, follow" name="robots" />
+        <meta content="SmartPot Tech" name="author" />
+        <meta content="#0B3D2B" name="theme-color" />
+        <meta content="light dark" name="color-scheme" />
+        <link href="https://smartpot.app/" rel="canonical" />
+        <link href="https://smartpot.app/" hreflang="es" rel="alternate" />
+        <link href="https://smartpot.app/" hreflang="x-default"
+            rel="alternate" />
 
-    <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
-    <link href="/icons/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
-    <link href="/icons/apple-touch-icon.png" rel="apple-touch-icon"/>
-    <link href="/manifest.webmanifest" rel="manifest"/>
-    <meta content="yes" name="apple-mobile-web-app-capable"/>
-    <meta content="SmartPot" name="apple-mobile-web-app-title"/>
-    <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
-    <meta content="yes" name="mobile-web-app-capable"/>
+        <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        <link href="/icons/favicon-32.png" rel="icon" sizes="32x32"
+            type="image/png" />
+        <link href="/icons/apple-touch-icon.png" rel="apple-touch-icon" />
+        <link href="/manifest.webmanifest" rel="manifest" />
+        <meta content="yes" name="apple-mobile-web-app-capable" />
+        <meta content="SmartPot" name="apple-mobile-web-app-title" />
+        <meta content="black-translucent"
+            name="apple-mobile-web-app-status-bar-style" />
+        <meta content="yes" name="mobile-web-app-capable" />
 
-    <meta content="website" property="og:type"/>
-    <meta content="SmartPot" property="og:site_name"/>
-    <meta content="es_CO" property="og:locale"/>
-    <meta content="https://smartpot.app/" property="og:url"/>
-    <meta content="SmartPot — Monitoreo de cultivos hidropónicos" property="og:title"/>
-    <meta content="SmartPot lee los sensores de tu cultivo hidropónico, te explica qué necesita cada planta y puede actuar por ti. Gratis y de código abierto."
-          property="og:description"/>
-    <meta content="https://smartpot.app/og-image.png" property="og:image"/>
-    <meta content="1200" property="og:image:width"/>
-    <meta content="630" property="og:image:height"/>
-    <meta content="SmartPot: cultivos hidropónicos inteligentes" property="og:image:alt"/>
-    <meta content="summary_large_image" name="twitter:card"/>
-    <meta content="SmartPot — Monitoreo de cultivos hidropónicos" name="twitter:title"/>
-    <meta content="SmartPot lee los sensores de tu cultivo hidropónico, te explica qué necesita cada planta y puede actuar por ti. Gratis y de código abierto."
-          name="twitter:description"/>
-    <meta content="https://smartpot.app/og-image.png" name="twitter:image"/>
+        <meta content="website" property="og:type" />
+        <meta content="SmartPot" property="og:site_name" />
+        <meta content="es_CO" property="og:locale" />
+        <meta content="https://smartpot.app/" property="og:url" />
+        <meta content="SmartPot — Monitoreo de cultivos hidropónicos"
+            property="og:title" />
+        <meta
+            content="SmartPot lee los sensores de tu cultivo hidropónico, te explica qué necesita cada planta y puede actuar por ti. Gratis y de código abierto."
+            property="og:description" />
+        <meta content="https://smartpot.app/og-image.png" property="og:image" />
+        <meta content="1200" property="og:image:width" />
+        <meta content="630" property="og:image:height" />
+        <meta content="SmartPot: cultivos hidropónicos inteligentes"
+            property="og:image:alt" />
+        <meta content="summary_large_image" name="twitter:card" />
+        <meta content="SmartPot — Monitoreo de cultivos hidropónicos"
+            name="twitter:title" />
+        <meta
+            content="SmartPot lee los sensores de tu cultivo hidropónico, te explica qué necesita cada planta y puede actuar por ti. Gratis y de código abierto."
+            name="twitter:description" />
+        <meta content="https://smartpot.app/og-image.png"
+            name="twitter:image" />
 
-    <script type="application/ld+json">
+        <script type="application/ld+json">
         {
             "@context": "https://schema.org",
             "@graph": [
@@ -149,196 +162,305 @@
                 }
             ]
         }
-    </script>
-    <!-- Tema, idioma y contenido para rastreadores antes del primer pintado. Va en línea para no bloquear con otra
-         petición; la CSP lo permite por su hash (nginx/security-headers.inc.template, verificado en seo.test.tsx). -->
-    <script>(function(){var d=document.documentElement;try{var s=localStorage.getItem("smartpot_theme"),k=s==="dark"||(s!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);d.classList.toggle("dark",k);d.setAttribute("data-theme",k?"dark":"light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",k?"#0A0E0C":"#0B3D2B");var c=document.querySelector('meta[name="color-scheme"]');if(c)c.setAttribute("content",k?"dark":"light");if(localStorage.getItem("smartpot_locale")==="en")d.lang="en"}catch(e){}var p=location.pathname;if(p!=="/")d.setAttribute("data-prerender",p==="/app"||p.indexOf("/app/")===0?"app":"off")})()</script>
-    <style>
-        body{margin:0;background:#F7FAF8}
-        :root.dark body{background:#0A0E0C}
-        [data-prerender] .prerender,.prerender-app{display:none}
-        [data-prerender="app"] .prerender-app{display:block}
-    </style>
-    <!-- Diferido: no bloquea el pintado y, como los módulos, se ejecuta en orden de documento. Va en el <head> porque
-         Vite inserta allí el módulo principal, después de esta línea. -->
-    <script defer src="/config.js"></script>
-</head>
-<body>
-<div id="root">
-    <!-- Copia estática de la barra y del hero de la landing, con las mismas clases que LandingPage y PublicLayout: la
-         leen los rastreadores y es el primer pintado (LCP) mientras baja el JavaScript, que la reemplaza al montar.
-         En otras rutas el script del <head> la oculta. -->
-    <div class="prerender flex min-h-dvh flex-col">
-        <header class="sticky top-0 z-30 bg-leaf-950 text-white">
-            <nav aria-label="Principal" class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 md:px-6">
-                <a aria-label="SmartPot, inicio" href="/"><span class="inline-flex items-center gap-2.5"><svg width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0B3D2B"/><path d="M332 112a78 78 0 0 1 68 68" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round"/><path d="M332 70a120 120 0 0 1 110 110" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round" opacity=".55"/><path d="M256 322V214" fill="none" stroke="#00B074" stroke-width="20" stroke-linecap="round"/><path d="M254 254c-10-58-56-92-120-86 4 62 48 98 120 86z" fill="#00B074"/><path d="M258 224c10-64 60-100 128-94-6 68-54 104-128 94z" fill="#7FDBB0"/><path d="M150 324h212l-26 124a26 26 0 0 1-25 21H201a26 26 0 0 1-25-21z" fill="#D9734E"/><rect x="132" y="300" width="248" height="44" rx="16" fill="#B85A38"/></svg><span translate="no" class="font-display text-xl font-bold tracking-tight text-white">Smart<span class="text-leaf-500">Pot</span></span></span></a>
-                <div class="flex min-w-0 items-center gap-0 text-sm font-semibold sm:gap-1">
-                    <a class="rounded-xl px-2 py-2 text-white max-[380px]:hidden sm:px-3" href="/login">Ingresar</a>
-                    <a class="rounded-xl bg-white px-3 py-2 text-leaf-950 sm:px-4" href="/register">Crear cuenta</a>
-                </div>
-            </nav>
-        </header>
-        <main class="flex-1">
-            <section class="relative bg-leaf-950 text-white">
-                <div aria-hidden="true" class="absolute inset-y-0 right-0 hidden w-1/2 bg-leaf-900 md:block"></div>
-                <div class="relative mx-auto grid max-w-6xl md:grid-cols-2">
-                <div class="flex flex-col justify-end px-4 pt-14 pb-12 md:min-h-[min(46rem,calc(100dvh-4rem))] md:px-6 md:pr-10 md:pb-16">
-                    <h1 class="max-w-[18ch] text-4xl leading-[1.05] font-bold md:text-5xl">Monitoreo de cultivos hidropónicos</h1>
-                    <p class="mt-6 max-w-[44ch] text-lg text-leaf-100">SmartPot lee los sensores de tu cultivo, te dice qué necesita cada planta y por qué, y puede actuar por ti.</p>
-                    <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                        <a class="inline-flex h-12 items-center gap-2 rounded-xl bg-leaf-500 px-6 font-semibold text-leaf-950" href="/register">Crear cuenta gratis</a>
-                        <a class="inline-flex h-12 items-center gap-2 rounded-xl border border-leaf-700 bg-leaf-900/60 px-5 font-semibold text-white" href="#demo">Probar el asistente interactivo</a>
-                    </div>
-                    <p class="mt-4 text-sm text-leaf-100/90">Sin hardware: empieza con un cultivo virtual que SmartPot simula.</p>
-                    <noscript><p class="mt-4 text-sm">Activa JavaScript para usar la aplicación.</p></noscript>
-                </div>
-                </div>
-            </section>
-            <section class="mx-auto max-w-6xl px-4 py-12 md:px-6">
-                <h2 class="text-2xl font-bold text-ink">Especies hidropónicas y perfiles agronómicos / Supported Hydroponic Species</h2>
-                <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    <article class="rounded-xl border border-line bg-card p-4">
-                        <h3 class="font-semibold text-ink">Lechuga / Lettuce (LETTUCE)</h3>
-                        <p class="mt-1 text-sm text-muted">Cool-weather leafy green; bolts under excessive heat and light.</p>
-                        <ul class="mt-3 space-y-1 text-xs text-muted">
-                            <li><strong>Temperatura:</strong> 15–22 °C</li>
-                            <li><strong>Humedad:</strong> 50–70 %</li>
-                            <li><strong>Luminosidad:</strong> 300–1400 lx</li>
-                            <li><strong>pH:</strong> 5.5–6.5</li>
-                            <li><strong>TDS:</strong> 560–840 ppm</li>
-                            <li><strong>Humedad sustrato:</strong> 60–80 %</li>
-                        </ul>
-                    </article>
-                    <article class="rounded-xl border border-line bg-card p-4">
-                        <h3 class="font-semibold text-ink">Tomate / Tomato (TOMATO)</h3>
-                        <p class="mt-1 text-sm text-muted">Fruit crop demanding in light, warmth, and nutrients during flowering.</p>
-                        <ul class="mt-3 space-y-1 text-xs text-muted">
-                            <li><strong>Temperatura:</strong> 20–28 °C</li>
-                            <li><strong>Humedad:</strong> 60–80 %</li>
-                            <li><strong>Luminosidad:</strong> 600–1800 lx</li>
-                            <li><strong>pH:</strong> 5.5–6.5</li>
-                            <li><strong>TDS:</strong> 1400–2800 ppm</li>
-                            <li><strong>Humedad sustrato:</strong> 55–75 %</li>
-                        </ul>
-                    </article>
-                    <article class="rounded-xl border border-line bg-card p-4">
-                        <h3 class="font-semibold text-ink">Fresa / Strawberry (STRAWBERRY)</h3>
-                        <p class="mt-1 text-sm text-muted">Sensitive to excess salts and high humidity, which promotes fungal growth.</p>
-                        <ul class="mt-3 space-y-1 text-xs text-muted">
-                            <li><strong>Temperatura:</strong> 18–26 °C</li>
-                            <li><strong>Humedad:</strong> 60–75 %</li>
-                            <li><strong>Luminosidad:</strong> 500–1600 lx</li>
-                            <li><strong>pH:</strong> 5.5–6.2</li>
-                            <li><strong>TDS:</strong> 700–980 ppm</li>
-                            <li><strong>Humedad sustrato:</strong> 60–80 %</li>
-                        </ul>
-                    </article>
-                    <article class="rounded-xl border border-line bg-card p-4">
-                        <h3 class="font-semibold text-ink">Albahaca / Basil (BASIL)</h3>
-                        <p class="mt-1 text-sm text-muted">Warm-weather aromatic herb; tolerates dry environments.</p>
-                        <ul class="mt-3 space-y-1 text-xs text-muted">
-                            <li><strong>Temperatura:</strong> 20–30 °C</li>
-                            <li><strong>Humedad:</strong> 40–60 %</li>
-                            <li><strong>Luminosidad:</strong> 500–1600 lx</li>
-                            <li><strong>pH:</strong> 5.5–6.5</li>
-                            <li><strong>TDS:</strong> 700–1120 ppm</li>
-                            <li><strong>Humedad sustrato:</strong> 50–70 %</li>
-                        </ul>
-                    </article>
-                    <article class="rounded-xl border border-line bg-card p-4">
-                        <h3 class="font-semibold text-ink">Espinaca / Spinach (SPINACH)</h3>
-                        <p class="mt-1 text-sm text-muted">Cool-weather leafy green with high nitrogen demand.</p>
-                        <ul class="mt-3 space-y-1 text-xs text-muted">
-                            <li><strong>Temperatura:</strong> 15–24 °C</li>
-                            <li><strong>Humedad:</strong> 50–70 %</li>
-                            <li><strong>Luminosidad:</strong> 300–1400 lx</li>
-                            <li><strong>pH:</strong> 6.0–7.0</li>
-                            <li><strong>TDS:</strong> 1260–1610 ppm</li>
-                            <li><strong>Humedad sustrato:</strong> 60–80 %</li>
-                        </ul>
-                    </article>
-                    <article class="rounded-xl border border-line bg-card p-4">
-                        <h3 class="font-semibold text-ink">Pimiento / Bell Pepper (PEPPER)</h3>
-                        <p class="mt-1 text-sm text-muted">Warm-weather fruit crop; requires intense light and stable pH.</p>
-                        <ul class="mt-3 space-y-1 text-xs text-muted">
-                            <li><strong>Temperatura:</strong> 21–29 °C</li>
-                            <li><strong>Humedad:</strong> 50–70 %</li>
-                            <li><strong>Luminosidad:</strong> 600–1800 lx</li>
-                            <li><strong>pH:</strong> 5.8–6.5</li>
-                            <li><strong>TDS:</strong> 1400–2100 ppm</li>
-                            <li><strong>Humedad sustrato:</strong> 55–75 %</li>
-                        </ul>
-                    </article>
-                </div>
-            </section>
-            <section class="mx-auto max-w-6xl px-4 py-8 md:px-6">
-                <h2 class="text-2xl font-bold text-ink">Motor de 21 reglas agronómicas y automatización / Agronomic Rules Engine</h2>
-                <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm text-muted">
-                    <div class="rounded-lg border border-line bg-card p-3">
-                        <p class="font-semibold text-ink">Control Climático y Térmico</p>
-                        <p class="mt-1">Ventilación automática por exceso térmico, apagado en frío, alerta por riesgo de helada y cálculo continuo de VPD (déficit de presión de vapor).</p>
-                    </div>
-                    <div class="rounded-lg border border-line bg-card p-3">
-                        <p class="font-semibold text-ink">Nutrición y pH Inteligente</p>
-                        <p class="mt-1">Detección de bloqueo de absorción radicular por pH anómalo, dosificación pH Down calibrada, reposición de solución de sales (TDS/EC) y advertencia de toxicidad por sales.</p>
-                    </div>
-                    <div class="rounded-lg border border-line bg-card p-3">
-                        <p class="font-semibold text-ink">Fotoperiodo y Radiación</p>
-                        <p class="mt-1">Activación de luz UV suplementaria ante deficiencia lumínica, protección contra fotoinhibición por estrés lumínico y cálculo acumulado de radiación PAR/DLI.</p>
-                    </div>
-                    <div class="rounded-lg border border-line bg-card p-3">
-                        <p class="font-semibold text-ink">Riego y Oxigenación</p>
-                        <p class="mt-1">Ciclos automáticos de bomba sumergible, prevención de asfixia radicular por anegamiento y alerta predictiva de agotamiento de reserva hídrica.</p>
-                    </div>
-                    <div class="rounded-lg border border-line bg-card p-3">
-                        <p class="font-semibold text-ink">Inferencia Edge y Servidor No Bloqueante</p>
-                        <p class="mt-1">Ejecución distribuida en Tokio threadpool (spawn_blocking) en Rust AI, semáforos de evaluación concurrente en Go API y fallback determinista sin red.</p>
-                    </div>
-                    <div class="rounded-lg border border-line bg-card p-3">
-                        <p class="font-semibold text-ink">Seguridad y Ecosistema Abierto</p>
-                        <p class="mt-1">Cifrado mTLS en EMQX (hasta 2000 conexiones), RBAC por tenant, integración bilingüe de Model Context Protocol (MCP) y digest multicanal de avisos.</p>
-                    </div>
-                </div>
-            </section>
-            <section class="mx-auto max-w-6xl px-4 py-8 md:px-6">
-                <h2 class="text-2xl font-bold text-ink">Preguntas Frecuentes / Frequently Asked Questions (FAQ)</h2>
-                <dl class="mt-4 space-y-4 text-sm leading-relaxed text-muted">
-                    <div>
-                        <dt class="font-semibold text-ink">¿Necesito comprar sensores o placas para probar SmartPot? / Do I need hardware to try SmartPot?</dt>
-                        <dd class="mt-1">No. Puedes crear hasta 3 cultivos virtuales en la nube sin ningún dispositivo físico. El simulador reproduce las dinámicas biológicas de las 6 especies soportadas.</dd>
-                    </div>
-                    <div>
-                        <dt class="font-semibold text-ink">¿Qué protocolos y hardware soporta? / What protocols and hardware are supported?</dt>
-                        <dd class="mt-1">ESP32 con firmware en Rust (Embassy) o MicroPython comunicándose por MQTT con TLS 1.3 sobre el broker EMQX, además de soporte para servidores MCP.</dd>
-                    </div>
-                    <div>
-                        <dt class="font-semibold text-ink">¿Cómo actúa la inteligencia artificial? / How does the AI act?</dt>
-                        <dd class="mt-1">Combina un motor determinista de 21 reglas agronómicas con modelos de machine learning entrenados para proyectar tendencias y sugerir correcciones explicables antes de que la planta sufra estrés.</dd>
-                    </div>
-                </dl>
-            </section>
-        </main>
-    </div>
-    <!-- Esqueleto del cromo de la app para las rutas /app: el logotipo pinta de inmediato mientras bajan el JS y la
-         sesión; no muestra datos. -->
-    <div aria-hidden="true" class="prerender-app min-h-dvh md:grid md:grid-cols-[16rem_1fr]">
-        <div class="sticky top-0 hidden h-dvh bg-leaf-900 px-4 py-5 md:block dark:bg-[#0a0e0c]">
-            <span class="inline-flex items-center gap-2.5 px-1"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0B3D2B"/><path d="M332 112a78 78 0 0 1 68 68" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round"/><path d="M332 70a120 120 0 0 1 110 110" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round" opacity=".55"/><path d="M256 322V214" fill="none" stroke="#00B074" stroke-width="20" stroke-linecap="round"/><path d="M254 254c-10-58-56-92-120-86 4 62 48 98 120 86z" fill="#00B074"/><path d="M258 224c10-64 60-100 128-94-6 68-54 104-128 94z" fill="#7FDBB0"/><path d="M150 324h212l-26 124a26 26 0 0 1-25 21H201a26 26 0 0 1-25-21z" fill="#D9734E"/><rect x="132" y="300" width="248" height="44" rx="16" fill="#B85A38"/></svg><span class="font-display text-xl font-bold tracking-tight text-white">Smart<span class="text-leaf-500">Pot</span></span></span>
-        </div>
-        <div class="flex min-h-dvh min-w-0 flex-col bg-page">
-            <div class="flex h-14 items-center bg-leaf-900 px-4 md:hidden dark:bg-[#0a0e0c]">
-                <span class="inline-flex items-center gap-2.5"><svg width="28" height="28" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0B3D2B"/><path d="M332 112a78 78 0 0 1 68 68" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round"/><path d="M332 70a120 120 0 0 1 110 110" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round" opacity=".55"/><path d="M256 322V214" fill="none" stroke="#00B074" stroke-width="20" stroke-linecap="round"/><path d="M254 254c-10-58-56-92-120-86 4 62 48 98 120 86z" fill="#00B074"/><path d="M258 224c10-64 60-100 128-94-6 68-54 104-128 94z" fill="#7FDBB0"/><path d="M150 324h212l-26 124a26 26 0 0 1-25 21H201a26 26 0 0 1-25-21z" fill="#D9734E"/><rect x="132" y="300" width="248" height="44" rx="16" fill="#B85A38"/></svg><span class="font-display text-xl font-bold tracking-tight text-white">Smart<span class="text-leaf-500">Pot</span></span></span>
+        </script>
+        <!-- Tema, idioma y contenido para rastreadores antes del primer pintado. Va en línea para no bloquear con otra
+             petición; la CSP lo permite por su hash (nginx/security-headers.inc.template, verificado en seo.test.tsx). -->
+        <script>
+        (function () {
+            var d = document.documentElement;
+            try {
+                var s = localStorage.getItem("smartpot_theme"),
+                    k = s === "dark" ||
+                        (s !== "light" &&
+                            matchMedia("(prefers-color-scheme: dark)").matches);
+                d.classList.toggle("dark", k);
+                d.setAttribute("data-theme", k ? "dark" : "light");
+                var m = document.querySelector('meta[name="theme-color"]');
+                if (m) m.setAttribute("content", k ? "#0A0E0C" : "#0B3D2B");
+                var c = document.querySelector('meta[name="color-scheme"]');
+                if (c) c.setAttribute("content", k ? "dark" : "light");
+                if (localStorage.getItem("smartpot_locale") === "en") d.lang = "en";
+            } catch (e) {}
+            var p = location.pathname;
+            if (p !== "/") {
+                d.setAttribute(
+                    "data-prerender",
+                    p === "/app" || p.indexOf("/app/") === 0 ? "app" : "off",
+                );
+            }
+        })();
+        </script>
+        <style>
+        body {
+            margin: 0;
+            background: #F7FAF8;
+        }
+        :root.dark body {
+            background: #0A0E0C;
+        }
+        [data-prerender] .prerender,
+        .prerender-app {
+            display: none;
+        }
+        [data-prerender="app"] .prerender-app {
+            display: block;
+        }
+        </style>
+        <!-- Diferido: no bloquea el pintado y, como los módulos, se ejecuta en orden de documento. Va en el <head> porque
+             Vite inserta allí el módulo principal, después de esta línea. -->
+        <script defer src="/config.js"></script>
+    </head>
+    <body>
+        <div id="root">
+            <!-- Copia estática de la barra y del hero de la landing, con las mismas clases que LandingPage y PublicLayout: la
+                 leen los rastreadores y es el primer pintado (LCP) mientras baja el JavaScript, que la reemplaza al montar.
+                 En otras rutas el script del <head> la oculta. -->
+            <div class="prerender flex min-h-dvh flex-col">
+                <header class="sticky top-0 z-30 bg-leaf-950 text-white">
+                    <nav aria-label="Principal"
+                        class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 md:px-6">
+                        <a aria-label="SmartPot, inicio"
+                            href="/"><span class="inline-flex items-center gap-2.5"><svg width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0B3D2B"/><path d="M332 112a78 78 0 0 1 68 68" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round"/><path d="M332 70a120 120 0 0 1 110 110" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round" opacity=".55"/><path d="M256 322V214" fill="none" stroke="#00B074" stroke-width="20" stroke-linecap="round"/><path d="M254 254c-10-58-56-92-120-86 4 62 48 98 120 86z" fill="#00B074"/><path d="M258 224c10-64 60-100 128-94-6 68-54 104-128 94z" fill="#7FDBB0"/><path d="M150 324h212l-26 124a26 26 0 0 1-25 21H201a26 26 0 0 1-25-21z" fill="#D9734E"/><rect x="132" y="300" width="248" height="44" rx="16" fill="#B85A38"/></svg><span translate="no" class="font-display text-xl font-bold tracking-tight text-white">Smart<span class="text-leaf-500">Pot</span></span></span></a>
+                        <div
+                            class="flex min-w-0 items-center gap-0 text-sm font-semibold sm:gap-1">
+                            <a
+                                class="rounded-xl px-2 py-2 text-white max-[380px]:hidden sm:px-3"
+                                href="/login">Ingresar</a>
+                            <a
+                                class="rounded-xl bg-white px-3 py-2 text-leaf-950 sm:px-4"
+                                href="/register">Crear cuenta</a>
+                        </div>
+                    </nav>
+                </header>
+                <main class="flex-1">
+                    <section class="relative bg-leaf-950 text-white">
+                        <div aria-hidden="true"
+                            class="absolute inset-y-0 right-0 hidden w-1/2 bg-leaf-900 md:block"></div>
+                        <div
+                            class="relative mx-auto grid max-w-6xl md:grid-cols-2">
+                            <div
+                                class="flex flex-col justify-end px-4 pt-14 pb-12 md:min-h-[min(46rem,calc(100dvh-4rem))] md:px-6 md:pr-10 md:pb-16">
+                                <h1
+                                    class="max-w-[18ch] text-4xl leading-[1.05] font-bold md:text-5xl">Monitoreo de cultivos hidropónicos</h1>
+                                <p
+                                    class="mt-6 max-w-[44ch] text-lg text-leaf-100">SmartPot lee los sensores de tu cultivo, te dice qué necesita cada planta y por qué, y puede actuar por ti.</p>
+                                <div
+                                    class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+                                    <a
+                                        class="inline-flex h-12 items-center gap-2 rounded-xl bg-leaf-500 px-6 font-semibold text-leaf-950"
+                                        href="/register">Crear cuenta gratis</a>
+                                    <a
+                                        class="inline-flex h-12 items-center gap-2 rounded-xl border border-leaf-700 bg-leaf-900/60 px-5 font-semibold text-white"
+                                        href="#demo">Probar el asistente interactivo</a>
+                                </div>
+                                <p
+                                    class="mt-4 text-sm text-leaf-100/90">Sin hardware: empieza con un cultivo virtual que SmartPot simula.</p>
+                                <noscript><p class="mt-4 text-sm">Activa JavaScript para usar la aplicación.</p></noscript>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="mx-auto max-w-6xl px-4 py-12 md:px-6">
+                        <h2
+                            class="text-2xl font-bold text-ink">Especies hidropónicas y perfiles agronómicos / Supported Hydroponic Species</h2>
+                        <div
+                            class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                            <article
+                                class="rounded-xl border border-line bg-card p-4">
+                                <h3
+                                    class="font-semibold text-ink">Lechuga / Lettuce (LETTUCE)</h3>
+                                <p
+                                    class="mt-1 text-sm text-muted">Cool-weather leafy green; bolts under excessive heat and light.</p>
+                                <ul class="mt-3 space-y-1 text-xs text-muted">
+                                    <li><strong>Temperatura:</strong> 15–22 °C</li>
+                                    <li><strong>Humedad:</strong> 50–70 %</li>
+                                    <li><strong>Luminosidad:</strong> 300–1400 lx</li>
+                                    <li><strong>pH:</strong> 5.5–6.5</li>
+                                    <li><strong>TDS:</strong> 560–840 ppm</li>
+                                    <li><strong>Humedad sustrato:</strong> 60–80 %</li>
+                                </ul>
+                            </article>
+                            <article
+                                class="rounded-xl border border-line bg-card p-4">
+                                <h3
+                                    class="font-semibold text-ink">Tomate / Tomato (TOMATO)</h3>
+                                <p
+                                    class="mt-1 text-sm text-muted">Fruit crop demanding in light, warmth, and nutrients during flowering.</p>
+                                <ul class="mt-3 space-y-1 text-xs text-muted">
+                                    <li><strong>Temperatura:</strong> 20–28 °C</li>
+                                    <li><strong>Humedad:</strong> 60–80 %</li>
+                                    <li><strong>Luminosidad:</strong> 600–1800 lx</li>
+                                    <li><strong>pH:</strong> 5.5–6.5</li>
+                                    <li><strong>TDS:</strong> 1400–2800 ppm</li>
+                                    <li><strong>Humedad sustrato:</strong> 55–75 %</li>
+                                </ul>
+                            </article>
+                            <article
+                                class="rounded-xl border border-line bg-card p-4">
+                                <h3
+                                    class="font-semibold text-ink">Fresa / Strawberry (STRAWBERRY)</h3>
+                                <p
+                                    class="mt-1 text-sm text-muted">Sensitive to excess salts and high humidity, which promotes fungal growth.</p>
+                                <ul class="mt-3 space-y-1 text-xs text-muted">
+                                    <li><strong>Temperatura:</strong> 18–26 °C</li>
+                                    <li><strong>Humedad:</strong> 60–75 %</li>
+                                    <li><strong>Luminosidad:</strong> 500–1600 lx</li>
+                                    <li><strong>pH:</strong> 5.5–6.2</li>
+                                    <li><strong>TDS:</strong> 700–980 ppm</li>
+                                    <li><strong>Humedad sustrato:</strong> 60–80 %</li>
+                                </ul>
+                            </article>
+                            <article
+                                class="rounded-xl border border-line bg-card p-4">
+                                <h3
+                                    class="font-semibold text-ink">Albahaca / Basil (BASIL)</h3>
+                                <p
+                                    class="mt-1 text-sm text-muted">Warm-weather aromatic herb; tolerates dry environments.</p>
+                                <ul class="mt-3 space-y-1 text-xs text-muted">
+                                    <li><strong>Temperatura:</strong> 20–30 °C</li>
+                                    <li><strong>Humedad:</strong> 40–60 %</li>
+                                    <li><strong>Luminosidad:</strong> 500–1600 lx</li>
+                                    <li><strong>pH:</strong> 5.5–6.5</li>
+                                    <li><strong>TDS:</strong> 700–1120 ppm</li>
+                                    <li><strong>Humedad sustrato:</strong> 50–70 %</li>
+                                </ul>
+                            </article>
+                            <article
+                                class="rounded-xl border border-line bg-card p-4">
+                                <h3
+                                    class="font-semibold text-ink">Espinaca / Spinach (SPINACH)</h3>
+                                <p
+                                    class="mt-1 text-sm text-muted">Cool-weather leafy green with high nitrogen demand.</p>
+                                <ul class="mt-3 space-y-1 text-xs text-muted">
+                                    <li><strong>Temperatura:</strong> 15–24 °C</li>
+                                    <li><strong>Humedad:</strong> 50–70 %</li>
+                                    <li><strong>Luminosidad:</strong> 300–1400 lx</li>
+                                    <li><strong>pH:</strong> 6.0–7.0</li>
+                                    <li><strong>TDS:</strong> 1260–1610 ppm</li>
+                                    <li><strong>Humedad sustrato:</strong> 60–80 %</li>
+                                </ul>
+                            </article>
+                            <article
+                                class="rounded-xl border border-line bg-card p-4">
+                                <h3
+                                    class="font-semibold text-ink">Pimiento / Bell Pepper (PEPPER)</h3>
+                                <p
+                                    class="mt-1 text-sm text-muted">Warm-weather fruit crop; requires intense light and stable pH.</p>
+                                <ul class="mt-3 space-y-1 text-xs text-muted">
+                                    <li><strong>Temperatura:</strong> 21–29 °C</li>
+                                    <li><strong>Humedad:</strong> 50–70 %</li>
+                                    <li><strong>Luminosidad:</strong> 600–1800 lx</li>
+                                    <li><strong>pH:</strong> 5.8–6.5</li>
+                                    <li><strong>TDS:</strong> 1400–2100 ppm</li>
+                                    <li><strong>Humedad sustrato:</strong> 55–75 %</li>
+                                </ul>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="mx-auto max-w-6xl px-4 py-8 md:px-6">
+                        <h2
+                            class="text-2xl font-bold text-ink">Motor de 21 reglas agronómicas y automatización / Agronomic Rules Engine</h2>
+                        <div
+                            class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm text-muted">
+                            <div
+                                class="rounded-lg border border-line bg-card p-3">
+                                <p
+                                    class="font-semibold text-ink">Control Climático y Térmico</p>
+                                <p
+                                    class="mt-1">Ventilación automática por exceso térmico, apagado en frío, alerta por riesgo de helada y cálculo continuo de VPD (déficit de presión de vapor).</p>
+                            </div>
+                            <div
+                                class="rounded-lg border border-line bg-card p-3">
+                                <p
+                                    class="font-semibold text-ink">Nutrición y pH Inteligente</p>
+                                <p
+                                    class="mt-1">Detección de bloqueo de absorción radicular por pH anómalo, dosificación pH Down calibrada, reposición de solución de sales (TDS/EC) y advertencia de toxicidad por sales.</p>
+                            </div>
+                            <div
+                                class="rounded-lg border border-line bg-card p-3">
+                                <p
+                                    class="font-semibold text-ink">Fotoperiodo y Radiación</p>
+                                <p
+                                    class="mt-1">Activación de luz UV suplementaria ante deficiencia lumínica, protección contra fotoinhibición por estrés lumínico y cálculo acumulado de radiación PAR/DLI.</p>
+                            </div>
+                            <div
+                                class="rounded-lg border border-line bg-card p-3">
+                                <p
+                                    class="font-semibold text-ink">Riego y Oxigenación</p>
+                                <p
+                                    class="mt-1">Ciclos automáticos de bomba sumergible, prevención de asfixia radicular por anegamiento y alerta predictiva de agotamiento de reserva hídrica.</p>
+                            </div>
+                            <div
+                                class="rounded-lg border border-line bg-card p-3">
+                                <p
+                                    class="font-semibold text-ink">Inferencia Edge y Servidor No Bloqueante</p>
+                                <p
+                                    class="mt-1">Ejecución distribuida en Tokio threadpool (spawn_blocking) en Rust AI, semáforos de evaluación concurrente en Go API y fallback determinista sin red.</p>
+                            </div>
+                            <div
+                                class="rounded-lg border border-line bg-card p-3">
+                                <p
+                                    class="font-semibold text-ink">Seguridad y Ecosistema Abierto</p>
+                                <p
+                                    class="mt-1">Cifrado mTLS en EMQX (hasta 2000 conexiones), RBAC por tenant, integración bilingüe de Model Context Protocol (MCP) y digest multicanal de avisos.</p>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="mx-auto max-w-6xl px-4 py-8 md:px-6">
+                        <h2
+                            class="text-2xl font-bold text-ink">Preguntas Frecuentes / Frequently Asked Questions (FAQ)</h2>
+                        <dl
+                            class="mt-4 space-y-4 text-sm leading-relaxed text-muted">
+                            <div>
+                                <dt
+                                    class="font-semibold text-ink">¿Necesito comprar sensores o placas para probar SmartPot? / Do I need hardware to try SmartPot?</dt>
+                                <dd
+                                    class="mt-1">No. Puedes crear hasta 3 cultivos virtuales en la nube sin ningún dispositivo físico. El simulador reproduce las dinámicas biológicas de las 6 especies soportadas.</dd>
+                            </div>
+                            <div>
+                                <dt
+                                    class="font-semibold text-ink">¿Qué protocolos y hardware soporta? / What protocols and hardware are supported?</dt>
+                                <dd
+                                    class="mt-1">ESP32 con firmware en Rust (Embassy) o MicroPython comunicándose por MQTT con TLS 1.3 sobre el broker EMQX, además de soporte para servidores MCP.</dd>
+                            </div>
+                            <div>
+                                <dt
+                                    class="font-semibold text-ink">¿Cómo actúa la inteligencia artificial? / How does the AI act?</dt>
+                                <dd
+                                    class="mt-1">Combina un motor determinista de 21 reglas agronómicas con modelos de machine learning entrenados para proyectar tendencias y sugerir correcciones explicables antes de que la planta sufra estrés.</dd>
+                            </div>
+                        </dl>
+                    </section>
+                </main>
             </div>
-            <div class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">
-                <div class="h-52 rounded-[var(--radius-card)] bg-leaf-900"></div>
-                <div class="mt-6 grid gap-6 lg:grid-cols-[2fr_3fr]">
-                    <div class="h-72 rounded-[var(--radius-card)] bg-card"></div>
-                    <div class="h-72 rounded-[var(--radius-card)] bg-card max-lg:hidden"></div>
+            <!-- Esqueleto del cromo de la app para las rutas /app: el logotipo pinta de inmediato mientras bajan el JS y la
+                 sesión; no muestra datos. -->
+            <div aria-hidden="true"
+                class="prerender-app min-h-dvh md:grid md:grid-cols-[16rem_1fr]">
+                <div
+                    class="sticky top-0 hidden h-dvh bg-leaf-900 px-4 py-5 md:block dark:bg-[#0a0e0c]">
+                    <span
+                        class="inline-flex items-center gap-2.5 px-1"><svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0B3D2B"/><path d="M332 112a78 78 0 0 1 68 68" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round"/><path d="M332 70a120 120 0 0 1 110 110" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round" opacity=".55"/><path d="M256 322V214" fill="none" stroke="#00B074" stroke-width="20" stroke-linecap="round"/><path d="M254 254c-10-58-56-92-120-86 4 62 48 98 120 86z" fill="#00B074"/><path d="M258 224c10-64 60-100 128-94-6 68-54 104-128 94z" fill="#7FDBB0"/><path d="M150 324h212l-26 124a26 26 0 0 1-25 21H201a26 26 0 0 1-25-21z" fill="#D9734E"/><rect x="132" y="300" width="248" height="44" rx="16" fill="#B85A38"/></svg><span class="font-display text-xl font-bold tracking-tight text-white">Smart<span class="text-leaf-500">Pot</span></span></span>
+                </div>
+                <div class="flex min-h-dvh min-w-0 flex-col bg-page">
+                    <div
+                        class="flex h-14 items-center bg-leaf-900 px-4 md:hidden dark:bg-[#0a0e0c]">
+                        <span
+                            class="inline-flex items-center gap-2.5"><svg width="28" height="28" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0B3D2B"/><path d="M332 112a78 78 0 0 1 68 68" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round"/><path d="M332 70a120 120 0 0 1 110 110" fill="none" stroke="#2D9CDB" stroke-width="20" stroke-linecap="round" opacity=".55"/><path d="M256 322V214" fill="none" stroke="#00B074" stroke-width="20" stroke-linecap="round"/><path d="M254 254c-10-58-56-92-120-86 4 62 48 98 120 86z" fill="#00B074"/><path d="M258 224c10-64 60-100 128-94-6 68-54 104-128 94z" fill="#7FDBB0"/><path d="M150 324h212l-26 124a26 26 0 0 1-25 21H201a26 26 0 0 1-25-21z" fill="#D9734E"/><rect x="132" y="300" width="248" height="44" rx="16" fill="#B85A38"/></svg><span class="font-display text-xl font-bold tracking-tight text-white">Smart<span class="text-leaf-500">Pot</span></span></span>
+                    </div>
+                    <div
+                        class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">
+                        <div
+                            class="h-52 rounded-[var(--radius-card)] bg-leaf-900"></div>
+                        <div class="mt-6 grid gap-6 lg:grid-cols-[2fr_3fr]">
+                            <div
+                                class="h-72 rounded-[var(--radius-card)] bg-card"></div>
+                            <div
+                                class="h-72 rounded-[var(--radius-card)] bg-card max-lg:hidden"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
-<script src="/src/main.tsx" type="module"></script>
-</body>
+        <script src="/src/main.tsx" type="module"></script>
+    </body>
 </html>
