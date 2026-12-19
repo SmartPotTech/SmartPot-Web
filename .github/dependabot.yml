@@ -8,14 +8,19 @@ updates:
       prefix: "deps"
     ignore:
       - dependency-name: "@types/node"
-        versions: [ ">= 25" ]
+        versions: [">= 25"]
     groups:
       solid:
-        patterns: [ "solid-js", "@solidjs/*", "vite-plugin-solid" ]
+        patterns: ["solid-js", "@solidjs/*", "vite-plugin-solid"]
       lint:
-        patterns: [ "eslint", "@eslint/*", "typescript-eslint", "eslint-plugin-*" ]
+        patterns: [
+          "eslint",
+          "@eslint/*",
+          "typescript-eslint",
+          "eslint-plugin-*",
+        ]
       test:
-        patterns: [ "vitest", "@testing-library/*", "jsdom" ]
+        patterns: ["vitest", "@testing-library/*", "jsdom"]
 
   - package-ecosystem: "docker"
     directory: "/"
@@ -25,7 +30,7 @@ updates:
       prefix: "deps"
     ignore:
       - dependency-name: "node"
-        versions: [ ">= 25" ]
+        versions: [">= 25"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
