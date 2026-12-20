@@ -27,7 +27,7 @@ LABEL org.opencontainers.image.title="SmartPot Web Solid" \
       org.opencontainers.image.licenses="MIT"
 
 ENV API_URL=http://localhost:8091 \
-    NGINX_ENVSUBST_FILTER="^(API_ORIGIN|CSP_UPGRADE)$"
+    NGINX_ENVSUBST_FILTER="^(API_ORIGIN|CSP_UPGRADE|MEDIA_SRC)$"
 
 USER root
 COPY --from=brotli /tmp/nginx-1.31.7/objs/ngx_http_brotli_static_module.so /usr/lib/nginx/modules/ngx_http_brotli_static_module.so

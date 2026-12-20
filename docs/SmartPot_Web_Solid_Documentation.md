@@ -219,6 +219,7 @@ flowchart TB
 | `VITE_API_URL` | `.env` in development | Target API URL for `bun run dev`                                                                    |
 | `API_URL`      | Container runtime     | Injected at startup into `/config.js` and the Nginx CSP header so a single image runs in any env    |
 | `MCP_URL`      | Container runtime     | Optional public URL of `SmartPot-MCP` shown when generating MCP client snippets in Profile          |
+| `MEDIA_URL`    | Container runtime     | Optional public URL of the hardware media (`/hardware`); its origin is added to the CSP when set   |
 
 ## 7. Testing
 

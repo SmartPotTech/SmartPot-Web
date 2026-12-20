@@ -161,6 +161,19 @@ describe("SEO y PWA", () => {
         );
     });
 
+    it("el origen de los medios de hardware entra en la CSP y en /config.js solo si hay MEDIA_URL", () => {
+        const csp = read("nginx/security-headers.inc.template");
+        expect(csp).toContain("img-src 'self' data: blob:${MEDIA_SRC};");
+        expect(csp).toContain("media-src 'self'${MEDIA_SRC};");
+        expect(csp).toContain("connect-src 'self' ${API_ORIGIN}${MEDIA_SRC};");
+        expect(read("Dockerfile")).toContain(
+            'NGINX_ENVSUBST_FILTER="^(API_ORIGIN|CSP_UPGRADE|MEDIA_SRC)$"',
+        );
+        const script = read("nginx/15-smartpot-config.envsh");
+        expect(script).toContain("export MEDIA_SRC");
+        expect(script).toContain('mediaUrl: "%s"');
+    });
+
     it("robots bloquea la app privada y publica el sitemap", () => {
         const robots = read("public/robots.txt");
         expect(robots).toContain("Disallow: /app");

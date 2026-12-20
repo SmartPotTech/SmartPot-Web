@@ -1,6 +1,6 @@
 #!/bin/sh
 # El entrypoint de nginx lo carga con «source» antes de procesar las plantillas:
-# exporta API_ORIGIN y CSP_UPGRADE para la CSP y escribe /config.js.
+# exporta API_ORIGIN, CSP_UPGRADE y MEDIA_SRC para la CSP y escribe /config.js.
 
 API_URL="${API_URL:-http://localhost:8091}"
 case "$API_URL" in
@@ -27,6 +27,21 @@ case "$MCP_URL" in
 esac
 MCP_URL="${MCP_URL%/}"
 
+# Medios de hardware (opcional): sin MEDIA_URL la página /hardware solo avisa que no están publicados.
+# Con ella, su origen entra en la CSP para imágenes, videos y fetch (MEDIA_SRC lleva el espacio inicial).
+MEDIA_URL="${MEDIA_URL:-}"
+case "$MEDIA_URL" in
+  ""|http://*|https://*) ;;
+  *) echo "MEDIA_URL debe empezar por http:// o https://"; exit 1 ;;
+esac
+MEDIA_URL="${MEDIA_URL%/}"
+if [ -n "$MEDIA_URL" ]; then
+  MEDIA_SRC=" $(printf '%s' "$MEDIA_URL" | sed -E 's#^(https?://[^/]+).*#\1#')"
+else
+  MEDIA_SRC=""
+fi
+export MEDIA_SRC
+
 mkdir -p /tmp/smartpot
-printf 'window.SMARTPOT_CONFIG = { apiUrl: "%s", mcpUrl: "%s" };\n' "$API_URL" "$MCP_URL" > /tmp/smartpot/config.js
+printf 'window.SMARTPOT_CONFIG = { apiUrl: "%s", mcpUrl: "%s", mediaUrl: "%s" };\n' "$API_URL" "$MCP_URL" "$MEDIA_URL" > /tmp/smartpot/config.js
 echo "SmartPot Web usará la API en $API_URL"
