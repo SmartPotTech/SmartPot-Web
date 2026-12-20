@@ -57,46 +57,46 @@ export function routeHtml(
             () => `<title>${escapeAttribute(title)}</title>`,
         )
         .replace(
-            /<meta content="[^"]*"\s*name="description"\/>/,
+            /<meta\s+content="[^"]*"\s+name="description"\s*\/>/,
             () => `<meta content="${description}" name="description"/>`,
         )
         .replace(
-            /<meta content="[^"]*" name="robots"\/>/,
+            /<meta\s+content="[^"]*"\s+name="robots"\s*\/>/,
             () =>
                 `<meta content="${route.index ? "index, follow" : "noindex, follow"}" name="robots"/>`,
         )
         .replace(
-            /<link href="[^"]*" rel="canonical"\/>/,
+            /<link\s+href="[^"]*"\s+rel="canonical"\s*\/>/,
             () => `<link href="${url}" rel="canonical"/>`,
         )
         .replace(
-            /<link href="[^"]*" hreflang="es" rel="alternate"\/>/,
+            /<link\s+href="[^"]*"\s+hreflang="es"\s+rel="alternate"\s*\/>/,
             () => `<link href="${url}" hreflang="es" rel="alternate"/>`,
         )
         .replace(
-            /<link href="[^"]*" hreflang="x-default" rel="alternate"\/>/,
+            /<link\s+href="[^"]*"\s+hreflang="x-default"\s+rel="alternate"\s*\/>/,
             () => `<link href="${url}" hreflang="x-default" rel="alternate"/>`,
         )
         .replace(
-            /<meta content="[^"]*" property="og:url"\/>/,
+            /<meta\s+content="[^"]*"\s+property="og:url"\s*\/>/,
             () => `<meta content="${url}" property="og:url"/>`,
         )
         .replace(
-            /<meta content="[^"]*" property="og:title"\/>/,
+            /<meta\s+content="[^"]*"\s+property="og:title"\s*\/>/,
             () =>
                 `<meta content="${escapeAttribute(title)}" property="og:title"/>`,
         )
         .replace(
-            /<meta content="[^"]*" name="twitter:title"\/>/,
+            /<meta\s+content="[^"]*"\s+name="twitter:title"\s*\/>/,
             () =>
                 `<meta content="${escapeAttribute(title)}" name="twitter:title"/>`,
         )
         .replace(
-            /<meta content="[^"]*"\s*property="og:description"\/>/,
+            /<meta\s+content="[^"]*"\s+property="og:description"\s*\/>/,
             () => `<meta content="${description}" property="og:description"/>`,
         )
         .replace(
-            /<meta content="[^"]*"\s*name="twitter:description"\/>/,
+            /<meta\s+content="[^"]*"\s+name="twitter:description"\s*\/>/,
             () => `<meta content="${description}" name="twitter:description"/>`,
         )
         .replace(

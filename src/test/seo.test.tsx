@@ -105,12 +105,15 @@ describe("SEO y PWA", () => {
     });
 
     it("las rutas /app pintan el esqueleto del cromo y no la copia de la landing", () => {
-        const style = page.querySelector("head > style")?.textContent ?? "";
+        // Se compara sin espacios ni el último «;» de cada regla: el formateador de HTML puede partirlas en líneas.
+        const style = (page.querySelector("head > style")?.textContent ?? "")
+            .replace(/\s+/g, "")
+            .replace(/;}/g, "}");
         expect(style).toContain(
-            "[data-prerender] .prerender,.prerender-app{display:none}",
+            "[data-prerender].prerender,.prerender-app{display:none}",
         );
         expect(style).toContain(
-            '[data-prerender="app"] .prerender-app{display:block}',
+            '[data-prerender="app"].prerender-app{display:block}',
         );
         const skeleton = page.querySelector("#root > .prerender-app");
         expect(skeleton?.getAttribute("aria-hidden")).toBe("true");
@@ -118,7 +121,7 @@ describe("SEO y PWA", () => {
         expect(skeleton?.textContent?.replace(/\s+/g, "")).toBe(
             "SmartPotSmartPot",
         );
-        expect(read("index.html")).toContain(
+        expect(read("index.html").replace(/\s+/g, "")).toContain(
             'p==="/app"||p.indexOf("/app/")===0?"app":"off"',
         );
     });
