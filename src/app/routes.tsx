@@ -51,6 +51,9 @@ export const ForgotPasswordPage = lazy(() =>
         default: m.ForgotPasswordPage,
     })),
 );
+export const HardwarePage = lazy(
+    () => import("../features/hardware/HardwarePage"),
+);
 export const ResetPasswordPage = lazy(() =>
     import("../features/auth/PasswordRecoveryPages").then((m) => ({
         default: m.ResetPasswordPage,
@@ -74,6 +77,7 @@ const PRELOADS: [RegExp, Preloadable[]][] = [
     [/^\/register\/?$/, [RegisterPage]],
     [/^\/forgot-password\/?$/, [ForgotPasswordPage]],
     [/^\/reset-password\/?$/, [ResetPasswordPage]],
+    [/^\/hardware\/?$/, [HardwarePage]],
 ];
 
 /**

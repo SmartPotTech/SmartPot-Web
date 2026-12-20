@@ -10,6 +10,7 @@ import {
     CropDetailRoute,
     CropsPage,
     ForgotPasswordPage,
+    HardwarePage,
     LearningPage,
     LoginPage,
     NotificationsPage,
@@ -54,6 +55,7 @@ export function AppRouter() {
                 />
                 <Route path="/forgot-password" component={ForgotPasswordPage} />
                 <Route path="/reset-password" component={ResetPasswordPage} />
+                <Route path="/hardware" component={HardwarePage} />
                 <Route path="*" component={NotFoundPage} />
             </Route>
         </Router>

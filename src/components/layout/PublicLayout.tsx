@@ -1,5 +1,6 @@
 import { A, useLocation } from "@solidjs/router";
 import { createSignal, type JSX, Show, Suspense } from "solid-js";
+import { MEDIA_URL } from "../../config/env";
 import { useAuth } from "../../features/auth/AuthContext";
 import { t } from "../../lib/i18n";
 import { Logo } from "../brand/Logo";
@@ -11,6 +12,10 @@ const SECTIONS = [
     { href: "/#como-funciona", label: "public.howItWorks" },
     { href: "/#especies", label: "public.species" },
     { href: "/#preguntas", label: "public.faq" },
+    // La página de hardware solo se enlaza cuando sus medios están publicados (MEDIA_URL).
+    ...(MEDIA_URL
+        ? [{ href: "/hardware", label: "public.hardware" as const }]
+        : []),
 ] as const;
 
 export function PublicLayout(props: { children?: JSX.Element }) {
@@ -19,7 +24,8 @@ export function PublicLayout(props: { children?: JSX.Element }) {
     const [showLegal, setShowLegal] = createSignal(false);
     // En la landing la barra toma el verde profundo del hero para que la primera pantalla sea un solo campo de color;
     // en el ingreso y el registro va sobre la superficie clara. Nunca vidrio esmerilado.
-    const dark = () => location.pathname === "/";
+    const dark = () =>
+        location.pathname === "/" || location.pathname === "/hardware";
 
     return (
         <div class="flex min-h-dvh flex-col">
@@ -106,6 +112,15 @@ export function PublicLayout(props: { children?: JSX.Element }) {
                         >
                             {t("legal.openModal")}
                         </button>
+                        {/* En móvil la barra oculta las secciones: el pie es el camino a la página de hardware. */}
+                        <Show when={MEDIA_URL}>
+                            <A
+                                href="/hardware"
+                                class="inline-block py-1 font-medium hover:text-accent-strong"
+                            >
+                                {t("public.hardware")}
+                            </A>
+                        </Show>
                         <A
                             href="/login"
                             class="inline-block py-1 font-medium hover:text-accent-strong"

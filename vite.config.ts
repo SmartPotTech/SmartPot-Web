@@ -39,6 +39,13 @@ export const STATIC_ROUTES: {
         description: es["auth.reset.description"],
         index: false,
     },
+    // Sin indexar hasta que los medios de hardware estén publicados (MEDIA_URL); sin ellos la página solo lo avisa.
+    {
+        path: "hardware",
+        title: es["hardware.metaTitle"],
+        description: es["hardware.description"],
+        index: false,
+    },
 ];
 
 const escapeAttribute = (value: string) =>
