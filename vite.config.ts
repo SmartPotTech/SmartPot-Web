@@ -1,3 +1,5 @@
+import { createReadStream, existsSync, statSync } from "node:fs";
+import { delimiter, extname, resolve, sep } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import type { Plugin } from "vite";
 import solidPlugin from "vite-plugin-solid";
@@ -126,6 +128,84 @@ function staticRoutes(): Plugin {
     };
 }
 
+const MEDIA_TYPES: Record<string, string> = {
+    ".json": "application/json",
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".png": "image/png",
+    ".mp4": "video/mp4",
+    ".pdf": "application/pdf",
+};
+
+/**
+ * Solo en desarrollo: sirve en /media una copia local de `.github/docs/hardware` (SMARTPOT_MEDIA_DIR) con peticiones
+ * por rangos, para que los videos se puedan adelantar. Admite varias carpetas separadas como en PATH: gana la primera
+ * que tenga el archivo, así una carpeta de pruebas puede tapar archivos sin tocar los reales. En producción los medios
+ * vienen de MEDIA_URL.
+ */
+function hardwareMedia(): Plugin {
+    return {
+        name: "smartpot-hardware-media",
+        apply: "serve",
+        configureServer(server) {
+            const folders = (process.env.SMARTPOT_MEDIA_DIR ?? "")
+                .split(delimiter)
+                .filter(Boolean)
+                .map((folder) => resolve(folder));
+            if (folders.length === 0) return;
+            server.middlewares.use("/media", (req, res, next) => {
+                const path = decodeURIComponent(
+                    (req.url ?? "/").split("?")[0] ?? "/",
+                );
+                const file = folders
+                    .map((base) => ({ base, file: resolve(base, `.${path}`) }))
+                    .find(
+                        ({ base, file }) =>
+                            file.startsWith(base + sep) &&
+                            existsSync(file) &&
+                            statSync(file).isFile(),
+                    )?.file;
+                if (!file) return next();
+                const size = statSync(file).size;
+                res.setHeader(
+                    "Content-Type",
+                    MEDIA_TYPES[extname(file).toLowerCase()] ??
+                        "application/octet-stream",
+                );
+                res.setHeader("Accept-Ranges", "bytes");
+                const range = /^bytes=(\d*)-(\d*)$/.exec(
+                    req.headers.range ?? "",
+                );
+                if (range) {
+                    const start = range[1]
+                        ? Number(range[1])
+                        : size - Number(range[2]);
+                    const end =
+                        range[1] && range[2]
+                            ? Math.min(Number(range[2]), size - 1)
+                            : size - 1;
+                    if (start < 0 || start > end) {
+                        res.statusCode = 416;
+                        res.setHeader("Content-Range", `bytes */${size}`);
+                        res.end();
+                        return;
+                    }
+                    res.statusCode = 206;
+                    res.setHeader(
+                        "Content-Range",
+                        `bytes ${start}-${end}/${size}`,
+                    );
+                    res.setHeader("Content-Length", String(end - start + 1));
+                    createReadStream(file, { start, end }).pipe(res);
+                    return;
+                }
+                res.setHeader("Content-Length", String(size));
+                createReadStream(file).pipe(res);
+            });
+        },
+    };
+}
+
 // Solo los archivos latinos: cubren el español y el inglés; los demás subconjuntos se piden por unicode-range.
 const CRITICAL_FONTS =
     /^assets\/(?:geist|outfit)-latin-wght-normal-[\w-]+\.woff2$/;
@@ -186,6 +266,7 @@ export default defineConfig({
         tailwindcss(),
         criticalAssets(),
         staticRoutes(),
+        hardwareMedia(),
     ],
     build: {
         target: "es2022",

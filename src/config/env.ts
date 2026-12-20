@@ -1,6 +1,10 @@
 declare global {
     interface Window {
-        SMARTPOT_CONFIG?: { apiUrl?: string; mcpUrl?: string };
+        SMARTPOT_CONFIG?: {
+            apiUrl?: string;
+            mcpUrl?: string;
+            mediaUrl?: string;
+        };
     }
 }
 
@@ -21,6 +25,19 @@ const runtimeMcpUrl =
 export const MCP_URL = (
     runtimeMcpUrl ||
     import.meta.env.VITE_MCP_URL ||
+    ""
+).replace(/\/+$/, "");
+
+// Raíz pública de los medios de hardware (copia de `.github/docs/hardware`: catálogo, secuencias, videos y láminas).
+// Sin valor, la página de hardware explica que los medios no están publicados y la barra no la enlaza.
+const runtimeMediaUrl =
+    typeof window !== "undefined"
+        ? window.SMARTPOT_CONFIG?.mediaUrl
+        : undefined;
+
+export const MEDIA_URL = (
+    runtimeMediaUrl ||
+    import.meta.env.VITE_MEDIA_URL ||
     ""
 ).replace(/\/+$/, "");
 
