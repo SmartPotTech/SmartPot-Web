@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
     actAt,
+    type CatalogStill,
     type CatalogVideo,
     chapterAt,
     clock,
@@ -11,6 +12,7 @@ import {
     mediaUrl,
     nearestLoaded,
     type Part,
+    pickStills,
     pickVideo,
     type ScrollAct,
     spinFrame,
@@ -39,6 +41,19 @@ const video = (
     size: format === "desktop" ? [1920, 1080] : [1080, 1920],
     duration: 54,
     poster: "p.webp",
+});
+
+const still = (
+    crop: CatalogStill["crop"],
+    format: CatalogStill["format"] = null,
+): CatalogStill => ({
+    file: `${crop}_${format ?? "x"}.webp`,
+    size: [800, 1000],
+    original: "o.jpg",
+    originalSize: [1440, 1800],
+    crop,
+    detail: null,
+    format,
 });
 
 const part = (id: string, kind: Part["kind"], en: string): Part => ({
@@ -137,6 +152,29 @@ describe("medios de hardware", () => {
             "turntable_desktop_x.mp4",
         );
         expect(pickVideo(videos, "assembly", "desktop", "es")).toBeUndefined();
+    });
+
+    it("muestra de cada cultivo la foto del formato de pantalla y siempre los detalles", () => {
+        const stills: CatalogStill[] = [
+            still("TOMATO"),
+            still("TOMATO", "desktop"),
+            still("TOMATO", "mobile"),
+            still("PEPPER"),
+            { ...still("TOMATO"), file: "drip.webp", detail: "drip" },
+        ];
+        const files = (format: "desktop" | "mobile") =>
+            pickStills(stills, format).map((s) => s.file);
+        expect(files("desktop")).toEqual([
+            "TOMATO_desktop.webp",
+            "PEPPER_x.webp",
+            "drip.webp",
+        ]);
+        // El pimentón aún no tiene encuadre por formato: queda su foto de catálogo.
+        expect(files("mobile")).toEqual([
+            "TOMATO_mobile.webp",
+            "PEPPER_x.webp",
+            "drip.webp",
+        ]);
     });
 
     it("agrupa las piezas por tipo sin repetir las que el modelo tiene varias veces", () => {

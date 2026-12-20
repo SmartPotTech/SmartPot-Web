@@ -10,6 +10,7 @@ import {
     type CatalogVideo,
     clock,
     mediaUrl,
+    pickStills,
     pickVideo,
     type VideoKind,
 } from "./media";
@@ -78,7 +79,7 @@ export function MediaGallery(props: {
                         {t("hardware.media.photos")}
                     </h3>
                     <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        <For each={props.system.stills}>
+                        <For each={pickStills(props.system.stills, format())}>
                             {(still) => (
                                 <li class="reveal">
                                     <Photo

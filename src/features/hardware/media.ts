@@ -38,6 +38,8 @@ export interface CatalogStill extends MediaImage {
     originalSize: Size;
     crop?: CropType;
     detail?: string | null;
+    /** Encuadre para una pantalla; sin él es la foto de catálogo (4:5). */
+    format?: ViewFormat | null;
     view?: string;
 }
 
@@ -270,6 +272,26 @@ export function pickVideo(
         (video.format === format ? 0 : 2) +
         (video.lang === null || video.lang === lang ? 0 : 1);
     return [...candidates].sort((a, b) => score(a) - score(b))[0];
+}
+
+/**
+ * Fotos de la galería para el formato de la pantalla: de cada cultivo, su encuadre de escritorio o de móvil si existe
+ * y si no la foto de catálogo. Los detalles se muestran siempre.
+ */
+export function pickStills(
+    stills: CatalogStill[],
+    format: ViewFormat,
+): CatalogStill[] {
+    const framed = new Set(
+        stills
+            .filter((still) => still.format === format && !still.detail)
+            .map((still) => still.crop),
+    );
+    return stills.filter((still) => {
+        if (still.detail) return true;
+        if (still.format) return still.format === format;
+        return !framed.has(still.crop);
+    });
 }
 
 /** Piezas agrupadas por tipo, sin repetir las que el modelo tiene varias veces (tres luces, por ejemplo). */
