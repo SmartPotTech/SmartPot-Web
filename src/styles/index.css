@@ -324,6 +324,54 @@
     }
 }
 
+/*
+ * Paralaje de la página de hardware: el código del sistema y la foto se mueven a distinto ritmo mientras la portada
+ * sale de la pantalla, y la foto de los cuatro sistemas se desliza dentro de su franja. Es decorativo: sin animaciones
+ * ligadas al scroll, o con menos movimiento, todo queda quieto en su sitio.
+ */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @media (prefers-reduced-motion: no-preference) {
+        .hw-hero {
+            view-timeline: --hw-hero block;
+        }
+
+        .hw-layer {
+            animation: hw-parallax linear both;
+            animation-timeline: --hw-hero;
+            animation-range: exit 0% exit 100%;
+        }
+
+        .hw-layer-back {
+            --hw-shift: 40%;
+        }
+
+        .hw-layer-front {
+            --hw-shift: -14%;
+        }
+
+        .hw-layer-slow {
+            animation: hw-drift linear both;
+            animation-timeline: --hw-hero;
+            animation-range: cover 0% cover 100%;
+        }
+    }
+}
+
+@keyframes hw-parallax {
+    to {
+        transform: translateY(var(--hw-shift, 0));
+    }
+}
+
+@keyframes hw-drift {
+    from {
+        transform: translateY(-6%) scale(1.14);
+    }
+    to {
+        transform: translateY(6%) scale(1.14);
+    }
+}
+
 /* Controles del asistente de ejemplo: el riel y el pulgar toman el acento de la marca. */
 .demo-range {
     accent-color: var(--color-leaf-700);
