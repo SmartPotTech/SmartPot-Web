@@ -167,7 +167,7 @@ function criticalAssets(): Plugin {
                 );
                 // Reemplazos con función: el CSS podría traer secuencias «$&» que String.replace interpretaría.
                 return withoutLinks
-                    .replace(/<meta charset="UTF-8"\/?>/i, (meta) =>
+                    .replace(/<meta\s+charset="UTF-8"\s*\/?>/i, (meta) =>
                         links ? `${meta}\n    ${links}` : meta,
                     )
                     .replace("</head>", () =>
