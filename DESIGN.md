@@ -96,13 +96,17 @@ lightened there to keep WCAG AA. Never pure black, no neon glows, no purple or b
   and `prefers-reduced-motion: reduce` show everything still and visible. Never on the first screen.
 - Loops are reserved for the crop scene (water, fan, light) and the online dot; all of them stop with
   `prefers-reduced-motion: reduce`.
-- No scroll-jacking, no parallax.
+- No scroll-jacking, no parallax. The one exception is `/hardware`, the product page: a sticky canvas draws the
+  frame that matches the native scroll position (the page still scrolls normally), and two decorative layers use a CSS
+  view timeline for parallax. With `prefers-reduced-motion: reduce` the story becomes one still frame per chapter and
+  the layers stay put; without scroll timelines the layers simply do not move.
 
 ### 7. Imagery
 
 The product draws itself: crop scenes (pot, NFT pipes, tower, raft) are SVG built from `src/features/crops/components/
 scene`. No stock photos and no generated photos presented as real installations. Example data is always labelled as
-an example.
+an example. The 3D renders on `/hardware` come from the design files in `.github/docs/hardware` and the page
+says so.
 
 ### 8. Copy
 
@@ -235,13 +239,17 @@ morados o azules «de IA», sin texto con degradado.
   esa función y `prefers-reduced-motion: reduce` lo muestran quieto y visible. Nunca en la primera pantalla.
 - Los bucles se reservan para la escena del cultivo (agua, ventilador, luz) y el punto de «en línea»; todos se detienen
   con `prefers-reduced-motion: reduce`.
-- Sin secuestrar el desplazamiento, sin parallax.
+- Sin secuestrar el desplazamiento, sin parallax. La única excepción es `/hardware`, la página de producto: un lienzo
+  fijo dibuja el cuadro que corresponde a la posición del scroll nativo (la página baja como siempre) y dos capas
+  decorativas usan una línea de tiempo de vista en CSS para el paralaje. Con `prefers-reduced-motion: reduce` la
+  historia pasa a un cuadro fijo por capítulo y las capas no se mueven; sin líneas de tiempo de scroll, tampoco.
 
 ### 7. Imágenes
 
 El producto se dibuja a sí mismo: las escenas de cultivo (maceta, tubos NFT, torre, balsa) son SVG hechos con
 `src/features/crops/components/scene`. Sin fotos de banco ni fotos generadas presentadas como instalaciones reales.
-Los datos de ejemplo siempre se rotulan como ejemplo.
+Los datos de ejemplo siempre se rotulan como ejemplo. Las ilustraciones 3D de `/hardware` salen de los archivos de
+diseño de `.github/docs/hardware` y la página lo dice.
 
 ### 8. Textos
 
