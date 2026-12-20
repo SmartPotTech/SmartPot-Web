@@ -186,7 +186,10 @@ describe("SEO y PWA", () => {
             loc: url.querySelector("loc")?.textContent,
             lastmod: url.querySelector("lastmod")?.textContent ?? "",
         }));
-        expect(urls.map((url) => url.loc)).toEqual(["https://smartpot.app/"]);
+        expect(urls.map((url) => url.loc)).toEqual([
+            "https://smartpot.app/",
+            "https://smartpot.app/hardware",
+        ]);
         expect(
             urls.every((url) => /^\d{4}-\d{2}-\d{2}$/.test(url.lastmod)),
         ).toBe(true);
