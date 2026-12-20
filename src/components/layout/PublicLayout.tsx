@@ -37,8 +37,13 @@ export function PublicLayout(props: { children?: JSX.Element }) {
                     class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 md:px-6"
                     aria-label={t("nav.main")}
                 >
-                    <A href="/" aria-label={t("nav.homeLabel")}>
-                        <Logo size={32} inverse={dark()} />
+                    {/* Bajo 430 px el logo queda solo en su símbolo para que «Ingresar» y «Crear cuenta» quepan en una línea. */}
+                    <A
+                        href="/"
+                        aria-label={t("nav.homeLabel")}
+                        class="shrink-0"
+                    >
+                        <Logo size={32} inverse={dark()} compact />
                     </A>
                     <div class="flex min-w-0 items-center gap-0 text-sm font-semibold sm:gap-1">
                         {SECTIONS.map((item) => (
@@ -58,13 +63,13 @@ export function PublicLayout(props: { children?: JSX.Element }) {
                                 <>
                                     <A
                                         href="/login"
-                                        class={`touch-target rounded-xl px-2 py-2 transition-colors max-[380px]:hidden sm:px-3 ${dark() ? "text-white hover:bg-leaf-900" : "text-accent-strong hover:bg-leaf-50"}`}
+                                        class={`touch-target shrink-0 whitespace-nowrap rounded-xl px-2 py-2 transition-colors max-[339px]:hidden sm:px-3 ${dark() ? "text-white hover:bg-leaf-900" : "text-accent-strong hover:bg-leaf-50"}`}
                                     >
                                         {t("public.signIn")}
                                     </A>
                                     <A
                                         href="/register"
-                                        class={`touch-target rounded-xl px-3 py-2 transition-colors sm:px-4 ${dark() ? "bg-white text-leaf-950 hover:bg-leaf-100" : "bg-leaf-700 text-white hover:bg-leaf-800"}`}
+                                        class={`touch-target shrink-0 whitespace-nowrap rounded-xl px-3 py-2 transition-colors sm:px-4 ${dark() ? "bg-white text-leaf-950 hover:bg-leaf-100" : "bg-leaf-700 text-white hover:bg-leaf-800"}`}
                                     >
                                         {t("public.signUp")}
                                     </A>
@@ -73,7 +78,7 @@ export function PublicLayout(props: { children?: JSX.Element }) {
                         >
                             <A
                                 href="/app"
-                                class="touch-target rounded-xl bg-leaf-700 px-4 py-2 text-white transition-colors hover:bg-leaf-800"
+                                class="touch-target shrink-0 whitespace-nowrap rounded-xl bg-leaf-700 px-4 py-2 text-white transition-colors hover:bg-leaf-800"
                             >
                                 {t("public.goToDashboard")}
                             </A>

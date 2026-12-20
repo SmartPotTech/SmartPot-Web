@@ -54,13 +54,18 @@ export function LogoMark(props: { size?: number }) {
     );
 }
 
-export function Logo(props: { size?: number; inverse?: boolean }) {
+export function Logo(props: {
+    size?: number;
+    inverse?: boolean;
+    // En pantallas angostas queda solo el símbolo; el nombre accesible lo pone el enlace que lo envuelve.
+    compact?: boolean;
+}) {
     return (
         <span class="inline-flex items-center gap-2.5">
             <LogoMark size={props.size} />
             <span
                 translate="no"
-                class={`font-display text-xl font-bold tracking-tight ${props.inverse ? "text-white" : "text-accent-strong"}`}
+                class={`font-display text-xl font-bold tracking-tight ${props.compact ? "max-[429px]:hidden" : ""} ${props.inverse ? "text-white" : "text-accent-strong"}`}
             >
                 Smart
                 <span
