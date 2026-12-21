@@ -196,6 +196,40 @@ export function frameAt(progress: number, count: number): number {
     return Math.round(clamp(progress) * (count - 1));
 }
 
+/**
+ * Un paso de un resorte con amortiguamiento crítico hacia `target`: la posición acelera, se queda un poco atrás del
+ * scroll y al soltarlo sigue y frena despacio, sin pasarse. Es la solución exacta para `dt` segundos, así que se siente
+ * igual a 60 o a 120 Hz. `stiffness` en 1/s: más alto sigue más pegado, más bajo deja más inercia.
+ */
+export function springStep(
+    position: number,
+    velocity: number,
+    target: number,
+    dt: number,
+    stiffness: number,
+): [number, number] {
+    const offset = position - target;
+    const decay = Math.exp(-stiffness * dt);
+    const pull = (velocity + stiffness * offset) * dt;
+    return [
+        target + (offset + pull) * decay,
+        (velocity - stiffness * pull) * decay,
+    ];
+}
+
+/** Cuadros vecinos de una posición fraccionaria y cuánto pesa el segundo en la mezcla (0 en un cuadro exacto). */
+export function framePair(
+    position: number,
+    count: number,
+): { from: number; to: number; mix: number } {
+    if (count <= 0) return { from: 0, to: 0, mix: 0 };
+    const last = count - 1;
+    const clamped = Math.min(Math.max(position, 0), last);
+    const from = Math.floor(clamped);
+    const to = Math.min(from + 1, last);
+    return { from, to, mix: to === from ? 0 : clamped - from };
+}
+
 /** Rótulo activo en un cuadro, o ninguno entre dos rótulos. */
 export function actAt(frame: number, acts: ScrollAct[]): number {
     return acts.findIndex((act) => frame >= act.from && frame <= act.to);

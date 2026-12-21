@@ -16,10 +16,12 @@ import {
     chapterAt,
     fetchJson,
     frameAt,
+    framePair,
     loadOrder,
     mediaUrl,
     nearestLoaded,
     type ScrollSequence,
+    springStep,
     stickyProgress,
     systemUrl,
 } from "./media";
@@ -30,10 +32,13 @@ const HEADER = 64;
 const PARALLEL = 6;
 // Recorrido de scroll por cuadro, en svh: la historia completa dura unas cinco pantallas.
 const TRAVEL_PER_FRAME = 3;
+// Rigidez con la que la animación sigue al scroll (1/s): alcanza al dedo en algo menos de un segundo y, al soltar,
+// sigue un poco y frena despacio, como si la arrastrara con peso.
+const FOLLOW = 6;
 
 /**
- * Historia del comercial ligada al scroll: el escenario queda fijo mientras la sección pasa y cada posición del scroll
- * dibuja un cuadro en el lienzo. No secuestra el scroll (la página baja como siempre) y, con menos movimiento, se
+ * Historia del comercial ligada al scroll: el escenario queda fijo mientras la sección pasa y la animación sigue al
+ * scroll con inercia, fundiendo cada cuadro con el siguiente en el lienzo. No secuestra el scroll (la página baja como siempre) y, con menos movimiento, se
  * reemplaza por un cuadro fijo por capítulo con su texto.
  */
 export function ScrollStory(props: { system: CatalogSystem }) {
@@ -89,6 +94,22 @@ function waitForImage(image: HTMLImageElement): Promise<void> {
     });
 }
 
+/** Dibuja un cuadro cubriendo el escenario sin deformarlo: el producto va centrado, así que el recorte cae en el fondo. */
+function cover(
+    context: CanvasRenderingContext2D,
+    image: HTMLImageElement,
+    width: number,
+    height: number,
+) {
+    const scale = Math.max(
+        width / image.naturalWidth,
+        height / image.naturalHeight,
+    );
+    const w = image.naturalWidth * scale;
+    const h = image.naturalHeight * scale;
+    context.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+}
+
 function Sequence(props: { data: ScrollSequence }) {
     let section: HTMLElement | undefined;
     let canvas: HTMLCanvasElement | undefined;
@@ -122,10 +143,18 @@ function Sequence(props: { data: ScrollSequence }) {
             .finally(next);
     };
 
+    // Posición que se ve (fraccionaria, en cuadros) y su velocidad; el objetivo es el cuadro que pide el scroll.
+    let position = 0;
+    let velocity = 0;
+    let target = 0;
+    let last = 0;
+
     const draw = () => {
-        const index = nearestLoaded(frame(), (i) => ready[i] === 1, count);
-        const image = images[index];
-        if (!image || !canvas?.isConnected) return;
+        if (!canvas?.isConnected) return;
+        const pair = framePair(position, count);
+        const base = nearestLoaded(pair.from, (i) => ready[i] === 1, count);
+        const image = images[base];
+        if (!image) return;
         let context: CanvasRenderingContext2D | null;
         try {
             context = canvas.getContext("2d");
@@ -141,46 +170,81 @@ function Sequence(props: { data: ScrollSequence }) {
             canvas.width = width;
             canvas.height = height;
         }
-        // Cubre el escenario sin deformar: el producto va centrado en los cuadros, así que el recorte cae en el fondo.
-        const scale = Math.max(
-            width / image.naturalWidth,
-            height / image.naturalHeight,
-        );
-        const w = image.naturalWidth * scale;
-        const h = image.naturalHeight * scale;
-        context.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
+        context.globalAlpha = 1;
+        cover(context, image, width, height);
+        // Entre dos cuadros se funde el siguiente, así el movimiento no avanza a saltos de un cuadro.
+        const following = images[pair.to];
+        if (
+            pair.mix > 0.01 &&
+            base === pair.from &&
+            ready[pair.to] === 1 &&
+            following
+        ) {
+            context.globalAlpha = pair.mix;
+            cover(context, following, width, height);
+            context.globalAlpha = 1;
+        }
     };
 
-    const measure = () => {
-        raf = 0;
-        if (!section) return;
+    const targetFrame = () => {
+        if (!section) return target;
         const rect = section.getBoundingClientRect();
         const progress = stickyProgress(
             rect.top - HEADER,
             rect.height,
             window.innerHeight - HEADER,
         );
-        setFrame(frameAt(progress, count));
+        return frameAt(progress, count);
     };
-    const schedule = () => {
-        if (!raf) raf = requestAnimationFrame(measure);
+
+    // Un solo bucle por cuadro de pantalla mientras la animación se mueve; quieta, no gasta batería.
+    const tick = (now: number) => {
+        raf = 0;
+        target = targetFrame();
+        // Tras una pausa (sin scroll o con la pestaña oculta) el primer paso no arrastra el tiempo acumulado.
+        const dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60;
+        last = now;
+        [position, velocity] = springStep(
+            position,
+            velocity,
+            target,
+            dt,
+            FOLLOW,
+        );
+        const settled =
+            Math.abs(position - target) < 0.002 && Math.abs(velocity) < 0.02;
+        if (settled) {
+            position = target;
+            velocity = 0;
+            last = 0;
+        }
+        setFrame(Math.round(position));
+        draw();
+        if (!settled) raf = requestAnimationFrame(tick);
+    };
+    const wake = () => {
+        if (!raf) raf = requestAnimationFrame(tick);
     };
 
     onMount(() => {
         for (let lane = 0; lane < PARALLEL; lane++) next();
-        measure();
-        window.addEventListener("scroll", schedule, { passive: true });
-        window.addEventListener("resize", schedule, { passive: true });
+        // Al llegar (o al recargar a mitad de la sección) empieza en su cuadro, sin recorrer los anteriores.
+        target = targetFrame();
+        position = target;
+        setFrame(target);
+        draw();
+        window.addEventListener("scroll", wake, { passive: true });
+        window.addEventListener("resize", wake, { passive: true });
     });
     onCleanup(() => {
         cancelled = true;
         if (raf) cancelAnimationFrame(raf);
-        window.removeEventListener("scroll", schedule);
-        window.removeEventListener("resize", schedule);
+        window.removeEventListener("scroll", wake);
+        window.removeEventListener("resize", wake);
     });
 
+    // Cada cuadro que llega se dibuja si es el que se está mostrando o uno más cercano que el anterior.
     createEffect(() => {
-        frame();
         loaded();
         draw();
     });

@@ -6,6 +6,7 @@ import {
     chapterAt,
     clock,
     frameAt,
+    framePair,
     groupParts,
     loadOrder,
     mediaConfigured,
@@ -16,6 +17,7 @@ import {
     pickVideo,
     type ScrollAct,
     spinFrame,
+    springStep,
     stickyProgress,
     systemUrl,
     viewFormat,
@@ -93,6 +95,43 @@ describe("medios de hardware", () => {
         expect(frameAt(1, 160)).toBe(159);
         expect(frameAt(2, 160)).toBe(159);
         expect(frameAt(0.5, 0)).toBe(0);
+    });
+
+    it("sigue el scroll con inercia: frena despacio, no se pasa y da igual la tasa de refresco", () => {
+        const run = (hz: number, seconds: number) => {
+            let position = 0;
+            let velocity = 0;
+            let peak = 0;
+            const trail: number[] = [];
+            for (let i = 0; i < Math.round(seconds * hz); i++) {
+                [position, velocity] = springStep(position, velocity, 10, 1 / hz, 6);
+                peak = Math.max(peak, position);
+                trail.push(position);
+            }
+            return { position, velocity, peak, trail };
+        };
+        const at60 = run(60, 0.5);
+        const at120 = run(120, 0.5);
+        // Medio segundo después sigue en camino, sin haberse pasado del objetivo.
+        expect(at60.position).toBeGreaterThan(5);
+        expect(at60.position).toBeLessThan(10);
+        expect(at60.peak).toBeLessThanOrEqual(10);
+        // Avanza siempre hacia el objetivo: nunca retrocede.
+        expect(at60.trail.every((value, i) => i === 0 || value >= (at60.trail[i - 1] ?? 0))).toBe(true);
+        expect(Math.abs(at60.position - at120.position)).toBeLessThan(1e-9);
+        // Tres segundos después quedó quieto sobre el objetivo.
+        const settled = run(60, 3);
+        expect(Math.abs(settled.position - 10)).toBeLessThan(0.01);
+        expect(Math.abs(settled.velocity)).toBeLessThan(0.05);
+    });
+
+    it("mezcla el cuadro siguiente solo entre dos cuadros y nunca fuera de la secuencia", () => {
+        expect(framePair(4, 10)).toEqual({ from: 4, to: 5, mix: 0 });
+        expect(framePair(4.25, 10)).toEqual({ from: 4, to: 5, mix: 0.25 });
+        expect(framePair(9, 10)).toEqual({ from: 9, to: 9, mix: 0 });
+        expect(framePair(12, 10)).toEqual({ from: 9, to: 9, mix: 0 });
+        expect(framePair(-3, 10)).toEqual({ from: 0, to: 1, mix: 0 });
+        expect(framePair(2, 0)).toEqual({ from: 0, to: 0, mix: 0 });
     });
 
     it("encuentra el rótulo y el capítulo de cada cuadro", () => {
