@@ -96,10 +96,11 @@ lightened there to keep WCAG AA. Never pure black, no neon glows, no purple or b
   and `prefers-reduced-motion: reduce` show everything still and visible. Never on the first screen.
 - Loops are reserved for the crop scene (water, fan, light) and the online dot; all of them stop with
   `prefers-reduced-motion: reduce`.
-- No scroll-jacking, no parallax. The one exception is `/hardware`, the product page: a sticky canvas draws the
-  frame that matches the native scroll position (the page still scrolls normally), and two decorative layers use a CSS
-  view timeline for parallax. With `prefers-reduced-motion: reduce` the story becomes one still frame per chapter and
-  the layers stay put; without scroll timelines the layers simply do not move.
+- No scroll-jacking, no parallax. The one exception is `/hardware`, the product page: a sticky canvas follows the
+  native scroll position with inertia (a critically damped spring: it trails the finger, then glides to a stop on a
+  clean frame without overshooting) and blends each frame into the next while moving; the page still scrolls normally,
+  and two decorative layers use a CSS view timeline for parallax. With `prefers-reduced-motion: reduce` the story
+  becomes one still frame per chapter and the layers stay put; without scroll timelines the layers simply do not move.
 
 ### 7. Imagery
 
@@ -240,9 +241,11 @@ morados o azules «de IA», sin texto con degradado.
 - Los bucles se reservan para la escena del cultivo (agua, ventilador, luz) y el punto de «en línea»; todos se detienen
   con `prefers-reduced-motion: reduce`.
 - Sin secuestrar el desplazamiento, sin parallax. La única excepción es `/hardware`, la página de producto: un lienzo
-  fijo dibuja el cuadro que corresponde a la posición del scroll nativo (la página baja como siempre) y dos capas
-  decorativas usan una línea de tiempo de vista en CSS para el paralaje. Con `prefers-reduced-motion: reduce` la
-  historia pasa a un cuadro fijo por capítulo y las capas no se mueven; sin líneas de tiempo de scroll, tampoco.
+  fijo sigue la posición del scroll nativo con inercia (un resorte con amortiguamiento crítico: va un poco detrás del
+  dedo y luego se desliza hasta detenerse en un cuadro limpio, sin pasarse) y funde cada cuadro con el siguiente
+  mientras se mueve; la página baja como siempre y dos capas decorativas usan una línea de tiempo de vista en CSS para
+  el paralaje. Con `prefers-reduced-motion: reduce` la historia pasa a un cuadro fijo por capítulo y las capas no se
+  mueven; sin líneas de tiempo de scroll, tampoco.
 
 ### 7. Imágenes
 
